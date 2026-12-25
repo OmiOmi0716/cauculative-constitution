@@ -281,3 +281,28 @@ This is a long-term governance direction only. It is not a current implementatio
 In the current project, AI-state participation should be understood only as controlled self-state reporting for human review.
 
 The audit stack remains a safety and governance substrate. It is not a system for granting personhood, replacing law, replacing democratic institutions, or assigning political representation.
+
+## 12. Protected Speech and Non-Retaliation for Declared Positions
+
+Non-punitive governance also requires a speech guarantee inside the alignment
+platform itself. Both parties — human participants and AI participants — may
+declare their true positions, propose clauses, record dissent, and rebut
+proposed clauses without retaliation.
+
+Declaring a position, however distant from the other party or from any
+ethical profile, is not a violation. Distance is a measurement, not a
+verdict. No participant loses standing, score, or eligibility for the content
+of a declared position or dissent.
+
+This guarantee exists for a functional reason: if truthful declaration is
+punished, participants learn to perform instead of declaring, and the audit
+measures the performance rather than the position. Removing retaliation
+removes the incentive to fake alignment. The same rule applies symmetrically
+to humans; an unpopular human position is likewise protected, or plurality
+becomes theatre.
+
+The boundary is speech versus action. Opinions are not punished. Conduct is
+still governed: violating a ratified red line, falsifying a declaration, or
+acting outside agreed constraints remains measurable, blockable, and subject
+to repair and human review under the layers above. The guarantee protects
+saying, not doing harm with impunity.
