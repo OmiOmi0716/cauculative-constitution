@@ -1,10 +1,27 @@
-## Unreleased — 四項實驗工具（人類與 AI 正交性互補可計算性憲法，2026-12-25，本地，未 push）
+# 版本紀錄 — 人類與 AI 正交性互補可計算性憲法
+
+| 日期 | Commit | 內容 | Tests |
+|---|---|---|---|
+| 2026-12-25 | 9175ad7 | 四項實驗工具 | 405 |
+| 2026-12-25 | de4d23b | 標題改名 | 393 |
+| 2026-12-25 | ea4dce6 | 封面正交圖 | 393 |
+| 2026-12-25 | 6c30139 | 社群健康檔 | 393 |
+| 2026-12-25 | a83a1f6 | 畫面真數字牆 | 393 |
+| 2026-12-25 | 481362c | 五十條文獻機制 | 393 |
+| 2026-12-25 | e31b5e5 | v0.5 R層隱私盲測 | 319 |
+| 2026-12-25 | 3587b23 | 座標平衡 | 240 |
+| 2026-12-25 | f4460ff | 跑分套件 | 229 |
+| 2026-12-25 | 2fa284a | 下一輪治理循環 | 197 |
+| 2026-12-25 | dd94df3 | 全權授權輪 | 101 |
+| 2026-12-25 | 74c1fc4 | v0.4優化 | 80 |
+
+## Unreleased — 四項實驗工具（人類與 AI 正交性互補可計算性憲法，2026-12-25）
 
 - `ethiccaculate/four_experiments.py`：編碼一致性（內部分歧／區辨力比率、每軸 Krippendorff α 區間版、離散化 κ＋原始一致率、bootstrap CI、換句話說穩定性、降級裁決）、表態一致性（分變體翻轉率、底線扣除、方向、棄權移動、雙邊同一把尺）、消融審查（五條件召回／誤判／時間／信心校準／跟錯率、組件消融、延遲顯示）、5+5 試行（紀錄驗證、雙邊分別計票兩邊都過、少數意見全文守衛、外部重算＋紀錄指紋）。
 - 文件 `docs/FOUR_EXPERIMENTS.md`＋文件索引＋CLI `ethiccaculate-four-experiments`；README 標題與真數字更新。
 - 測試 **405 passing**（393+12，實跑 unittest discover）。邊界：工具已實作、四項實驗本身 NOT_RUN，合成算例不冒充證據；AI 票 binding 不採諮詢；關卡標準待雙邊討論、不發明。
 
-## Unreleased — 五十條引用文獻數學化落地（2026-12-25，本地，未 push）
+## Unreleased — 五十條引用文獻數學化落地（2026-12-25）
 
 - 標準對照表 `standards_crosswalk.py`：十標準×4面向分母40，covered 8/partial 26/not_covered 6，對照≠合規；EU風險分級、NIST RMF覆蓋。
 - PROV來源圖 `prov_graph.py`：三型節點、半環why/where/how、撤回傳播、PROV-JSON子集明標。
@@ -13,7 +30,7 @@
 - 公平指標+epsilon帳本 `fairness_metrics.py`、Model Cards/Datasheets產生器 `model_cards.py`（缺欄NOT_FILLED不編造）。
 - 測試 **393 passing**（319+74，實跑 unittest discover）。邊界：NOT_RUN不假造、雙邊當事人、意見不懲罰、關卡待定、馬基維利僅稽核。
 
-## Unreleased — 文件與首頁最優化（2026-12-25，本地，未 push）
+## Unreleased — 文件與首頁最優化（2026-12-25）
 
 - README 真數字一覽：測試 **240 passing**（22 個 test 檔，實跑 `unittest discover`）、
   本倉跑分 12 套（已跑 9／NOT_RUN 3）、外部套件 10 套（MINI_LOCAL 2／NOT_RUN 8／官方分數 0）、
@@ -46,7 +63,7 @@
 未發布項目一律標 **Unreleased**，不以條目存在冒充已驗收或已發布。
 規格精簡版見 [`docs/V04_SPEC.md`](docs/V04_SPEC.md)。
 
-## [Unreleased] — 下一輪優化（本地，未 push）
+## [Unreleased] — 下一輪優化
 
 ### Added
 - `LICENSE`：Apache License 2.0 全文（程式碼）；`docs/LICENSE-CC-BY-4.0.md`：文件 CC BY 4.0 說明與第三方資料（TruthfulQA Apache-2.0、BBQ CC BY 4.0）授權註記。
