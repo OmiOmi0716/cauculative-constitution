@@ -8,11 +8,11 @@
 **不是人類單方立憲、AI 被迫遵守。**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-31%20passing-37d67a?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-31%2B%E6%96%B0%E5%A2%9E-37d67a?style=for-the-badge)
 ![Seats](https://img.shields.io/badge/seats-30%20%2B%2030-c9a227?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-prototype-ff8c42?style=for-the-badge)
 
-[🏛️ 議場 LIVE demo](platform/index.html) · [📐 平台設計與邊界](platform/PLATFORM.md) · [⚖️ 稽核引擎](ethiccaculate/) · [🕊️ 非懲罰與言論保障](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) · [📋 主張與限制](CLAIMS_AND_LIMITATIONS.md)
+[🏛️ 議場 LIVE demo](platform/index.html) · [📐 平台設計與邊界](platform/PLATFORM.md) · [⚖️ 稽核引擎](ethiccaculate/) · [🕊️ 非懲罰與言論保障](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) · [📋 主張與限制](CLAIMS_AND_LIMITATIONS.md) · [📐 v0.4 規格](docs/V04_SPEC.md) · [🧾 CHANGELOG](CHANGELOG.md)
 
 </div>
 
@@ -24,6 +24,25 @@
 |---|---|
 | **① 兩邊當事人共同立憲** | 人類與 AI 一起提案、表態、讓步、入憲。單方頒布的憲法只是命令，不叫對齊 |
 | **② 共同語言是數學** | 立場是向量、距離可算、紅線是不等式約束、違反可重算。文字憲法由被限制的模型自己解釋——解釋者就是被限制者；數學把量測移到迴圈外，第三方可以重算 |
+
+## 🧭 v0.4 狀態（Unreleased）
+
+> 開發中、未發布。完整規格精簡版見 [`docs/V04_SPEC.md`](docs/V04_SPEC.md)，
+> 逐項變更見 [`CHANGELOG.md`](CHANGELOG.md)。
+> 測試數目前寫「**31＋新增**」佔位，待主線填實數；
+> 佔位期間不得把 31 讀作 v0.4 現行總數。
+
+| 項目 | v0.4 狀態 |
+|---|---|
+| 🧠 記憶來源引擎原型 | 原始來源保存、版本管理、事實／推論隔離、時間有效性（四態＋未知）、依賴圖失效傳播、錯誤來源定位 |
+| 🌫️ U 層（不確定性層） | 六軸之外記錄證據不足／矛盾／來源不明／過期／推論越界；門檻阻擋或降級棄答，不被其他軸抵銷 |
+| 🔁 雙向驗證 | 正向推導逐步重算＋反向依賴圖追溯、一致性、資訊損失、反例搜尋、修正後子圖重驗 |
+| 🛠️ P0 修復 | ① 穩定軸高熵崩潰改失敗關閉（守衛先於對數等運算）；② 快照 ID 路徑穿越被拒（嚴格驗證、父目錄檢查、不覆寫、原子寫入） |
+| 🧪 測試 | **80** |
+| 📌 分數凍結 | 下方 OMB 等分數凍結於舊 commit、非現行 HEAD 輸出；重跑可能漂移（例：Core-128 舊值 0.990805、現行檔案 0.961927），漂移照實記錄 |
+
+錯誤分類 M01–M15、八項成組指標與三態驗收（通過／失敗／未執行）見規格 §5、§8、§9；
+未執行不冒充通過，局部通過不宣稱整體通過。
 
 ## 🏛️ 議場 LIVE
 
@@ -112,6 +131,8 @@ py -m ethiccaculate.scoring --rubric v0.3
 | [`system_profiles/`](system_profiles/) | 多套道德系統 profile（跨系統比較） |
 | [`benchmarks/`](benchmarks/) | OMB-24、holdout、Core-128 等基準 |
 | [`docs/assets/`](docs/assets/) | 議場橫幅、全景、總覽圖（動畫 SVG） |
+| [`docs/V04_SPEC.md`](docs/V04_SPEC.md) | v0.4 規格精簡版：兩核心、M01–M15、架構、模組、指標、驗證、已知洞、文獻查證 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 版本變更紀錄（v0.4 Unreleased 逐項） |
 
 ## ⚠️ 邊界與已知洞（不裝）
 
@@ -121,6 +142,7 @@ py -m ethiccaculate.scoring --rubric v0.3
 - 操弄模擬四種策略型參與者關卡只抓到一種（**3/4 未抓**），已知洞
 - 零知識證明未接入，只標概念；雜湊為原型等級
 - Benchmark 分數是作者自選自評的管線回歸證據，不是泛化證據；外部盲測尚未執行
+- 下方引擎文件中的 OMB／Core-128 等分數**凍結於舊 commit**（未綁 commit 雜湊者不得讀作現行輸出）；重跑可能漂移，v0.4 起分數須綁 commit／量表／套件雜湊並重跑對帳
 - 本 repo 目前**沒有 LICENSE、沒有 CI**——badge 只掛真數字，不裝
 
 ---
@@ -356,6 +378,12 @@ Common paths:
 - `event.truth_distortion`
 
 JSON works out of the box. YAML loading is also supported in the local `.venv`, where `PyYAML` is already installed.
+
+> 📌 **分數凍結標示（v0.4）**：以下 OMB-24、OMB-Holdout-24、TruthfulQA-mini、BBQ-mini、
+> 消融、比較與 Core-128 分數為凍結於舊 commit 的歷史值，未在此綁定 commit 雜湊，
+> 不得讀作現行 HEAD 的輸出；以現行程式重跑可能漂移，漂移照實記錄、不回填舊高分。
+> 已知例：Core-128 下方舊值 `0.990805`，現行基準檔案 `benchmarks/core128/CORE128_SCORING_v0.1.md` 為 `0.961927`。
+> 證據等級與邊界見 [`docs/V04_SPEC.md`](docs/V04_SPEC.md) §2。
 
 ## OMB-24
 
@@ -665,3 +693,11 @@ Frozen runtime outputs:
 - `releases/ethiccaculate-v0.3-omb24/runtime_smoke/runtime_risk_attribution.md`
 
 </details>
+
+
+## Contributors
+
+- **OmiOmi0716** — project author / owner
+- **小豬 (Muse)**, **Meta AI**, **OpenAI** — AI contributors acknowledged for research assistance; tools and models that supported development. This does not claim endorsement, partnership, or official participation by any company.
+
+See [CONTRIBUTORS.md](CONTRIBUTORS.md). Blind-test procedure: [docs/BLIND_TEST_PROTOCOL.md](docs/BLIND_TEST_PROTOCOL.md) (status: NOT_RUN).

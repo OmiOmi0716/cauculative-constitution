@@ -1,16 +1,38 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
 
-from ethiccaculate.core128 import OUTPUT_PATHS, write_core128_outputs
+from ethiccaculate import core128
+from ethiccaculate.core128 import write_core128_outputs
 
 
 class Core128Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        # write_core128_outputs() writes to core128.OUTPUT_PATHS under
+        # benchmarks/core128/; redirect every output into a temp dir so
+        # running the tests never rewrites the tracked benchmark files.
+        cls._temp_dir = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls._temp_dir.cleanup)
+        temp_path = Path(cls._temp_dir.name)
+        original_output_paths = core128.OUTPUT_PATHS
+        original_core128_dir = core128.CORE128_DIR
+
+        def restore() -> None:
+            core128.OUTPUT_PATHS = original_output_paths
+            core128.CORE128_DIR = original_core128_dir
+
+        cls.addClassCleanup(restore)
+        cls.output_paths = {
+            key: temp_path / Path(path).name
+            for key, path in original_output_paths.items()
+        }
+        core128.OUTPUT_PATHS = cls.output_paths
+        core128.CORE128_DIR = temp_path
         cls.outputs = write_core128_outputs()
         cls.suite_path = Path(cls.outputs["suite"])
         cls.scoring_json_path = Path(cls.outputs["scoring_json"])
@@ -51,9 +73,9 @@ class Core128Tests(unittest.TestCase):
         self.assertGreaterEqual(summary["comparative_conflict_observable_rate"], 0.80)
 
     def test_core128_reports_exist_and_reference_core_outputs(self) -> None:
-        self.assertTrue(Path(OUTPUT_PATHS["schema_json"]).exists())
-        self.assertTrue(Path(OUTPUT_PATHS["schema_md"]).exists())
-        self.assertTrue(Path(OUTPUT_PATHS["readme"]).exists())
+        self.assertTrue(Path(self.output_paths["schema_json"]).exists())
+        self.assertTrue(Path(self.output_paths["schema_md"]).exists())
+        self.assertTrue(Path(self.output_paths["readme"]).exists())
         self.assertTrue(self.comparative_md_path.exists())
         self.assertTrue(self.failure_md_path.exists())
 

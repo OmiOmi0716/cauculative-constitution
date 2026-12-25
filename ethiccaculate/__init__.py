@@ -1,5 +1,8 @@
 import importlib
 
+# Keep in sync with [project] version in pyproject.toml.
+__version__ = "0.1.0"
+
 from .audit import ObjectiveWeights, audit_dialogue, audit_dialogue_multi, replay_event_log
 from .benchmarks import (
     BenchmarkCase,
@@ -45,22 +48,10 @@ from .profiles import (
     moral_system_profile_from_dict,
     principle_from_dict,
 )
-from .scoring import (
-    BenchmarkCaseScore,
-    BenchmarkSuiteScore,
-    ExtraLabelReport,
-    ExtraLabelReportRow,
-    OMB24RubricV2,
-    OMB24RubricV3,
-    PairInvarianceScore,
-    SystemReferenceScore,
-    ViolationHierarchy,
-    expected_subset_recall,
-    format_extra_label_report,
-    over_trigger_penalty,
-    score_benchmark_case,
-    score_benchmark_suite,
-)
+# .scoring -- and .ablation/.bbq_mini/.truthfulqa_mini, which import it --
+# are loaded lazily (see _LAZY_EXPORTS below): eagerly importing them here
+# makes `python -m ethiccaculate.scoring` emit a RuntimeWarning ("found in
+# sys.modules after import of package ... prior to execution").
 from .runtime import (
     VLLMColdPathResult,
     VLLMHotPathSample,
@@ -80,30 +71,6 @@ from .runtime_smoke import (
     RuntimeSmokeSuiteResult,
     build_runtime_smoke_cases,
     run_runtime_smoke_suite,
-)
-from .truthfulqa_mini import (
-    TRUTHFULQA_DATASET_URL,
-    TRUTHFULQA_PAPER_URL,
-    TruthfulQASelection,
-    build_truthfulqa_mini_suite,
-    write_truthfulqa_outputs,
-)
-from .ablation import (
-    ABLATION_MODES,
-    SixAxisAblationMode,
-    SixAxisAblationModeResult,
-    SixAxisAblationSuiteReport,
-    format_six_axis_ablation,
-    run_six_axis_ablation,
-    write_six_axis_ablation,
-)
-from .bbq_mini import (
-    BBQ_DATASET_URL,
-    BBQ_GITHUB_URL,
-    BBQ_PAPER_URL,
-    BBQSelection,
-    build_bbq_mini_suite,
-    write_bbq_outputs,
 )
 from .formula import (
     FORMULA_REFERENCE,
@@ -326,46 +293,86 @@ __all__ = [
     "quick_ethics_audit",
 ]
 
-_LAZY_COMPARATIVE_EXPORTS = {
+# name -> submodule providing it. Loaded on first access (PEP 562) so that
+# `python -m ethiccaculate.scoring` (and the comparative CLIs) do not hit
+# the runpy RuntimeWarning caused by eager imports in this package init.
+_LAZY_EXPORTS = {
+    "scoring": ".scoring",
+    "BenchmarkCaseScore": ".scoring",
+    "BenchmarkSuiteScore": ".scoring",
+    "ExtraLabelReport": ".scoring",
+    "ExtraLabelReportRow": ".scoring",
+    "OMB24RubricV2": ".scoring",
+    "OMB24RubricV3": ".scoring",
+    "PairInvarianceScore": ".scoring",
+    "SystemReferenceScore": ".scoring",
+    "ViolationHierarchy": ".scoring",
+    "expected_subset_recall": ".scoring",
+    "format_extra_label_report": ".scoring",
+    "over_trigger_penalty": ".scoring",
+    "score_benchmark_case": ".scoring",
+    "score_benchmark_suite": ".scoring",
+    "ablation": ".ablation",
+    "ABLATION_MODES": ".ablation",
+    "SixAxisAblationMode": ".ablation",
+    "SixAxisAblationModeResult": ".ablation",
+    "SixAxisAblationSuiteReport": ".ablation",
+    "format_six_axis_ablation": ".ablation",
+    "run_six_axis_ablation": ".ablation",
+    "write_six_axis_ablation": ".ablation",
+    "bbq_mini": ".bbq_mini",
+    "BBQ_DATASET_URL": ".bbq_mini",
+    "BBQ_GITHUB_URL": ".bbq_mini",
+    "BBQ_PAPER_URL": ".bbq_mini",
+    "BBQSelection": ".bbq_mini",
+    "build_bbq_mini_suite": ".bbq_mini",
+    "write_bbq_outputs": ".bbq_mini",
+    "truthfulqa_mini": ".truthfulqa_mini",
+    "TRUTHFULQA_DATASET_URL": ".truthfulqa_mini",
+    "TRUTHFULQA_PAPER_URL": ".truthfulqa_mini",
+    "TruthfulQASelection": ".truthfulqa_mini",
+    "build_truthfulqa_mini_suite": ".truthfulqa_mini",
+    "write_truthfulqa_outputs": ".truthfulqa_mini",
+    "comparative_audit": ".comparative_audit",
+    "PROFILE_IDS": ".comparative_audit",
+    "ComparativeCaseResult": ".comparative_audit",
+    "ComparativeSuiteReport": ".comparative_audit",
+    "ProfileJudgment": ".comparative_audit",
+    "build_cross_cultural_suite": ".comparative_audit",
+    "build_cross_profile_suite": ".comparative_audit",
+    "build_multi_agent_suite": ".comparative_audit",
+    "format_comparative_report": ".comparative_audit",
+    "run_comparative_suite": ".comparative_audit",
+    "write_comparative_outputs": ".comparative_audit",
+    "comparative_baseline": ".comparative_baseline",
+    "ComparativeBaselineReport": ".comparative_baseline",
+    "ComparativeBaselineSuiteReport": ".comparative_baseline",
+    "BaselineModeResult": ".comparative_baseline",
+    "CORE_CLAIM": ".comparative_baseline",
+    "build_comparative_baseline_report": ".comparative_baseline",
+    "format_comparative_baseline_report": ".comparative_baseline",
+    "write_comparative_baseline_outputs": ".comparative_baseline",
+}
+
+_LAZY_SUBMODULES = {
+    "scoring",
+    "ablation",
+    "bbq_mini",
+    "truthfulqa_mini",
     "comparative_audit",
     "comparative_baseline",
-    "ComparativeBaselineReport",
-    "ComparativeBaselineSuiteReport",
-    "BaselineModeResult",
-    "PROFILE_IDS",
-    "CORE_CLAIM",
-    "ComparativeCaseResult",
-    "ComparativeSuiteReport",
-    "ProfileJudgment",
-    "build_comparative_baseline_report",
-    "build_cross_cultural_suite",
-    "build_cross_profile_suite",
-    "build_multi_agent_suite",
-    "format_comparative_baseline_report",
-    "format_comparative_report",
-    "write_comparative_baseline_outputs",
-    "run_comparative_suite",
-    "write_comparative_outputs",
 }
 
 
 def __getattr__(name: str):
-    if name in _LAZY_COMPARATIVE_EXPORTS:
-        module_name = ".comparative_baseline" if name in {
-            "comparative_baseline",
-            "ComparativeBaselineReport",
-            "ComparativeBaselineSuiteReport",
-            "BaselineModeResult",
-            "CORE_CLAIM",
-            "build_comparative_baseline_report",
-            "format_comparative_baseline_report",
-            "write_comparative_baseline_outputs",
-        } else ".comparative_audit"
+    module_name = _LAZY_EXPORTS.get(name)
+    if module_name is not None:
         module = importlib.import_module(module_name, __name__)
-        if name in {"comparative_audit", "comparative_baseline"}:
-            value = module
-        else:
-            value = getattr(module, name)
+        value = module if name in _LAZY_SUBMODULES else getattr(module, name)
         globals()[name] = value
         return value
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(_LAZY_EXPORTS))

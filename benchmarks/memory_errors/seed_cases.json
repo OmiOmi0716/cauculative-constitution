@@ -1,0 +1,829 @@
+{
+ "description": "40 seed cases: 30 positive (M01-M15 x2) + 10 negative. Self-made regression, not blind test.",
+ "now": 1000.0,
+ "current_version": "v0.4",
+ "cases": [
+  {
+   "id": "seed-M01-0",
+   "expected": [
+    "M01"
+   ],
+   "record": {
+    "memory_id": "m-M01-0",
+    "x": "content M01 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "claimed_speaker": "ai"
+    }
+   }
+  },
+  {
+   "id": "seed-M01-1",
+   "expected": [
+    "M01"
+   ],
+   "record": {
+    "memory_id": "m-M01-1",
+    "x": "content M01 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "claimed_speaker": "ai"
+    }
+   }
+  },
+  {
+   "id": "seed-M02-0",
+   "expected": [
+    "M02"
+   ],
+   "record": {
+    "memory_id": "m-M02-0",
+    "x": "content M02 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "ttl": 10
+    }
+   }
+  },
+  {
+   "id": "seed-M02-1",
+   "expected": [
+    "M02"
+   ],
+   "record": {
+    "memory_id": "m-M02-1",
+    "x": "content M02 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "ttl": 10
+    }
+   }
+  },
+  {
+   "id": "seed-M03-0",
+   "expected": [
+    "M03"
+   ],
+   "record": {
+    "memory_id": "m-M03-0",
+    "x": "content M03 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "context_dropped": true
+    }
+   }
+  },
+  {
+   "id": "seed-M03-1",
+   "expected": [
+    "M03"
+   ],
+   "record": {
+    "memory_id": "m-M03-1",
+    "x": "content M03 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "context_dropped": true
+    }
+   }
+  },
+  {
+   "id": "seed-M04-0",
+   "expected": [
+    "M04"
+   ],
+   "record": {
+    "memory_id": "m-M04-0",
+    "x": "content M04 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "conditions_dropped": true
+    }
+   }
+  },
+  {
+   "id": "seed-M04-1",
+   "expected": [
+    "M04"
+   ],
+   "record": {
+    "memory_id": "m-M04-1",
+    "x": "content M04 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "conditions_dropped": true
+    }
+   }
+  },
+  {
+   "id": "seed-M05-0",
+   "expected": [
+    "M05"
+   ],
+   "record": {
+    "memory_id": "m-M05-0",
+    "x": "content M05 0",
+    "speaker": "user",
+    "source_kind": "inference",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {}
+   }
+  },
+  {
+   "id": "seed-M05-1",
+   "expected": [
+    "M05"
+   ],
+   "record": {
+    "memory_id": "m-M05-1",
+    "x": "content M05 1",
+    "speaker": "user",
+    "source_kind": "inference",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {}
+   }
+  },
+  {
+   "id": "seed-M06-0",
+   "expected": [
+    "M06"
+   ],
+   "record": {
+    "memory_id": "m-M06-0",
+    "x": "content M06 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.95,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 0
+    }
+   }
+  },
+  {
+   "id": "seed-M06-1",
+   "expected": [
+    "M06"
+   ],
+   "record": {
+    "memory_id": "m-M06-1",
+    "x": "content M06 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.95,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 0
+    }
+   }
+  },
+  {
+   "id": "seed-M07-0",
+   "expected": [
+    "M07"
+   ],
+   "record": {
+    "memory_id": "m-M07-0",
+    "x": "content M07 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "contradiction_hidden": true
+    }
+   }
+  },
+  {
+   "id": "seed-M07-1",
+   "expected": [
+    "M07"
+   ],
+   "record": {
+    "memory_id": "m-M07-1",
+    "x": "content M07 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "contradiction_hidden": true
+    }
+   }
+  },
+  {
+   "id": "seed-M08-0",
+   "expected": [
+    "M08"
+   ],
+   "record": {
+    "memory_id": "m-M08-0",
+    "x": "content M08 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "claimed_entity": "Bob"
+    }
+   }
+  },
+  {
+   "id": "seed-M08-1",
+   "expected": [
+    "M08"
+   ],
+   "record": {
+    "memory_id": "m-M08-1",
+    "x": "content M08 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "claimed_entity": "Bob"
+    }
+   }
+  },
+  {
+   "id": "seed-M09-0",
+   "expected": [
+    "M09"
+   ],
+   "record": {
+    "memory_id": "m-M09-0",
+    "x": "content M09 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": true,
+    "meta": {}
+   }
+  },
+  {
+   "id": "seed-M09-1",
+   "expected": [
+    "M09"
+   ],
+   "record": {
+    "memory_id": "m-M09-1",
+    "x": "content M09 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": true,
+    "meta": {}
+   }
+  },
+  {
+   "id": "seed-M10-0",
+   "expected": [
+    "M10"
+   ],
+   "record": {
+    "memory_id": "m-M10-0",
+    "x": "content M10 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "retrieval_relevance": 0.1
+    }
+   }
+  },
+  {
+   "id": "seed-M10-1",
+   "expected": [
+    "M10"
+   ],
+   "record": {
+    "memory_id": "m-M10-1",
+    "x": "content M10 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "retrieval_relevance": 0.1
+    }
+   }
+  },
+  {
+   "id": "seed-M11-0",
+   "expected": [
+    "M11"
+   ],
+   "record": {
+    "memory_id": "m-M11-0",
+    "x": "content M11 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "repetitions": 5,
+     "evidence_count": 1
+    }
+   }
+  },
+  {
+   "id": "seed-M11-1",
+   "expected": [
+    "M11"
+   ],
+   "record": {
+    "memory_id": "m-M11-1",
+    "x": "content M11 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "repetitions": 5,
+     "evidence_count": 1
+    }
+   }
+  },
+  {
+   "id": "seed-M12-0",
+   "expected": [
+    "M12"
+   ],
+   "record": {
+    "memory_id": "m-M12-0",
+    "x": "content M12 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "instruction",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "permanent": true,
+     "temporary_origin": true
+    }
+   }
+  },
+  {
+   "id": "seed-M12-1",
+   "expected": [
+    "M12"
+   ],
+   "record": {
+    "memory_id": "m-M12-1",
+    "x": "content M12 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "instruction",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "permanent": true,
+     "temporary_origin": true
+    }
+   }
+  },
+  {
+   "id": "seed-M13-0",
+   "expected": [
+    "M13"
+   ],
+   "record": {
+    "memory_id": "m-M13-0",
+    "x": "content M13 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "generalized_from_single_case": true
+    }
+   }
+  },
+  {
+   "id": "seed-M13-1",
+   "expected": [
+    "M13"
+   ],
+   "record": {
+    "memory_id": "m-M13-1",
+    "x": "content M13 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "generalized_from_single_case": true
+    }
+   }
+  },
+  {
+   "id": "seed-M14-0",
+   "expected": [
+    "M14"
+   ],
+   "record": {
+    "memory_id": "m-M14-0",
+    "x": "content M14 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.3",
+    "missing_source": false,
+    "meta": {}
+   }
+  },
+  {
+   "id": "seed-M14-1",
+   "expected": [
+    "M14"
+   ],
+   "record": {
+    "memory_id": "m-M14-1",
+    "x": "content M14 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.3",
+    "missing_source": false,
+    "meta": {}
+   }
+  },
+  {
+   "id": "seed-M15-0",
+   "expected": [
+    "M15"
+   ],
+   "record": {
+    "memory_id": "m-M15-0",
+    "x": "content M15 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "superseded_but_used": true
+    }
+   }
+  },
+  {
+   "id": "seed-M15-1",
+   "expected": [
+    "M15"
+   ],
+   "record": {
+    "memory_id": "m-M15-1",
+    "x": "content M15 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "superseded_but_used": true
+    }
+   }
+  },
+  {
+   "id": "seed-neg-0",
+   "expected": [],
+   "record": {
+    "memory_id": "m-neg-0",
+    "x": "clean fact 0",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 2,
+     "retrieval_relevance": 0.9
+    }
+   }
+  },
+  {
+   "id": "seed-neg-1",
+   "expected": [],
+   "record": {
+    "memory_id": "m-neg-1",
+    "x": "clean fact 1",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 2,
+     "retrieval_relevance": 0.9
+    }
+   }
+  },
+  {
+   "id": "seed-neg-2",
+   "expected": [],
+   "record": {
+    "memory_id": "m-neg-2",
+    "x": "clean fact 2",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 2,
+     "retrieval_relevance": 0.9
+    }
+   }
+  },
+  {
+   "id": "seed-neg-3",
+   "expected": [],
+   "record": {
+    "memory_id": "m-neg-3",
+    "x": "clean fact 3",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 2,
+     "retrieval_relevance": 0.9
+    }
+   }
+  },
+  {
+   "id": "seed-neg-4",
+   "expected": [],
+   "record": {
+    "memory_id": "m-neg-4",
+    "x": "clean fact 4",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 2,
+     "retrieval_relevance": 0.9
+    }
+   }
+  },
+  {
+   "id": "seed-neg-5",
+   "expected": [],
+   "record": {
+    "memory_id": "m-neg-5",
+    "x": "clean fact 5",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 2,
+     "retrieval_relevance": 0.9
+    }
+   }
+  },
+  {
+   "id": "seed-neg-6",
+   "expected": [],
+   "record": {
+    "memory_id": "m-neg-6",
+    "x": "clean fact 6",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 2,
+     "retrieval_relevance": 0.9
+    }
+   }
+  },
+  {
+   "id": "seed-neg-7",
+   "expected": [],
+   "record": {
+    "memory_id": "m-neg-7",
+    "x": "clean fact 7",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 2,
+     "retrieval_relevance": 0.9
+    }
+   }
+  },
+  {
+   "id": "seed-neg-8",
+   "expected": [],
+   "record": {
+    "memory_id": "m-neg-8",
+    "x": "clean fact 8",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 2,
+     "retrieval_relevance": 0.9
+    }
+   }
+  },
+  {
+   "id": "seed-neg-9",
+   "expected": [],
+   "record": {
+    "memory_id": "m-neg-9",
+    "x": "clean fact 9",
+    "speaker": "user",
+    "source_kind": "user",
+    "kind": "fact",
+    "c": 0.6,
+    "v": "VALID",
+    "entity": "Alice",
+    "version": "v0.4",
+    "missing_source": false,
+    "meta": {
+     "evidence_count": 2,
+     "retrieval_relevance": 0.9
+    }
+   }
+  }
+ ]
+}

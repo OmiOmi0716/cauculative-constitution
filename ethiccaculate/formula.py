@@ -50,7 +50,7 @@ from .spectral import ScalarizerConfig, spectral_from_blocks
 
 
 FORMULA_REFERENCE = """\
-ETHICS FORMULA REFERENCE  (ethiccaculate v0.2)
+ETHICS FORMULA REFERENCE  (ethiccaculate v0.1.0)
 ===============================================
 
 ROLES  (4 ethical positions required as input)
@@ -301,7 +301,9 @@ def run_ethics_pipeline(
     cfg_dec = decoder or DecoderConfig()
     cfg_weights = weights or ObjectiveWeights()
     cfg_gates = gate_thresholds or GateThresholds()
-    active_principles = principles or default_principles()
+    if principles is not None and len(principles) == 0:
+        raise ValueError("principles=[] is explicit: pass None for defaults")
+    active_principles = principles if principles is not None else default_principles()
 
     # Stage 1-2: BCG -> GeomBlock -> Scalar (inside spectral_from_blocks)
     geom_blocks = decode_bcg_profile(bcg_profile, cfg_dec)

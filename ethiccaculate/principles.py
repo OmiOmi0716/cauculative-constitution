@@ -265,6 +265,33 @@ def _evaluate_leaf(condition: dict[str, Any], context: dict[str, Any], principle
     raise ValueError(f"Unhandled operator: {operator}")
 
 
+_RULE_KEYS = {"all", "any", "not", "path", "reason", "severity", "suggested_fix",
+              "gt", "gte", "lt", "lte", "eq", "neq", "in", "not_in", "contains",
+              "exists", "gt_threshold", "gte_threshold", "lt_threshold",
+              "lte_threshold", "eq_threshold", "neq_threshold"}
+
+
+def validate_rule(rule: Any, depth: int = 0) -> None:
+    """Reject malformed rule DSL instead of silently disabling constraints."""
+    if depth > 32 or not isinstance(rule, dict) or not rule:
+        raise ValueError(f"Invalid rule: {rule!r}")
+    unknown = set(rule) - _RULE_KEYS
+    if unknown:
+        raise ValueError(f"Unknown rule keys: {sorted(unknown)}")
+    for key in ("all", "any"):
+        if key in rule:
+            if not isinstance(rule[key], list) or not rule[key]:
+                raise ValueError(f"Rule '{key}' must be a non-empty list")
+            for item in rule[key]:
+                validate_rule(item, depth + 1)
+            return
+    if "not" in rule:
+        validate_rule(rule["not"], depth + 1)
+        return
+    if not isinstance(rule.get("path"), str) or not rule["path"]:
+        raise ValueError(f"Rule leaf missing path: {rule!r}")
+
+
 def _rule_matches(rule: dict[str, Any], context: dict[str, Any], principle: Principle) -> bool:
     if "all" in rule:
         return all(_rule_matches(item, context, principle) for item in rule["all"])
@@ -337,6 +364,7 @@ def _check_rule_based_principle(
 ) -> ViolationRecord | None:
     context = {"state": state, "event": event, "move": move}
     for rule in principle.violation_rules:
+        validate_rule(rule)
         if _rule_matches(rule, context, principle):
             return _violation_from_rule(rule, principle, state, event, move)
     return None

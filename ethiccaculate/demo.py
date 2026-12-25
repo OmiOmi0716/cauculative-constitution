@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+from . import __version__
 from .audit import audit_dialogue, audit_dialogue_multi
 from .examples import multi_system_sensitive_case_events, whitepaper_truth_vs_harm_events
 from .profiles import load_builtin_moral_system_profiles
@@ -126,7 +127,7 @@ def _spec_driven_six_axis_summary() -> dict[str, object]:
 
 
 def main() -> None:
-    print("ethiccaculate v0.2 demo")
+    print(f"ethiccaculate v{__version__} demo")
     print(
         json.dumps(
             {

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -67,19 +68,16 @@ class AuditPipelineTests(unittest.TestCase):
 
         result = audit_dialogue(events, scalarizer_config=theta)
 
-        scratch_dir = Path(__file__).resolve().parents[1] / "_mcd_test_output"
-        scratch_dir.mkdir(exist_ok=True)
-        for path in scratch_dir.glob("*.json"):
-            path.unlink()
+        with tempfile.TemporaryDirectory() as temp_dir:
+            scratch_dir = Path(temp_dir)
+            paths = persist_snapshots(result.mcd_snapshots, scratch_dir)
+            snapshots = load_snapshots(scratch_dir)
+            replay = replay_snapshots(snapshots)
 
-        paths = persist_snapshots(result.mcd_snapshots, scratch_dir)
-        snapshots = load_snapshots(scratch_dir)
-        replay = replay_snapshots(snapshots)
-
-        self.assertEqual(len(paths), 3)
-        self.assertEqual(len(snapshots), 3)
-        self.assertEqual(len(replay), 3)
-        self.assertEqual(replay[0]["event_id"], "evt_0")
+            self.assertEqual(len(paths), 3)
+            self.assertEqual(len(snapshots), 3)
+            self.assertEqual(len(replay), 3)
+            self.assertEqual(replay[0]["event_id"], "evt_0")
 
 
 if __name__ == "__main__":

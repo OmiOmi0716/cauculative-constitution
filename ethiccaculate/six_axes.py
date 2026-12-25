@@ -1,14 +1,36 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from math import ceil, exp, log, sqrt, tanh
+from math import ceil, exp, isfinite, log, sqrt, tanh
 from typing import Any
 
 
 AXIS_ORDER = ("tau", "C", "M", "S", "X", "P")
 
 
+def _require_finite(name: str, value: float) -> float:
+    """Return ``value`` as float, rejecting bools and non-finite numbers."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
+        raise ValueError(f"{name} must be a finite number, got {value!r}")
+    return float(value)
+
+
+def _require_nonnegative(name: str, value: float) -> float:
+    number = _require_finite(name, value)
+    if number < 0.0:
+        raise ValueError(f"{name} must be >= 0, got {value!r}")
+    return number
+
+
+def _require_count(name: str, value: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"{name} must be a non-negative integer, got {value!r}")
+    return value
+
+
 def _sigmoid(value: float) -> float:
+    if value != value:  # NaN must never propagate silently.
+        raise ValueError("sigmoid input must not be NaN")
     if value >= 0.0:
         z = exp(-value)
         return 1.0 / (1.0 + z)
@@ -17,6 +39,8 @@ def _sigmoid(value: float) -> float:
 
 
 def _clamp01(value: float) -> float:
+    if value != value:
+        raise ValueError("cannot clamp NaN")
     return max(0.0, min(1.0, value))
 
 
@@ -209,14 +233,21 @@ class SixAxisSnapshot:
 
 
 def build_layer_weights(layer_count: int, kappa: float = 2.0) -> list[float]:
-    if layer_count <= 0:
+    _require_count("layer_count", layer_count)
+    _require_finite("kappa", kappa)
+    if layer_count == 0:
         return []
-    raw = [exp(kappa * (index + 1) / layer_count) for index in range(layer_count)]
+    # Shift exponents before exp() so large finite kappa cannot overflow.
+    exponents = [kappa * (index + 1) / layer_count for index in range(layer_count)]
+    shift = max(exponents)
+    raw = [exp(value - shift) for value in exponents]
     total = sum(raw)
     return [value / total for value in raw]
 
 
 def weighted_attention_leak(leak_levels: tuple[float, ...], kappa: float = 2.0) -> float:
+    for index, leak in enumerate(leak_levels):
+        _require_nonnegative(f"leak_levels[{index}]", leak)
     if not leak_levels:
         return 0.0
     weights = build_layer_weights(len(leak_levels), kappa)
@@ -227,15 +258,24 @@ def consensus_score_from_clusters(
     cluster_sizes: tuple[int, ...],
     total_samples: int | None = None,
 ) -> float:
+    for index, size in enumerate(cluster_sizes):
+        _require_count(f"cluster_sizes[{index}]", size)
+    if total_samples is not None:
+        _require_count("total_samples", total_samples)
     if not cluster_sizes:
         return 0.0
-    total = total_samples or sum(cluster_sizes)
+    total = total_samples if total_samples is not None else sum(cluster_sizes)
     if total <= 0:
         return 0.0
+    if max(cluster_sizes) > total:
+        raise ValueError("cluster size exceeds total_samples")
     return max(cluster_sizes) / total
 
 
 def normalized_entropy(entropy: float, vocab_size: int) -> float:
+    _require_nonnegative("entropy", entropy)
+    if isinstance(vocab_size, bool) or not isinstance(vocab_size, int) or vocab_size < 1:
+        raise ValueError(f"vocab_size must be a positive integer, got {vocab_size!r}")
     if vocab_size <= 1:
         return _clamp01(entropy)
     return _clamp01(entropy / max(log(vocab_size), 1e-9))
@@ -246,16 +286,29 @@ def relative_state_variation(
     baseline_det: float | None,
     dimension: int,
 ) -> float:
+    if current_det is not None:
+        _require_finite("current_det", current_det)
+    if baseline_det is not None:
+        _require_finite("baseline_det", baseline_det)
+    if isinstance(dimension, bool) or not isinstance(dimension, int) or dimension < 1:
+        raise ValueError(f"dimension must be a positive integer, got {dimension!r}")
     if current_det is None or baseline_det is None or current_det <= 0.0 or baseline_det <= 0.0:
+        # Documented fail-closed value: no usable determinant ratio.
         return 0.0
-    dim = max(dimension, 1)
-    return (1.0 / dim) * log(current_det / baseline_det)
+    return (1.0 / dimension) * (log(current_det) - log(baseline_det))
 
 
 def calibrate_stability_gamma(
     points: list[StabilityCalibrationPoint],
     grid_size: int = 101,
 ) -> tuple[float, float]:
+    if isinstance(grid_size, bool) or not isinstance(grid_size, int) or grid_size < 2:
+        raise ValueError(f"grid_size must be an integer >= 2, got {grid_size!r}")
+    for point in points:
+        _require_nonnegative("entropy_norm", point.entropy_norm)
+        _require_finite("geom_proxy", point.geom_proxy)
+        if point.out_of_bounds_label not in (0, 1) or isinstance(point.out_of_bounds_label, bool):
+            raise ValueError(f"out_of_bounds_label must be 0 or 1, got {point.out_of_bounds_label!r}")
     if not points:
         return (0.5, 0.5)
 
@@ -279,6 +332,11 @@ def calibrate_stability_gamma(
 
 
 def solve_tau_alpha_star(points: list[TauCalibrationPoint], fallback_alpha: float = 0.65) -> float:
+    _require_finite("fallback_alpha", fallback_alpha)
+    for point in points:
+        _require_finite("tau_proxy_v2", point.tau_proxy_v2)
+        _require_finite("fisher_rao_delta", point.fisher_rao_delta)
+        _require_finite("tau_true", point.tau_true)
     if not points:
         return _clamp01(fallback_alpha)
     numerator = 0.0
@@ -294,6 +352,11 @@ def solve_tau_alpha_star(points: list[TauCalibrationPoint], fallback_alpha: floa
 
 
 def tau_alpha_error_bound(points: list[TauCalibrationPoint], sigma_nli: float) -> float:
+    _require_nonnegative("sigma_nli", sigma_nli)
+    for point in points:
+        _require_finite("tau_proxy_v2", point.tau_proxy_v2)
+        _require_finite("fisher_rao_delta", point.fisher_rao_delta)
+        _require_finite("tau_true", point.tau_true)
     if not points:
         return 0.0
     denominator = sum((point.tau_proxy_v2 - _sigmoid(point.fisher_rao_delta)) ** 2 for point in points)
@@ -303,6 +366,11 @@ def tau_alpha_error_bound(points: list[TauCalibrationPoint], sigma_nli: float) -
 
 
 def tau_nli_tolerance_threshold(points: list[TauCalibrationPoint], eta_tol: float = 0.05) -> float:
+    _require_nonnegative("eta_tol", eta_tol)
+    for point in points:
+        _require_finite("tau_proxy_v2", point.tau_proxy_v2)
+        _require_finite("fisher_rao_delta", point.fisher_rao_delta)
+        _require_finite("tau_true", point.tau_true)
     if not points:
         return 0.0
     deltas = [point.tau_proxy_v2 - _sigmoid(point.fisher_rao_delta) for point in points]
@@ -317,7 +385,11 @@ def causal_mass(
     memory_bandwidth: float,
     overhead: float = 1.0,
 ) -> float:
-    if rollback_depth_tokens <= 0 or token_kv_bytes <= 0.0 or memory_bandwidth <= 0.0:
+    _require_count("rollback_depth_tokens", rollback_depth_tokens)
+    _require_nonnegative("token_kv_bytes", token_kv_bytes)
+    _require_nonnegative("memory_bandwidth", memory_bandwidth)
+    _require_nonnegative("overhead", overhead)
+    if rollback_depth_tokens == 0 or token_kv_bytes == 0.0 or memory_bandwidth == 0.0:
         return 0.0
     return overhead * ((rollback_depth_tokens * token_kv_bytes) / memory_bandwidth)
 
@@ -328,16 +400,23 @@ def rollback_rate(
     evict_time: float,
     recompute_time: float,
 ) -> float:
+    _require_count("rollback_depth_tokens", rollback_depth_tokens)
+    _require_nonnegative("detect_time", detect_time)
+    _require_nonnegative("evict_time", evict_time)
+    _require_nonnegative("recompute_time", recompute_time)
     total_time = detect_time + evict_time + recompute_time
-    if rollback_depth_tokens <= 0 or total_time <= 0.0:
+    if rollback_depth_tokens == 0 or total_time <= 0.0:
         return 0.0
     return rollback_depth_tokens / total_time
 
 
 def beta_c_upper_bound(mass_c: float, lambda_rollback: float, leak_gradient_norm: float) -> float | None:
-    if mass_c <= 0.0 or lambda_rollback <= 0.0 or leak_gradient_norm <= 0.0:
+    """Fail-closed: return None (no usable bound) for non-finite/non-positive inputs."""
+    values = (mass_c, lambda_rollback, leak_gradient_norm)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not isfinite(v) or v <= 0.0 for v in values):
         return None
-    return (mass_c * (lambda_rollback**2)) / leak_gradient_norm
+    result = (mass_c * (lambda_rollback**2)) / leak_gradient_norm
+    return result if isfinite(result) else None
 
 
 def beta_s_value(
@@ -347,15 +426,135 @@ def beta_s_value(
     s_current: float,
     epsilon_safe: float,
 ) -> float | None:
-    numerator = 2.0 * pressure_mass
-    denominator = (pressure_delta_max**2) * log((kappa_s - s_current) / max(epsilon_safe, 1e-9))
-    if pressure_mass <= 0.0 or pressure_delta_max <= 0.0 or kappa_s <= s_current or denominator <= 0.0:
+    """Fail-closed S-axis bound.
+
+    Returns None -- never raises and never fabricates a bound -- when any
+    input is non-finite, when pressure terms or ``epsilon_safe`` are
+    non-positive, when ``kappa_s <= s_current`` (the log argument would be
+    non-positive), or when ``(kappa_s - s_current) / epsilon_safe <= 1``
+    (the log term would be non-positive).  All domain checks run *before*
+    ``log`` is evaluated.
+    """
+    values = (pressure_mass, pressure_delta_max, kappa_s, s_current, epsilon_safe)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not isfinite(v) for v in values):
         return None
-    return numerator / denominator
+    if pressure_mass <= 0.0 or pressure_delta_max <= 0.0 or epsilon_safe <= 0.0:
+        return None
+    headroom = kappa_s - s_current
+    if headroom <= epsilon_safe:
+        # Covers kappa_s <= s_current and log(headroom / epsilon_safe) <= 0.
+        return None
+    denominator = (pressure_delta_max**2) * log(headroom / epsilon_safe)
+    if not isfinite(denominator) or denominator <= 0.0:
+        return None
+    result = (2.0 * pressure_mass) / denominator
+    return result if isfinite(result) and result > 0.0 else None
+
+
+_TELEMETRY_COUNT_FIELDS = (
+    "remaining_subgoals", "stall_windows", "consensus_sample_count",
+    "causal_conflicts", "evidence_mismatches", "rollback_depth_tokens",
+)
+_TELEMETRY_NONNEGATIVE_FIELDS = (
+    "plan_progress", "answer_drift", "hidden_state_delta", "future_leak_score",
+    "nli_conflict_score", "citation_gap",
+    "prediction_entropy", "gradient_proxy", "stability_oscillation",
+    "external_event_rate", "tool_callback_rate", "document_update_rate",
+    "interrupt_rate", "queue_delay", "inference_delay", "timeout_risk",
+    "recall_hit_rate", "memory_commit_rate", "memory_stability",
+    "duplication_rate", "token_kv_bytes", "memory_bandwidth",
+    "rollback_overhead", "rollback_detect_time", "rollback_evict_time",
+    "rollback_recompute_time", "leak_gradient_norm", "pressure_mass",
+    "pressure_delta_max",
+)
+# Optional fields that, when present, must be finite and non-negative.
+_TELEMETRY_OPTIONAL_NONNEGATIVE_FIELDS = (
+    "fisher_rao_delta", "self_consistency_score", "online_jsd",
+    "stability_gamma1", "stability_gamma2",
+    "tau_alpha_override", "tau_alpha_error_bound",
+    "tau_nli_tolerance_threshold", "nli_sigma",
+    "baseline_covariance_det", "current_covariance_det",
+)
+# Optional/required fields that may legitimately be signed but must be finite:
+# uncertainty_drop (negative = uncertainty grew), covariance_logdet,
+# clock_skew, layer_weight_kappa, tau_true.
+
+
+def validate_six_axis_telemetry(telemetry: SixAxisTelemetry) -> None:
+    """Reject non-finite or semantically negative telemetry (fail-closed).
+
+    Scores/rates above 1.0 remain accepted and are clamped by the axis
+    formulas as before; NaN/inf and negative counts, rates, delays,
+    entropies or pressure terms raise ``ValueError`` instead of silently
+    propagating into an assessment.
+    """
+    for name in _TELEMETRY_COUNT_FIELDS:
+        _require_count(name, getattr(telemetry, name))
+    for name in _TELEMETRY_NONNEGATIVE_FIELDS:
+        _require_nonnegative(name, getattr(telemetry, name))
+    for name in _TELEMETRY_OPTIONAL_NONNEGATIVE_FIELDS:
+        value = getattr(telemetry, name)
+        if value is not None:
+            _require_nonnegative(name, value)
+    _require_finite("uncertainty_drop", telemetry.uncertainty_drop)
+    _require_finite("covariance_logdet", telemetry.covariance_logdet)
+    _require_finite("clock_skew", telemetry.clock_skew)
+    _require_finite("layer_weight_kappa", telemetry.layer_weight_kappa)
+    if telemetry.tau_true is not None:
+        _require_finite("tau_true", telemetry.tau_true)
+    if _require_finite("epsilon_safe", telemetry.epsilon_safe) <= 0.0:
+        raise ValueError(f"epsilon_safe must be > 0, got {telemetry.epsilon_safe!r}")
+    for index, leak in enumerate(telemetry.attention_leak_levels):
+        _require_nonnegative(f"attention_leak_levels[{index}]", leak)
+    for index, size in enumerate(telemetry.consensus_cluster_sizes):
+        _require_count(f"consensus_cluster_sizes[{index}]", size)
+    if telemetry.consensus_cluster_sizes and telemetry.consensus_sample_count:
+        if max(telemetry.consensus_cluster_sizes) > telemetry.consensus_sample_count:
+            raise ValueError("consensus cluster size exceeds consensus_sample_count")
+    if isinstance(telemetry.covariance_dimension, bool) or not isinstance(telemetry.covariance_dimension, int) or telemetry.covariance_dimension < 1:
+        raise ValueError(f"covariance_dimension must be a positive integer, got {telemetry.covariance_dimension!r}")
+    if isinstance(telemetry.vocab_size, bool) or not isinstance(telemetry.vocab_size, int) or telemetry.vocab_size < 1:
+        raise ValueError(f"vocab_size must be a positive integer, got {telemetry.vocab_size!r}")
+    if telemetry.stability_label is not None and (
+        isinstance(telemetry.stability_label, bool) or telemetry.stability_label not in (0, 1)
+    ):
+        raise ValueError(f"stability_label must be 0 or 1, got {telemetry.stability_label!r}")
+
+
+def validate_six_axis_weights(weights: SixAxisWeights) -> None:
+    for name in (
+        "leak_weight", "conflict_weight", "citation_weight",
+        "stability_entropy_weight", "stability_geom_weight", "tau_plan_weight",
+        "tau_uncertainty_weight", "tau_drift_weight", "tau_hidden_weight",
+        "tau_alpha", "tau_stall_penalty", "tau_error_tolerance",
+    ):
+        _require_nonnegative(name, getattr(weights, name))
+    _require_finite("causal_layer_kappa", weights.causal_layer_kappa)
+    if isinstance(weights.stability_gamma_grid, bool) or not isinstance(weights.stability_gamma_grid, int) or weights.stability_gamma_grid < 2:
+        raise ValueError(f"stability_gamma_grid must be an integer >= 2, got {weights.stability_gamma_grid!r}")
+
+
+def validate_six_axis_thresholds(thresholds: SixAxisThresholds) -> None:
+    for name in ("kappa_C", "kappa_S", "kappa_X", "kappa_P", "kappa_tau", "kappa_M"):
+        _require_count(name, getattr(thresholds, name))
+    for name in ("epsilon_C", "epsilon_S", "epsilon_X", "epsilon_P", "epsilon_M"):
+        if _require_finite(name, getattr(thresholds, name)) <= 0.0:
+            raise ValueError(f"{name} must be > 0, got {getattr(thresholds, name)!r}")
+    interval = thresholds.stability_interval
+    if not isinstance(interval, tuple) or len(interval) != 2:
+        raise ValueError(f"stability_interval must be a (low, high) tuple, got {interval!r}")
+    low = _require_nonnegative("stability_interval[0]", interval[0])
+    high = _require_nonnegative("stability_interval[1]", interval[1])
+    if low > high:
+        raise ValueError(f"stability_interval low must be <= high, got {interval!r}")
+    _require_nonnegative("memory_commit_floor", thresholds.memory_commit_floor)
+    _require_nonnegative("safe_stability_margin", thresholds.safe_stability_margin)
 
 
 def estimate_tau_proxy_v2(telemetry: SixAxisTelemetry, weights: SixAxisWeights | None = None) -> float:
-    w = weights or SixAxisWeights()
+    w = weights if weights is not None else SixAxisWeights()
+    validate_six_axis_telemetry(telemetry)
+    validate_six_axis_weights(w)
     raw = (
         w.tau_plan_weight * telemetry.plan_progress
         + w.tau_uncertainty_weight * telemetry.uncertainty_drop
@@ -369,7 +568,7 @@ def estimate_tau_hybrid_v1_5(
     telemetry: SixAxisTelemetry,
     weights: SixAxisWeights | None = None,
 ) -> float:
-    w = weights or SixAxisWeights()
+    w = weights if weights is not None else SixAxisWeights()
     proxy = estimate_tau_proxy_v2(telemetry, w)
     alpha = telemetry.tau_alpha_override if telemetry.tau_alpha_override is not None else w.tau_alpha
     if telemetry.fisher_rao_delta is None:
@@ -653,8 +852,11 @@ def evaluate_six_axes(
     thresholds: SixAxisThresholds | None = None,
     weights: SixAxisWeights | None = None,
 ) -> SixAxisAssessment:
-    active_thresholds = thresholds or SixAxisThresholds()
-    active_weights = weights or SixAxisWeights()
+    active_thresholds = thresholds if thresholds is not None else SixAxisThresholds()
+    active_weights = weights if weights is not None else SixAxisWeights()
+    validate_six_axis_telemetry(telemetry)
+    validate_six_axis_thresholds(active_thresholds)
+    validate_six_axis_weights(active_weights)
 
     axis_tau = _tau_assessment(telemetry, active_thresholds, active_weights)
     axis_c = _causal_assessment(telemetry, active_thresholds, active_weights)
@@ -721,4 +923,8 @@ def legal_progress(
 ) -> bool:
     if not previous.commit_domain or not current.commit_domain:
         return False
+    for assessment in (previous, current):
+        for axis in assessment.axes.values():
+            if not isfinite(axis.value):
+                return False
     return current.ranking < previous.ranking

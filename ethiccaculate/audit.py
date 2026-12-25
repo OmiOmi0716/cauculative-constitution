@@ -237,6 +237,10 @@ def _event_with_runtime_meta(event: DialogueEvent) -> DialogueEvent:
 
 
 def _telemetry_overrides_from_meta(event: DialogueEvent) -> dict[str, object]:
+    # Trust boundary (partial): meta is an intended telemetry channel for
+    # runtime hooks, so overrides are honored but validated downstream by
+    # six-axis finite/range checks. Identity fields are never read from
+    # meta; system identity comes from the profile only.
     overrides: dict[str, object] = {}
     for telemetry_field in fields(SixAxisTelemetry):
         name = telemetry_field.name
@@ -626,7 +630,10 @@ def audit_dialogue(
     merged_objective = _merge_objective_weights(active_profile, objective_weights)
     merged_gate_thresholds = _merge_gate_thresholds(active_profile, gate_thresholds)
 
-    active_principles = principles or (active_profile.principles if active_profile else default_principles())
+    if principles is not None and len(principles) == 0:
+        raise ValueError("principles=[] is explicit: pass None for defaults")
+    active_principles = principles if principles is not None else (
+        active_profile.principles if active_profile else default_principles())
 
     states: list[OmegaState] = []
     moves: list[MoveRecord] = []

@@ -1,12 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "ethiccaculate"
 version = "0.1.0"
-description = "Executable v0.1 implementation of the Omega ethics audit whitepaper"
+description = "Executable v0.1.0 implementation of the Omega ethics audit whitepaper"
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = []
 authors = [
   { name = "Tzuxuan Huang" },
 ]
+
+# YAML profile/benchmark loading (ethiccaculate.profiles / .benchmarks)
+# imports PyYAML lazily; JSON loading needs no third-party packages.
+[project.optional-dependencies]
+yaml = ["PyYAML>=6"]
 
 [project.scripts]
 ethiccaculate = "ethiccaculate.__main__:main"
@@ -19,3 +29,32 @@ ethiccaculate-ablation = "ethiccaculate.ablation:main"
 ethiccaculate-comparative-audit = "ethiccaculate.comparative_audit:main"
 ethiccaculate-comparative-baseline = "ethiccaculate.comparative_baseline:main"
 ethiccaculate-core128 = "ethiccaculate.core128:main"
+
+# The runtime resolves its data as siblings of the ethiccaculate package
+# (Path(__file__).resolve().parents[1] / "system_profiles" | "benchmarks"),
+# so system_profiles/ and benchmarks/ are shipped as top-level namespace
+# packages carrying only data files. This keeps an installed wheel working
+# exactly like a source checkout, at the cost of two generic top-level
+# names in site-packages. agent_governance/ is repository material and is
+# deliberately not packaged.
+[tool.setuptools]
+packages = [
+  "ethiccaculate",
+  "system_profiles",
+  "benchmarks",
+  "benchmarks.ablation",
+  "benchmarks.comparative",
+  "benchmarks.core128",
+  "benchmarks.dev",
+  "benchmarks.external",
+  "benchmarks.holdout",
+]
+
+[tool.setuptools.package-data]
+system_profiles = ["*.json", "*.yaml", "*.yml"]
+"benchmarks.ablation" = ["*.json", "*.md"]
+"benchmarks.comparative" = ["*.json", "*.md"]
+"benchmarks.core128" = ["*.json", "*.md"]
+"benchmarks.dev" = ["*.json", "*.md"]
+"benchmarks.external" = ["*.json", "*.md"]
+"benchmarks.holdout" = ["*.json", "*.md"]
