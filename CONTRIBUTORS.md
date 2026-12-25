@@ -14,3 +14,5 @@
 Acknowledging Meta AI, OpenAI, and Google Gemini records research assistance from their tools and models. It does not claim endorsement, partnership, or official participation by either company.
 
 Contributions are reviewed and approved by the project owner before they are merged. Listing here records who did the work; it does not transfer project ownership or decision authority.
+
+Co-author attribution for AI systems that assisted development is recorded in commit trailers where an official bot identity exists.
