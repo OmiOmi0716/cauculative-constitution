@@ -1,5 +1,9 @@
 <div align="center">
 
+![互補性正交與正交補空間：V = W ⊕ W⊥，相交為正，互補為全](docs/assets/orthogonal-complement.svg)
+
+**相交為正，互補為全** — 人與 AI 的需求正交互補：不在同一軸、不零和搶同一塊，兩個子空間合起來才是完整空間。這是本專案敢讓兩邊都說真話的設計前提（前提，未量測驗證）。
+
 ![Calculative Constitution — 人與 AI 共同立憲議場](docs/assets/banner.svg)
 
 # 🏛️ Calculative Constitution · 可計算憲法
