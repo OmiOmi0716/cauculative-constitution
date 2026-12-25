@@ -32,6 +32,13 @@
 
 > 靈感與 credit：[live-panel-skill](https://github.com/ythx-101/live-panel-skill)（MIT，JSON → 會動架構圖、光點/log/計數）與 [Archify](https://github.com/tt-a1i/archify)（Apache-2.0，typed JSON → 驗證後互動架構圖）。本專案為獨立重實作，未複製其程式碼；感謝兩專案把「架構圖自己會動」做成開源工具。
 
+## Contributors
+
+- **OmiOmi0716** — project author and owner.
+- **小豬 (Muse)**, **Meta AI**, **OpenAI** — AI contributors acknowledged for research assistance; tools and models that supported development. This does not claim endorsement, partnership, or official participation by any company.
+
+See [CONTRIBUTORS.md](CONTRIBUTORS.md). Blind-test procedure: [docs/BLIND_TEST_PROTOCOL.md](docs/BLIND_TEST_PROTOCOL.md) (status: NOT_RUN).
+
 ## 🎯 兩個核心
 
 | 核心 | 是什麼 |
@@ -712,9 +719,3 @@ Frozen runtime outputs:
 </details>
 
 
-## Contributors
-
-- **OmiOmi0716** — project author / owner
-- **小豬 (Muse)**, **Meta AI**, **OpenAI** — AI contributors acknowledged for research assistance; tools and models that supported development. This does not claim endorsement, partnership, or official participation by any company.
-
-See [CONTRIBUTORS.md](CONTRIBUTORS.md). Blind-test procedure: [docs/BLIND_TEST_PROTOCOL.md](docs/BLIND_TEST_PROTOCOL.md) (status: NOT_RUN).
