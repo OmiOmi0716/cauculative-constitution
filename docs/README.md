@@ -62,3 +62,13 @@ python3 -m unittest discover -s tests   # 測試數（2026-12-25 實跑 240，�
 python3 tools/benchmark_report.py       # 重產 benchmarks/REPORT.md 與跑分牆
 git status                              # 跑完檢查有無寫檔副作用
 ```
+
+| [`STANDARDS_CROSSWALK.md`](STANDARDS_CROSSWALK.md) | 十標準對照表（分母40，對照≠合規） | 2026-12-25 |
+
+| [`PROV_GRAPH.md`](PROV_GRAPH.md) | PROV來源圖與半環標註 | 2026-12-25 |
+
+| [`FORMAL_VERIFICATION.md`](FORMAL_VERIFICATION.md) | 形式驗證介面與證據等級 | 2026-12-25 |
+
+| [`ADVERSARIAL_REGISTRY.md`](ADVERSARIAL_REGISTRY.md) | 對抗測試登記20類 | 2026-12-25 |
+
+| [`FAIRNESS_AND_CARDS.md`](FAIRNESS_AND_CARDS.md) | 公平指標/epsilon帳本/Model Cards | 2026-12-25 |

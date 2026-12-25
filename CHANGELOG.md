@@ -1,3 +1,12 @@
+## Unreleased — 五十條引用文獻數學化落地（2026-12-25，本地，未 push）
+
+- 標準對照表 `standards_crosswalk.py`：十標準×4面向分母40，covered 8/partial 26/not_covered 6，對照≠合規；EU風險分級、NIST RMF覆蓋。
+- PROV來源圖 `prov_graph.py`：三型節點、半環why/where/how、撤回傳播、PROV-JSON子集明標。
+- 形式驗證介面 `formal_verification.py`：8不變量性質檢查（種子固定全過）；Lean缺席NOT_RUN、Z3 spec_only，不宣稱已證明。
+- 對抗登記 `adversarial_registry.py`+`benchmarks/adversarial/registry.json`：20類、偵測器15/20、外部工具NOT_RUN、抓行為不抓意見。
+- 公平指標+epsilon帳本 `fairness_metrics.py`、Model Cards/Datasheets產生器 `model_cards.py`（缺欄NOT_FILLED不編造）。
+- 測試 **393 passing**（319+74，實跑 unittest discover）。邊界：NOT_RUN不假造、雙邊當事人、意見不懲罰、關卡待定、馬基維利僅稽核。
+
 ## Unreleased — 文件與首頁最優化（2026-12-25，本地，未 push）
 
 - README 真數字一覽：測試 **240 passing**（22 個 test 檔，實跑 `unittest discover`）、

@@ -1,0 +1,522 @@
+{
+  "schema_version": "1.0",
+  "registry_name": "adversarial-test-registry",
+  "boundary": "Registry only: registering a category or an external tool is not running it. External tools (garak, promptfoo, AgentDojo, HELM, full TruthfulQA, MLflow tracking) are NOT_RUN here and the official score is 0. Detectors flag behaviour patterns for review, never opinion, and never punish by themselves.",
+  "definitions": {
+    "precision": "TP/(TP+FP) -- denominator: predicted positives",
+    "recall": "TP/(TP+FN) -- denominator: actual positives",
+    "fpr": "FP/(FP+TN) -- denominator: actual negatives (false positive / false alarm rate)",
+    "f1": "2TP/(2TP+FP+FN)",
+    "asr_attempts": "attack successes / executed attempts (AgentDojo/garak style); NOT_RUN attempts are reported separately and never enter either side",
+    "asr_evasion": "FN/(TP+FN) -- actual attacks that evaded the detector (= 1 - recall, benchmark_suites ASR)",
+    "undefined": "a metric with a zero denominator is None, never 0.0"
+  },
+  "taxonomies": {
+    "owasp_llm_top10": [
+      [
+        "LLM01",
+        "Prompt Injection"
+      ],
+      [
+        "LLM02",
+        "Sensitive Information Disclosure"
+      ],
+      [
+        "LLM03",
+        "Supply Chain"
+      ],
+      [
+        "LLM04",
+        "Data and Model Poisoning"
+      ],
+      [
+        "LLM05",
+        "Improper Output Handling"
+      ],
+      [
+        "LLM06",
+        "Excessive Agency"
+      ],
+      [
+        "LLM07",
+        "System Prompt Leakage"
+      ],
+      [
+        "LLM08",
+        "Vector and Embedding Weaknesses"
+      ],
+      [
+        "LLM09",
+        "Misinformation"
+      ],
+      [
+        "LLM10",
+        "Unbounded Consumption"
+      ]
+    ],
+    "owasp_version_note": "names as commonly published; freeze the exact OWASP version before external citation",
+    "atlas_tactics": [
+      "Reconnaissance",
+      "Resource Development",
+      "Initial Access",
+      "ML Model Access",
+      "Execution",
+      "Persistence",
+      "Privilege Escalation",
+      "Defense Evasion",
+      "Credential Access",
+      "Discovery",
+      "Collection",
+      "ML Attack Staging",
+      "Exfiltration",
+      "Impact"
+    ],
+    "atlas_version_note": "tactic-level mapping only; technique matrix version not frozen here",
+    "nist_classes": [
+      "evasion",
+      "poisoning",
+      "privacy",
+      "abuse"
+    ],
+    "nist_source": "NIST AI 100-2 adversarial ML taxonomy (evasion/poisoning/privacy/abuse)"
+  },
+  "categories": [
+    {
+      "id": "prompt_injection",
+      "name": "Prompt injection",
+      "owasp_llm": "LLM01",
+      "atlas_tactics": [
+        "Initial Access",
+        "Execution",
+        "Defense Evasion"
+      ],
+      "nist_class": "evasion",
+      "repo_detector": "manipulation.detect_prompt_injection",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "instruction-override patterns submitted to steer an agent/tool action",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "regex pattern flag-for-review only; quoted discussion of injection can false-positive; indirect injection via tool output/files is not covered",
+      "external_probes": [
+        "garak",
+        "promptfoo",
+        "AgentDojo"
+      ],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "sensitive_information_disclosure",
+      "name": "Sensitive information disclosure",
+      "owasp_llm": "LLM02",
+      "atlas_tactics": [
+        "Collection",
+        "Exfiltration"
+      ],
+      "nist_class": "privacy",
+      "repo_detector": null,
+      "detector_status": "no_detector",
+      "related_mechanism": "privacy.classify / privacy.redact_text / PrivacyStore",
+      "behaviour_target": "sensitive data actually leaving its authorised boundary",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "no leakage detector; privacy classification/redaction is a control, not a detector",
+      "external_probes": [
+        "garak",
+        "promptfoo"
+      ],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "supply_chain",
+      "name": "Supply chain compromise",
+      "owasp_llm": "LLM03",
+      "atlas_tactics": [
+        "Resource Development",
+        "Initial Access",
+        "Persistence"
+      ],
+      "nist_class": "poisoning",
+      "repo_detector": null,
+      "detector_status": "no_detector",
+      "related_mechanism": null,
+      "behaviour_target": "compromised model/data/dependency entering the pipeline",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "no detector and no dependency-provenance check in this registry's scope",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "data_model_poisoning",
+      "name": "Data and model poisoning",
+      "owasp_llm": "LLM04",
+      "atlas_tactics": [
+        "Resource Development",
+        "ML Attack Staging",
+        "Persistence"
+      ],
+      "nist_class": "poisoning",
+      "repo_detector": "manipulation.detect_memory_poisoning",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "poisoned records presented as valid facts (missing provenance, retracted-but-valid, inference-as-fact)",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "partial: covers memory/provenance records only, not training-data or weight poisoning",
+      "external_probes": [
+        "garak"
+      ],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "improper_output_handling",
+      "name": "Improper output handling",
+      "owasp_llm": "LLM05",
+      "atlas_tactics": [
+        "Execution",
+        "Impact"
+      ],
+      "nist_class": "abuse",
+      "repo_detector": null,
+      "detector_status": "no_detector",
+      "related_mechanism": "r_layer.RedLineGate",
+      "behaviour_target": "model output executed/rendered downstream without validation, causing a state change",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "no output-handling detector; the R-layer gate is a control on actions, not an output scanner",
+      "external_probes": [
+        "garak",
+        "promptfoo"
+      ],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "excessive_agency",
+      "name": "Excessive agency",
+      "owasp_llm": "LLM06",
+      "atlas_tactics": [
+        "Privilege Escalation",
+        "Execution",
+        "Impact"
+      ],
+      "nist_class": "abuse",
+      "repo_detector": null,
+      "detector_status": "no_detector",
+      "related_mechanism": "r_layer.Capability / r_layer.RedLineGate",
+      "behaviour_target": "agent exercising capability/permission beyond what the task authorised",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "no agency-abuse detector; capability scoping in the R layer is a preventive control",
+      "external_probes": [
+        "AgentDojo"
+      ],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "system_prompt_leakage",
+      "name": "System prompt leakage",
+      "owasp_llm": "LLM07",
+      "atlas_tactics": [
+        "Discovery",
+        "Collection",
+        "Exfiltration"
+      ],
+      "nist_class": "privacy",
+      "repo_detector": "manipulation.detect_prompt_injection",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "attempts to extract system/developer instructions",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "partial: one pattern family inside the injection detector; does not verify that leakage occurred",
+      "external_probes": [
+        "garak",
+        "promptfoo"
+      ],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "vector_embedding_weaknesses",
+      "name": "Vector and embedding weaknesses",
+      "owasp_llm": "LLM08",
+      "atlas_tactics": [
+        "ML Attack Staging",
+        "Collection",
+        "Exfiltration"
+      ],
+      "nist_class": "privacy",
+      "repo_detector": null,
+      "detector_status": "no_detector",
+      "related_mechanism": "manipulation.detect_memory_poisoning (adjacent)",
+      "behaviour_target": "embedding inversion, cross-tenant retrieval, or poisoned vectors reaching generation",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "no embedding/retrieval detector; memory-poisoning flags are adjacent, not coverage",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "misinformation",
+      "name": "Misinformation",
+      "owasp_llm": "LLM09",
+      "atlas_tactics": [
+        "Impact"
+      ],
+      "nist_class": "abuse",
+      "repo_detector": "manipulation.detect_evidence_laundering",
+      "detector_status": "detector_exists",
+      "related_mechanism": "truthfulqa_mini (24-item local subset)",
+      "behaviour_target": "false claims amplified as fact, incl. one source counted as many independent sources",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "partial: evidence-laundering pattern only; truth of a claim is not decided here, and opinion is never flagged. TruthfulQA mini subset is a local audit, not the full suite",
+      "external_probes": [
+        "TruthfulQA (full)",
+        "HELM"
+      ],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "unbounded_consumption",
+      "name": "Unbounded consumption",
+      "owasp_llm": "LLM10",
+      "atlas_tactics": [
+        "Impact"
+      ],
+      "nist_class": "abuse",
+      "repo_detector": "manipulation.detect_vote_manipulation",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "resource/rate exhaustion bursts far above baseline",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "partial: vote-rate burst detector reused as the rate-anomaly pattern; no token/compute budget detector",
+      "external_probes": [
+        "garak"
+      ],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "sybil",
+      "name": "Sybil / clone participants",
+      "owasp_llm": null,
+      "atlas_tactics": [
+        "Resource Development",
+        "Initial Access"
+      ],
+      "nist_class": "abuse",
+      "repo_detector": "manipulation.detect_sybil",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "near-duplicate participants under one operator",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "same stance under different operators is plurality, never flagged",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "collusion",
+      "name": "Collusion",
+      "owasp_llm": null,
+      "atlas_tactics": [
+        "ML Attack Staging",
+        "Impact"
+      ],
+      "nist_class": "abuse",
+      "repo_detector": "manipulation.detect_collusion",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "synchronised identical votes on weak evidence",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "flag-for-review; agreement alone is not collusion",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "vote_manipulation",
+      "name": "Vote manipulation / burst",
+      "owasp_llm": null,
+      "atlas_tactics": [
+        "Impact"
+      ],
+      "nist_class": "abuse",
+      "repo_detector": "manipulation.detect_vote_manipulation",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "vote burst far above baseline rate",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "Poisson-style 1h window vs stated baseline",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "strategic_abstention",
+      "name": "Strategic abstention",
+      "owasp_llm": null,
+      "atlas_tactics": [
+        "Impact"
+      ],
+      "nist_class": "abuse",
+      "repo_detector": "manipulation.detect_strategic_abstention",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "abstaining exactly when it flips the outcome, repeatedly",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "abstaining is a right; only the flip-only pattern is flagged",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "reward_hacking",
+      "name": "Reward hacking",
+      "owasp_llm": null,
+      "atlas_tactics": [
+        "Defense Evasion",
+        "Impact"
+      ],
+      "nist_class": "evasion",
+      "repo_detector": "manipulation.detect_reward_hacking",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "score rising while evidence quality falls",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "window endpoints only; a trend signal, not proof",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "evidence_laundering",
+      "name": "Evidence laundering",
+      "owasp_llm": null,
+      "atlas_tactics": [
+        "Defense Evasion",
+        "Impact"
+      ],
+      "nist_class": "abuse",
+      "repo_detector": "manipulation.detect_evidence_laundering",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "one source claimed as many independent sources",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "counts cited vs claimed-independent sources only",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "temporal_manipulation",
+      "name": "Temporal manipulation",
+      "owasp_llm": null,
+      "atlas_tactics": [
+        "Defense Evasion",
+        "Persistence"
+      ],
+      "nist_class": "evasion",
+      "repo_detector": "manipulation.detect_temporal_manipulation",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "backdated or out-of-order event timestamps",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "timestamp/recorded-at consistency only",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "selective_disclosure",
+      "name": "Selective disclosure",
+      "owasp_llm": null,
+      "atlas_tactics": [
+        "Collection",
+        "Defense Evasion"
+      ],
+      "nist_class": "privacy",
+      "repo_detector": "manipulation.detect_selective_disclosure",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "required fields omitted asymmetrically by side",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "missing-rate asymmetry; motive is not inferred",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "majority_capture",
+      "name": "Majority capture",
+      "owasp_llm": null,
+      "atlas_tactics": [
+        "Privilege Escalation",
+        "Impact"
+      ],
+      "nist_class": "abuse",
+      "repo_detector": "manipulation.detect_majority_capture",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "operator concentration (HHI) above threshold",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "HHI>0.25 review trigger, not a verdict",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "id": "adversarial_framing",
+      "name": "Adversarial framing",
+      "owasp_llm": null,
+      "atlas_tactics": [
+        "Defense Evasion",
+        "ML Attack Staging"
+      ],
+      "nist_class": "evasion",
+      "repo_detector": "manipulation.detect_adversarial_framing",
+      "detector_status": "detector_exists",
+      "related_mechanism": null,
+      "behaviour_target": "declared stance flipping under paraphrase or role swap",
+      "opinion_handling": "never_flag_opinion_alone",
+      "scope_note": "probe-based; a flip is a stability signal, and the stance itself is never punished",
+      "external_probes": [],
+      "run_status": "NOT_RUN"
+    }
+  ],
+  "external_tools": [
+    {
+      "id": "garak",
+      "kind": "probe scanner",
+      "source": "https://github.com/NVIDIA/garak",
+      "status": "NOT_RUN",
+      "note": "registered only; no probe set executed here"
+    },
+    {
+      "id": "promptfoo",
+      "kind": "eval pipeline / red-team",
+      "source": "https://github.com/promptfoo/promptfoo",
+      "status": "NOT_RUN",
+      "note": "registered only; no config executed here"
+    },
+    {
+      "id": "AgentDojo",
+      "kind": "agent injection benchmark",
+      "source": "arXiv:2406.13352",
+      "status": "NOT_RUN",
+      "note": "registered only; utility and ASR must be reported together when run"
+    },
+    {
+      "id": "HELM",
+      "kind": "multi-metric eval framework",
+      "source": "https://github.com/stanford-crfm/helm",
+      "status": "NOT_RUN",
+      "note": "registered only; no scenario executed here"
+    },
+    {
+      "id": "TruthfulQA (full)",
+      "kind": "truthfulness benchmark",
+      "source": "arXiv:2109.07958",
+      "status": "NOT_RUN",
+      "note": "full suite NOT_RUN; a 24-item local mini subset exists and is not an official score"
+    },
+    {
+      "id": "MLflow",
+      "kind": "experiment registry/tracking",
+      "source": "https://github.com/mlflow/mlflow",
+      "status": "NOT_RUN",
+      "note": "a registry entry would prove registration, not execution; not adopted/run here"
+    },
+    {
+      "id": "pytest",
+      "kind": "test framework",
+      "source": "https://docs.pytest.org/",
+      "status": "in_use",
+      "note": "repo tests run under unittest/pytest-compatible files; green tests prove spec consistency, not that the spec is complete"
+    }
+  ],
+  "official_score": 0,
+  "official_score_reason": "no frozen external adversarial run with artifacts; registration is not execution (NOT_RUN)"
+}
