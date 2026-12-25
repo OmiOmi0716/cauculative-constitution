@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this prototype, please cite it as below. Scores marked NOT_RUN in the README were not executed and must not be cited as results."
+title: "Calculative Constitution: a human-AI co-constitution prototype"
+authors:
+  - alias: OmiOmi0716
+repository-code: "https://github.com/OmiOmi0716/cauculative-constitution"
+license: Apache-2.0
+keywords:
+  - AI alignment
+  - constitutional AI
+  - deliberation
+  - auditability
+  - memory provenance

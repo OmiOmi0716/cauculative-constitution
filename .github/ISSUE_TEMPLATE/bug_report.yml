@@ -1,0 +1,23 @@
+name: Bug report
+description: Something runs wrong, crashes, or silently passes when it should fail
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the exact command/input and the full error or wrong output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: Fail-closed is the house rule — crashing or silently passing are both bugs.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit / Python version
+      placeholder: "commit abc1234, Python 3.12"

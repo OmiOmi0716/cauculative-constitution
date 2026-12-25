@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Claims and limitations
+    url: https://github.com/OmiOmi0716/cauculative-constitution/blob/main/CLAIMS_AND_LIMITATIONS.md
+    about: Read what this prototype does and does not claim before filing.
+  - name: Security report
+    url: https://github.com/OmiOmi0716/cauculative-constitution/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.

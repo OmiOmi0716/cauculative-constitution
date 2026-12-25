@@ -1,0 +1,17 @@
+# Safe, non-rewriting hooks only: no formatter is enforced yet, so adopting
+# pre-commit cannot suddenly reformat the existing codebase.
+# Install (optional, local): pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: '\.md$'
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ['--maxkb=1024']
+      - id: detect-private-key

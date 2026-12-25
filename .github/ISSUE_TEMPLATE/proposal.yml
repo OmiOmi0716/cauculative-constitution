@@ -1,0 +1,20 @@
+name: Mechanism / clause proposal
+description: Propose a mechanism, clause, or benchmark — from either side of the chamber
+labels: ["proposal"]
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose — what problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: formal
+    attributes:
+      label: Formal sketch
+      description: Definitions, formula, worked example, boundary. Mathematics is the common language; metaphor after, labelled as metaphor.
+  - type: textarea
+    id: falsify
+    attributes:
+      label: How would we know it fails?
+      description: Test, counterexample, or NOT_RUN condition. Dissent is preserved verbatim and never punished.
