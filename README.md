@@ -8,11 +8,11 @@
 **不是人類單方立憲、AI 被迫遵守。**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-240%20passing-37d67a?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-319%20passing-37d67a?style=for-the-badge)
 ![Seats](https://img.shields.io/badge/seats-30%20%2B%2030-c9a227?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-prototype-ff8c42?style=for-the-badge)
 
-[🏛️ 議場 LIVE demo](platform/index.html) · [📐 平台設計與邊界](platform/PLATFORM.md) · [⚖️ 稽核引擎](ethiccaculate/) · [🕊️ 非懲罰與言論保障](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) · [📋 主張與限制](CLAIMS_AND_LIMITATIONS.md) · [📐 v0.4 規格](docs/V04_SPEC.md) · [🧾 CHANGELOG](CHANGELOG.md)
+[🏛️ 議場 LIVE demo](platform/index.html) · [📐 平台設計與邊界](platform/PLATFORM.md) · [⚖️ 稽核引擎](ethiccaculate/) · [🕊️ 非懲罰與言論保障](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) · [📋 主張與限制](CLAIMS_AND_LIMITATIONS.md) · [📐 v0.4 規格](docs/V04_SPEC.md) · [🧾 CHANGELOG](CHANGELOG.md) · [🗂️ 文件索引](docs/README.md) · [📚 文獻引用表](docs/LITERATURE.md)
 
 </div>
 
@@ -31,6 +31,21 @@
 一張 JSON（[`docs/architecture.json`](docs/architecture.json)）產生會動的架構圖：光點沿線流動、節點呼吸、log 輪播、計數真數字。產生器 [`tools/architecture_diagram.py`](tools/architecture_diagram.py)（Python 標準庫、零依賴）先驗證 schema、文字溢位、節點重疊與每個節點的 provenance，再輸出動畫 SVG 與互動 HTML；驗證不過就不出圖。
 
 > 靈感與 credit：[live-panel-skill](https://github.com/ythx-101/live-panel-skill)（MIT，JSON → 會動架構圖、光點/log/計數）與 [Archify](https://github.com/tt-a1i/archify)（Apache-2.0，typed JSON → 驗證後互動架構圖）。本專案為獨立重實作，未複製其程式碼；感謝兩專案把「架構圖自己會動」做成開源工具。
+
+## 🔢 真數字一覽（2026-12-25 實跑／實數）
+
+| 項目 | 真數字 | 怎麼查 |
+|---|---|---|
+| 測試 | **319 passing** | `python3 -m unittest discover -s tests` |
+| 議場席位 | 人類 **30** ＋ AI **30**（去名化數字代號） | [`platform/index.html`](platform/index.html) |
+| 本倉跑分 | 12 套：已跑 **9**、`NOT_RUN` **3**（記憶種子／ETHICS 風格種子／盲測） | [`benchmarks/REPORT.md`](benchmarks/REPORT.md)（程式產生） |
+| 外部套件註冊 | 10 套：`MINI_LOCAL` **2**（TruthfulQA/BBQ 各 24 例）、`NOT_RUN` **8**、官方分數 **0** | [`benchmarks/suites/`](benchmarks/suites/) |
+| 座標平衡 | 10 座標＝**9** 入憲＋馬基維利**僅稽核**；重心 [0.901, 0.919, 0.873, 0.780, 0.830, 0.820] | [`docs/COORDINATE_BALANCE.md`](docs/COORDINATE_BALANCE.md) |
+| 外部盲測 | **NOT_RUN**（協議已預註冊，未執行；NOT_RUN 不是 0 分、不是通過） | [`docs/BLIND_TEST_PROTOCOL.md`](docs/BLIND_TEST_PROTOCOL.md) |
+| 文獻查證 | 14 項逐項標狀態（正式出版／預印本／未核實欄位） | [`docs/LITERATURE.md`](docs/LITERATURE.md) |
+
+> 分數凍結於產出它的 commit，重跑可能漂移；mini／種子是子集或自製，非官方分數。
+> 雙邊都是當事人；馬基維利僅稽核、不入憲判準。
 
 ## Benchmark suites 跑分套件
 
@@ -62,8 +77,8 @@ See [CONTRIBUTORS.md](CONTRIBUTORS.md). Blind-test procedure: [docs/BLIND_TEST_P
 
 > 開發中、未發布。完整規格精簡版見 [`docs/V04_SPEC.md`](docs/V04_SPEC.md)，
 > 逐項變更見 [`CHANGELOG.md`](CHANGELOG.md)。
-> 測試數目前寫「**31＋新增**」佔位，待主線填實數；
-> 佔位期間不得把 31 讀作 v0.4 現行總數。
+> 測試數 **319**（2026-12-25 實跑 `unittest discover`，全過）；
+> 舊佔位寫法「31＋新增」與中途數字 101／197 已被此實數取代，勿再引用。
 
 | 項目 | v0.4 狀態 |
 |---|---|
@@ -71,7 +86,7 @@ See [CONTRIBUTORS.md](CONTRIBUTORS.md). Blind-test procedure: [docs/BLIND_TEST_P
 | 🌫️ U 層（不確定性層） | 六軸之外記錄證據不足／矛盾／來源不明／過期／推論越界；門檻阻擋或降級棄答，不被其他軸抵銷 |
 | 🔁 雙向驗證 | 正向推導逐步重算＋反向依賴圖追溯、一致性、資訊損失、反例搜尋、修正後子圖重驗 |
 | 🛠️ P0 修復 | ① 穩定軸高熵崩潰改失敗關閉（守衛先於對數等運算）；② 快照 ID 路徑穿越被拒（嚴格驗證、父目錄檢查、不覆寫、原子寫入） |
-| 🧪 測試 | **197** |
+| 🧪 測試 | **319 passing** |
 | 📌 分數凍結 | 下方 OMB 等分數凍結於舊 commit、非現行 HEAD 輸出；重跑可能漂移（例：Core-128 舊值 0.990805、現行檔案 0.961927），漂移照實記錄 |
 
 錯誤分類 M01–M15、八項成組指標與三態驗收（通過／失敗／未執行）見規格 §5、§8、§9；
@@ -166,6 +181,10 @@ py -m ethiccaculate.scoring --rubric v0.3
 | [`docs/assets/`](docs/assets/) | 議場橫幅、全景、總覽圖（動畫 SVG） |
 | [`docs/V04_SPEC.md`](docs/V04_SPEC.md) | v0.4 規格精簡版：兩核心、M01–M15、架構、模組、指標、驗證、已知洞、文獻查證 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 版本變更紀錄（v0.4 Unreleased 逐項） |
+| [`docs/README.md`](docs/README.md) | 文件索引（核心規格／數學附錄／跑分證據地圖） |
+| [`docs/LITERATURE.md`](docs/LITERATURE.md) | 文獻引用表（14 項查證狀態：記憶／審議／跑分） |
+| [`coordinate_balance/`](coordinate_balance/) | 座標平衡量測層（9 入憲＋馬基維利僅稽核） |
+| [`memory_provenance/`](memory_provenance/) | 記憶來源引擎原型 |
 
 ## ⚠️ 邊界與已知洞（不裝）
 

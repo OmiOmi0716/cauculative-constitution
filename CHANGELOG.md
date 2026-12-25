@@ -1,3 +1,14 @@
+## Unreleased — 文件與首頁最優化（2026-12-25，本地，未 push）
+
+- README 真數字一覽：測試 **240 passing**（22 個 test 檔，實跑 `unittest discover`）、
+  本倉跑分 12 套（已跑 9／NOT_RUN 3）、外部套件 10 套（MINI_LOCAL 2／NOT_RUN 8／官方分數 0）、
+  座標 9 入憲＋馬基維利僅稽核、盲測 NOT_RUN；舊數字 31＋新增／101／197 明標已被取代。
+- 新增 `docs/LITERATURE.md` 文獻引用表（14 項：MemTrace/PACMI/MemGuard/LoCoMo/Source Monitoring/
+  PRISM/Algorithmic Pluralism/Habermas/CCAI/Polis/MASK/MACHIAVELLI/ELEPHANT/AbstentionBench，
+  逐項查證狀態；MemTrace 同名三篇消歧、MASK/MACHIAVELLI/ELEPHANT/AbstentionBench 未核實欄位明標）。
+- 新增 `docs/README.md` 文件索引；README 導覽與 Repo 地圖補連結。未改任何程式邏輯。
+- 邊界不變：雙邊當事人、馬基維利僅稽核、盲測 NOT_RUN。
+
 ## Unreleased — 座標平衡指標
 
 - `coordinate_balance/`：十座標 profiles.json + schema 驗證 + 數學核心（距離/重心/bridging/maximin/AI定位/紅線先行/U層）。
