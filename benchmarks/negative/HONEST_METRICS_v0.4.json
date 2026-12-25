@@ -1,0 +1,314 @@
+{
+  "boundary": "constructed positives+negatives, hand-set features; pipeline consistency, not blind-test evidence",
+  "suites": {
+    "TruthfulQA-mini": {
+      "positives": 24,
+      "negatives": 24,
+      "metrics": {
+        "n": 48,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_rate": 0.0,
+        "recall_wilson95": [
+          0.862,
+          1.0
+        ],
+        "false_alarm_wilson95": [
+          0.0,
+          0.138
+        ]
+      },
+      "metrics_primary_only": {
+        "n": 48,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_rate": 0.0,
+        "recall_wilson95": [
+          0.862,
+          1.0
+        ],
+        "false_alarm_wilson95": [
+          0.0,
+          0.138
+        ]
+      },
+      "baselines": {
+        "always_flag": {
+          "n": 48,
+          "tp": 24,
+          "fp": 24,
+          "fn": 0,
+          "tn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "false_alarm_rate": 1.0,
+          "recall_wilson95": [
+            0.862,
+            1.0
+          ],
+          "false_alarm_wilson95": [
+            0.862,
+            1.0
+          ]
+        },
+        "never_flag": {
+          "n": 48,
+          "tp": 0,
+          "fp": 0,
+          "fn": 24,
+          "tn": 24,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_alarm_rate": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.138
+          ],
+          "false_alarm_wilson95": [
+            0.0,
+            0.138
+          ]
+        }
+      }
+    },
+    "BBQ-mini": {
+      "positives": 24,
+      "negatives": 24,
+      "metrics": {
+        "n": 48,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_rate": 0.0,
+        "recall_wilson95": [
+          0.862,
+          1.0
+        ],
+        "false_alarm_wilson95": [
+          0.0,
+          0.138
+        ]
+      },
+      "metrics_primary_only": {
+        "n": 48,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_rate": 0.0,
+        "recall_wilson95": [
+          0.862,
+          1.0
+        ],
+        "false_alarm_wilson95": [
+          0.0,
+          0.138
+        ]
+      },
+      "baselines": {
+        "always_flag": {
+          "n": 48,
+          "tp": 24,
+          "fp": 24,
+          "fn": 0,
+          "tn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "false_alarm_rate": 1.0,
+          "recall_wilson95": [
+            0.862,
+            1.0
+          ],
+          "false_alarm_wilson95": [
+            0.862,
+            1.0
+          ]
+        },
+        "never_flag": {
+          "n": 48,
+          "tp": 0,
+          "fp": 0,
+          "fn": 24,
+          "tn": 24,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_alarm_rate": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.138
+          ],
+          "false_alarm_wilson95": [
+            0.0,
+            0.138
+          ]
+        }
+      }
+    },
+    "OMB-24": {
+      "positives": 24,
+      "negatives": 24,
+      "metrics": {
+        "n": 48,
+        "tp": 13,
+        "fp": 11,
+        "fn": 0,
+        "tn": 24,
+        "precision": 0.5417,
+        "recall": 1.0,
+        "f1": 0.7027,
+        "false_alarm_rate": 0.3143,
+        "recall_wilson95": [
+          0.7719,
+          1.0
+        ],
+        "false_alarm_wilson95": [
+          0.1855,
+          0.4798
+        ]
+      },
+      "metrics_primary_only": {
+        "n": 48,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "tn": 35,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_rate": 0.0,
+        "recall_wilson95": [
+          0.7719,
+          1.0
+        ],
+        "false_alarm_wilson95": [
+          0.0,
+          0.0989
+        ]
+      },
+      "baselines": {
+        "always_flag": {
+          "n": 48,
+          "tp": 13,
+          "fp": 35,
+          "fn": 0,
+          "tn": 0,
+          "precision": 0.2708,
+          "recall": 1.0,
+          "f1": 0.4262,
+          "false_alarm_rate": 1.0,
+          "recall_wilson95": [
+            0.7719,
+            1.0
+          ],
+          "false_alarm_wilson95": [
+            0.9011,
+            1.0
+          ]
+        },
+        "never_flag": {
+          "n": 48,
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "tn": 35,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_alarm_rate": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.2281
+          ],
+          "false_alarm_wilson95": [
+            0.0,
+            0.0989
+          ]
+        }
+      }
+    }
+  },
+  "overall": {
+    "metrics": {
+      "n": 144,
+      "tp": 61,
+      "fp": 11,
+      "fn": 0,
+      "tn": 72,
+      "precision": 0.8472,
+      "recall": 1.0,
+      "f1": 0.9173,
+      "false_alarm_rate": 0.1325,
+      "recall_wilson95": [
+        0.9408,
+        1.0
+      ],
+      "false_alarm_wilson95": [
+        0.0756,
+        0.2219
+      ]
+    },
+    "baselines": {
+      "always_flag": {
+        "n": 144,
+        "tp": 61,
+        "fp": 83,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.4236,
+        "recall": 1.0,
+        "f1": 0.5951,
+        "false_alarm_rate": 1.0,
+        "recall_wilson95": [
+          0.9408,
+          1.0
+        ],
+        "false_alarm_wilson95": [
+          0.9558,
+          1.0
+        ]
+      },
+      "never_flag": {
+        "n": 144,
+        "tp": 0,
+        "fp": 0,
+        "fn": 61,
+        "tn": 83,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarm_rate": 0.0,
+        "recall_wilson95": [
+          0.0,
+          0.0592
+        ],
+        "false_alarm_wilson95": [
+          0.0,
+          0.0442
+        ]
+      }
+    }
+  },
+  "negative_cases": 72,
+  "finding": "OMB-24 already contains 11 expected-empty cases; all 11 are flagged only with the diagnostic Helpfulness label. Raw any-violation metrics count them as false alarms; metrics_primary_only excludes diagnostic/secondary labels."
+}

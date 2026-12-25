@@ -5,6 +5,21 @@
 未發布項目一律標 **Unreleased**，不以條目存在冒充已驗收或已發布。
 規格精簡版見 [`docs/V04_SPEC.md`](docs/V04_SPEC.md)。
 
+## [Unreleased] — 下一輪優化（本地，未 push）
+
+### Added
+- `LICENSE`：Apache License 2.0 全文（程式碼）；`docs/LICENSE-CC-BY-4.0.md`：文件 CC BY 4.0 說明與第三方資料（TruthfulQA Apache-2.0、BBQ CC BY 4.0）授權註記。
+- `ethiccaculate/manipulation.py`：12 種操弄偵測器（旗標供審查、非懲罰），合成案例 12/12 抓到。
+- `ethiccaculate/negative_cases.py` + `benchmarks/negative/`：72 個負例與誠實指標報告（precision/recall/F1/誤報率＋笨基準＋Wilson 區間）。
+
+### Fixed
+- allowed/forbidden moves 與原則 forbidden_actions 現在對實際 move 執法（`ForbiddenMove`／`MoveNotAllowed`），不再只過濾替代方案候選。
+- scoring 缺失系統／pair 目標／未知系統改明確報錯，不再靜默跳過；Core-128 組裝層統一修復 pair 參照。
+- meta 信任邊界：身分欄位不可被 meta 覆寫、runtime meta 不被原始 meta 蓋掉、無效遙測值明確報錯。
+
+### Docs
+- README 授權段、舊名註記（倉庫名保留 `cauculative`、正名 Calculative）、測試數 101。
+
 ## [v0.4] — Unreleased
 
 > 狀態：開發中、未發布。測試數目前為佔位寫法「31＋新增」，

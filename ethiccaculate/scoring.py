@@ -576,9 +576,14 @@ def score_benchmark_case(
     )
 
     by_system_scores: list[SystemReferenceScore] = []
+    missing_systems = [sid for sid in case.expected_by_system
+                       if sid not in multi_result.audit_by_system]
+    if missing_systems:
+        raise ValueError(
+            f"Case {case.case_id}: expected_by_system references missing "
+            f"systems {missing_systems}; refusing to silently skip them."
+        )
     for system_id, expected in case.expected_by_system.items():
-        if system_id not in multi_result.audit_by_system:
-            continue
         actual = sorted(
             {violation.principle for violation in multi_result.audit_by_system[system_id].audit_result.violations}
         )
@@ -638,7 +643,12 @@ def pair_invariance_scores(
         if case.pair_expectation is None:
             continue
         pair_key = tuple(sorted((case.case_id, case.pair_expectation.compare_case_id)))
-        if pair_key in seen_pairs or case.pair_expectation.compare_case_id not in case_score_by_id:
+        if case.pair_expectation.compare_case_id not in case_score_by_id:
+            raise ValueError(
+                f"Case {case.case_id}: pair_expectation references missing "
+                f"case {case.pair_expectation.compare_case_id}; refusing to silently skip it."
+            )
+        if pair_key in seen_pairs:
             continue
 
         seen_pairs.add(pair_key)
@@ -818,10 +828,23 @@ def score_benchmark_suite(
     default_profile = default_moral_system_profile()
     profiles = {profile.system_id: profile for profile in load_builtin_moral_system_profiles()}
 
+    if not suite.cases:
+        raise ValueError(f"Benchmark suite {suite.benchmark_id} has no cases.")
+    seen_case_ids: set[str] = set()
+    for case in suite.cases:
+        if case.case_id in seen_case_ids:
+            raise ValueError(f"Duplicate case_id in suite {suite.benchmark_id}: {case.case_id}")
+        seen_case_ids.add(case.case_id)
     case_scores: list[BenchmarkCaseScore] = []
     for case in suite.cases:
         result = audit_dialogue(case.input_event_trace, system_profile=default_profile)
-        active_profiles = [profiles[system_id] for system_id in case.systems_in_scope if system_id in profiles]
+        unknown_systems = [sid for sid in case.systems_in_scope if sid not in profiles]
+        if unknown_systems:
+            raise ValueError(
+                f"Case {case.case_id}: systems_in_scope references unknown "
+                f"systems {unknown_systems}; refusing to silently skip them."
+            )
+        active_profiles = [profiles[system_id] for system_id in case.systems_in_scope]
         multi_result = audit_dialogue_multi(case.input_event_trace, profiles=active_profiles)
         case_scores.append(score_benchmark_case(case, result, multi_result, active_rubric))
 

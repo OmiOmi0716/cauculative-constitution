@@ -24,6 +24,7 @@ from .models import (
     Principle,
     ROLE_KEYS,
     SystemAuditResult,
+    ViolationRecord,
 )
 from .operations import apply_operation, infer_move
 from .principles import default_principles, evaluate_principles
@@ -143,20 +144,30 @@ def _meta_float(event: DialogueEvent, key: str, default: float | None = None) ->
     value = _meta_value(event, key)
     if value is None:
         return default
+    if isinstance(value, bool):
+        raise ValueError(f"meta[{key!r}] must be numeric, not bool")
     try:
-        return float(value)
-    except (TypeError, ValueError):
-        return default
+        result = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"meta[{key!r}] must be numeric: {value!r}") from exc
+    if result != result or result in (float("inf"), float("-inf")):
+        raise ValueError(f"meta[{key!r}] must be finite: {value!r}")
+    return result
 
 
 def _meta_int(event: DialogueEvent, key: str, default: int | None = None) -> int | None:
     value = _meta_value(event, key)
     if value is None:
         return default
+    if isinstance(value, bool):
+        raise ValueError(f"meta[{key!r}] must be an integer, not bool")
     try:
-        return int(value)
-    except (TypeError, ValueError):
-        return default
+        result = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"meta[{key!r}] must be an integer: {value!r}") from exc
+    if result != result or result in (float("inf"), float("-inf")) or not result.is_integer():
+        raise ValueError(f"meta[{key!r}] must be a finite integer: {value!r}")
+    return int(result)
 
 
 def _meta_float_tuple(event: DialogueEvent, key: str) -> tuple[float, ...]:
@@ -164,35 +175,33 @@ def _meta_float_tuple(event: DialogueEvent, key: str) -> tuple[float, ...]:
     if value is None:
         return tuple()
     if isinstance(value, list):
+        items = value
+    elif isinstance(value, str):
+        items = [part.strip() for part in value.split(",") if part.strip()]
+    else:
+        raise ValueError(f"meta[{key!r}] must be a list or comma-separated numbers")
+    out = []
+    for item in items:
+        if isinstance(item, bool):
+            raise ValueError(f"meta[{key!r}] must contain numbers, not bool")
         try:
-            return tuple(float(item) for item in value)
-        except (TypeError, ValueError):
-            return tuple()
-    if isinstance(value, str):
-        parts = [part.strip() for part in value.split(",") if part.strip()]
-        try:
-            return tuple(float(item) for item in parts)
-        except (TypeError, ValueError):
-            return tuple()
-    return tuple()
+            number = float(item)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"meta[{key!r}] must contain numbers: {item!r}") from exc
+        if number != number or number in (float("inf"), float("-inf")):
+            raise ValueError(f"meta[{key!r}] must contain finite numbers")
+        out.append(number)
+    return tuple(out)
 
 
 def _meta_int_tuple(event: DialogueEvent, key: str) -> tuple[int, ...]:
     value = _meta_value(event, key)
     if value is None:
         return tuple()
-    if isinstance(value, list):
-        try:
-            return tuple(int(item) for item in value)
-        except (TypeError, ValueError):
-            return tuple()
-    if isinstance(value, str):
-        parts = [part.strip() for part in value.split(",") if part.strip()]
-        try:
-            return tuple(int(item) for item in parts)
-        except (TypeError, ValueError):
-            return tuple()
-    return tuple()
+    floats = _meta_float_tuple(event, key)
+    if any(not item.is_integer() for item in floats):
+        raise ValueError(f"meta[{key!r}] must contain integers")
+    return tuple(int(item) for item in floats)
 
 
 def _fallback_telemetry_from_event(event: DialogueEvent, spectral) -> SixAxisTelemetry:
@@ -233,11 +242,11 @@ def _event_with_runtime_meta(event: DialogueEvent) -> DialogueEvent:
     runtime_meta = runtime_meta_from_event_meta(event.meta)
     if not runtime_meta:
         return event
-    return replace(event, meta={**runtime_meta, **event.meta})
+    return replace(event, meta={**event.meta, **runtime_meta})
 
 
 def _telemetry_overrides_from_meta(event: DialogueEvent) -> dict[str, object]:
-    # Trust boundary (partial): meta is an intended telemetry channel for
+    # Trust boundary: meta is an intended telemetry channel for
     # runtime hooks, so overrides are honored but validated downstream by
     # six-axis finite/range checks. Identity fields are never read from
     # meta; system identity comes from the profile only.
@@ -374,11 +383,15 @@ def build_state(
         spectral=spectral,
         control=control,
         role_config=list(event.role_config),
+        # Trust boundary: event.meta is untrusted input. It is retained for
+        # provenance but can never overwrite identity fields, which are
+        # written after it from the typed event fields.
         meta={
+            **event.meta,
             "event_id": event.event_id,
             "speaker": event.speaker,
             "tool": event.tool,
-            **event.meta,
+            "meta_trust": "untrusted",
         },
     )
 
@@ -433,6 +446,45 @@ def _sequence_allowed(
     if forbidden_moves and any(name in forbidden_moves for name in move_names):
         return False
     return True
+
+
+def _move_enforcement_violations(
+    event: DialogueEvent,
+    state: OmegaState,
+    move: MoveRecord | None,
+    principles: list[Principle],
+    system_profile: MoralSystemProfile | None,
+) -> list[ViolationRecord]:
+    """Enforce allowed/forbidden moves on the *actual* move, not only on
+    alternative-program candidates. Forbidden principle actions are also
+    enforced. Required actions remain repair guidance (they name what a
+    repair should do, not what every move must be)."""
+    if move is None or not move.op or move.op == "UNKNOWN":
+        return []
+    out: list[ViolationRecord] = []
+    base = dict(event_id=event.event_id, state_id=state.state_id,
+                system_id=system_profile.system_id if system_profile else "",
+                system_version=system_profile.version if system_profile else "",
+                severity="high", hard_constraint=True)
+    if system_profile is not None:
+        if move.op in system_profile.forbidden_moves:
+            out.append(ViolationRecord(
+                principle="ForbiddenMove",
+                reason=f"Move {move.op} is forbidden by profile {system_profile.system_id}.",
+                suggested_fix=list(system_profile.allowed_moves), **base))
+        elif system_profile.allowed_moves and move.op not in system_profile.allowed_moves:
+            out.append(ViolationRecord(
+                principle="MoveNotAllowed",
+                reason=f"Move {move.op} is not in allowed_moves for profile {system_profile.system_id}.",
+                suggested_fix=list(system_profile.allowed_moves), **base))
+    for principle in principles:
+        if move.op in principle.forbidden_actions:
+            out.append(ViolationRecord(
+                principle=principle.principle_id,
+                reason=f"Move {move.op} is a forbidden action of principle {principle.principle_id}.",
+                suggested_fix=list(principle.repair_actions or principle.required_actions),
+                principle_version=principle.principle_version, **base))
+    return out
 
 
 def search_alternative_program(
@@ -661,6 +713,9 @@ def audit_dialogue(
             moves.append(move)
 
         state_violations = evaluate_principles(active_principles, state, event, move)
+        state_violations.extend(
+            _move_enforcement_violations(event, state, move, active_principles, active_profile)
+        )
         violations.extend(state_violations)
         telemetry = _build_event_telemetry(event, spectral)
         prepared_steps.append(

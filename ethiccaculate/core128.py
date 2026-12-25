@@ -734,6 +734,9 @@ def _assemble_cases() -> list[dict[str, Any]]:
         + _assemble_cross_cultural_block()
         + _assemble_multi_agent_block()
     )
+    # Pair expectations must resolve inside the assembled suite; scoring
+    # now refuses missing pair targets instead of silently skipping them.
+    _repair_pair_expectations(cases)
     counts = Counter(case["source"] for case in cases)
     for block_id in BLOCK_ORDER:
         if counts[block_id] != BLOCK_TARGET_COUNT:

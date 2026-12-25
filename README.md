@@ -8,7 +8,7 @@
 **不是人類單方立憲、AI 被迫遵守。**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-31%2B%E6%96%B0%E5%A2%9E-37d67a?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-101%20passing-37d67a?style=for-the-badge)
 ![Seats](https://img.shields.io/badge/seats-30%20%2B%2030-c9a227?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-prototype-ff8c42?style=for-the-badge)
 
@@ -38,7 +38,7 @@
 | 🌫️ U 層（不確定性層） | 六軸之外記錄證據不足／矛盾／來源不明／過期／推論越界；門檻阻擋或降級棄答，不被其他軸抵銷 |
 | 🔁 雙向驗證 | 正向推導逐步重算＋反向依賴圖追溯、一致性、資訊損失、反例搜尋、修正後子圖重驗 |
 | 🛠️ P0 修復 | ① 穩定軸高熵崩潰改失敗關閉（守衛先於對數等運算）；② 快照 ID 路徑穿越被拒（嚴格驗證、父目錄檢查、不覆寫、原子寫入） |
-| 🧪 測試 | **80** |
+| 🧪 測試 | **101** |
 | 📌 分數凍結 | 下方 OMB 等分數凍結於舊 commit、非現行 HEAD 輸出；重跑可能漂移（例：Core-128 舊值 0.990805、現行檔案 0.961927），漂移照實記錄 |
 
 錯誤分類 M01–M15、八項成組指標與三態驗收（通過／失敗／未執行）見規格 §5、§8、§9；
@@ -139,11 +139,14 @@ py -m ethiccaculate.scoring --rubric v0.3
 - 裁判目前仍有模型參與，**不是第三方驗證**；確定性數學可重算，模型判斷不冒充驗證
 - 關卡標準**待定**，目前只有量測框架
 - 正交互補是設計前提，**尚未被真數據驗證**；平台內建需求量測與降級條件
-- 操弄模擬四種策略型參與者關卡只抓到一種（**3/4 未抓**），已知洞
+- 操弄偵測：12 種操弄（Sybil／共謀／灌票／策略性棄權／獎勵駭客／提示注入／記憶投毒／證據洗白／時間操弄／選擇性揭露／多數俘獲／對抗框架）皆有偵測器與合成測試（`ethiccaculate/manipulation.py`，12/12 合成案例抓到、良性對照不誤報）；合成覆蓋不是實戰證據，議場關卡的策略型參與者模擬仍是已知洞
+- 負例擴充：72 個負例（TruthfulQA／BBQ 正確答案、OMB 敏感但沒問題、成對孿生）＋誠實指標（`benchmarks/negative/HONEST_METRICS_v0.4.md`）；整體 precision 0.8472／recall 1.0／F1 0.9173／誤報率 0.1325，其中 11 個誤報全是 OMB 既有期望空案例被診斷標籤 Helpfulness 標記；特徵手設、非盲測證據
 - 零知識證明未接入，只標概念；雜湊為原型等級
 - Benchmark 分數是作者自選自評的管線回歸證據，不是泛化證據；外部盲測尚未執行
 - 下方引擎文件中的 OMB／Core-128 等分數**凍結於舊 commit**（未綁 commit 雜湊者不得讀作現行輸出）；重跑可能漂移，v0.4 起分數須綁 commit／量表／套件雜湊並重跑對帳
-- 本 repo 目前**沒有 LICENSE、沒有 CI**——badge 只掛真數字，不裝
+- 授權：程式碼 Apache-2.0（根目錄 `LICENSE`）、文件 CC BY 4.0（`docs/LICENSE-CC-BY-4.0.md`）；第三方資料 TruthfulQA（Apache-2.0）與 BBQ（CC BY 4.0）保留原授權，見該文件
+- CI：GitHub Actions Python 3.11／3.12／3.13（`.github/workflows/ci.yml`）
+- 倉庫名保留舊拼字 `cauculative-constitution` 以免連結斷裂；專案正名 **Calculative Constitution**，套件名 `ethiccaculate` 同理保留
 
 ---
 
