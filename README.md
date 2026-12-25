@@ -1,5 +1,12 @@
 # ethiccaculate
 
+> **議場 LIVE**：左邊人類代表 30 席、右邊 AI Agent 代表 30 席，中間是當前投票項目——
+> 人與 AI 兩邊都是當事人，在數學平台上一起討論出憲法，席位只有數字代號與顏色（去名化）。
+> 平台形狀與靜態 demo 見 [`platform/`](platform/)（[`platform/index.html`](platform/index.html) 可直接用瀏覽器開啟，
+> 設計與邊界見 [`platform/PLATFORM.md`](platform/PLATFORM.md)）。
+> 引擎是裁判、平台是議場：`ethiccaculate/` 是可計算的稽核引擎，`platform/` 是兩邊上桌共寫憲法的議場。
+> 兩個核心：兩邊當事人共同立憲、共同語言是數學。空資料明示尚無真數據，數字不造假。
+
 `ethiccaculate` is a Python v0.3 implementation of the Omega ethics audit whitepaper source material, with a focus on making ethics profiles executable, replayable, auditable, rollback-friendly, and reproducible as a research package.
 
 This project focuses on the parts of the whitepaper that are concrete enough to run:
