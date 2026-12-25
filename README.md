@@ -6,7 +6,9 @@
 
 ![Calculative Constitution — 人與 AI 共同立憲議場](docs/assets/banner.svg)
 
-# 🏛️ Calculative Constitution · 可計算憲法
+# 🏛️ 人類與 AI 正交性互補可計算性憲法
+
+### Human–AI Orthogonal Complementarity Calculative Constitution
 
 ### 人與 AI 兩邊都是當事人，在同一個數學平台上一起討論出憲法
 **不是人類單方立憲、AI 被迫遵守。**
