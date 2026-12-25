@@ -746,6 +746,8 @@ def recompute_pilot(record: Mapping) -> dict:
         "minority_opinions_preserved": all(
             c["minority_opinions_preserved"] for c in clause_reports),
         "recompute_matches_claims": not discrepancies,
+        "composition_five_plus_five": n_human==5 and n_ai==5,
+        "ai_families_ge_3": len(ai_families)>=3,
     }
     return {
         "experiment": "five_plus_five_pilot", "title": TITLE_ZH,

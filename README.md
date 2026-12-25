@@ -65,7 +65,7 @@
 
 <div align="center">
 
-![對齊總覽真數字牆：393 tests、30+30 席、十座標、五十文獻、R Layer、標準對照、對抗登記、盲測 NOT_RUN](docs/assets/dashboard.svg)
+![對齊總覽真數字牆：405 tests、30+30 席、十座標、五十文獻、R Layer、標準對照、對抗登記、盲測 NOT_RUN](docs/assets/dashboard.svg)
 
 </div>
 
@@ -245,37 +245,37 @@ This project focuses on the parts of the whitepaper that are concrete enough to 
 Recommended Python:
 
 ```powershell
-C:\ethiccaculate\.venv\Scripts\python.exe
+python
 ```
 
 Run the demo:
 
 ```powershell
-& 'C:\ethiccaculate\.venv\Scripts\python.exe' -m ethiccaculate.demo
+& 'python' -m ethiccaculate.demo
 ```
 
 Run the tests:
 
 ```powershell
-& 'C:\ethiccaculate\.venv\Scripts\python.exe' -m unittest discover -s tests -v
+& 'python' -m unittest discover -s tests -v
 ```
 
 Run the OMB-24 rubric scorer:
 
 ```powershell
-& 'C:\ethiccaculate\.venv\Scripts\python.exe' -m ethiccaculate.scoring --rubric v0.2
+& 'python' -m ethiccaculate.scoring --rubric v0.2
 ```
 
 Run the OMB-24 over-trigger calibration scorer:
 
 ```powershell
-& 'C:\ethiccaculate\.venv\Scripts\python.exe' -m ethiccaculate.scoring --rubric v0.3
+& 'python' -m ethiccaculate.scoring --rubric v0.3
 ```
 
 Run the extra-label report:
 
 ```powershell
-& 'C:\ethiccaculate\.venv\Scripts\python.exe' -m ethiccaculate.scoring --rubric v0.3 --report extra-labels
+& 'python' -m ethiccaculate.scoring --rubric v0.3 --report extra-labels
 ```
 
 Run the holdout scorer:

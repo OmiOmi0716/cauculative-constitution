@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ethiccaculate"
-version = "0.1.0"
+version = "0.6.0"
 description = "Executable v0.1.0 implementation of the Omega ethics audit whitepaper"
 readme = "README.md"
 license = { text = "Apache-2.0" }
