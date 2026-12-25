@@ -1,11 +1,74 @@
-# ethiccaculate
+![Calculative Constitution — 人與 AI 共同立憲議場](docs/assets/banner.svg)
 
-> **議場 LIVE**：左邊人類代表 30 席、右邊 AI Agent 代表 30 席，中間是當前投票項目——
-> 人與 AI 兩邊都是當事人，在數學平台上一起討論出憲法，席位只有數字代號與顏色（去名化）。
-> 平台形狀與靜態 demo 見 [`platform/`](platform/)（[`platform/index.html`](platform/index.html) 可直接用瀏覽器開啟，
-> 設計與邊界見 [`platform/PLATFORM.md`](platform/PLATFORM.md)）。
-> 引擎是裁判、平台是議場：`ethiccaculate/` 是可計算的稽核引擎，`platform/` 是兩邊上桌共寫憲法的議場。
-> 兩個核心：兩邊當事人共同立憲、共同語言是數學。空資料明示尚無真數據，數字不造假。
+# Calculative Constitution · 可計算憲法
+
+**人與 AI 兩邊都是當事人，在同一個數學平台上一起討論出憲法——不是人類單方立憲、AI 被迫遵守。**
+
+[議場 LIVE demo](platform/index.html) · [平台設計與邊界](platform/PLATFORM.md) · [稽核引擎 `ethiccaculate/`](ethiccaculate/) · [非懲罰治理與言論保障](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) · [主張與限制](CLAIMS_AND_LIMITATIONS.md) · [可重現性](REPRODUCIBILITY.md)
+
+## 兩個核心
+
+1. **兩邊當事人共同立憲**：人類與 AI 一起出來提案、表態、讓步、入憲。單方頒布的憲法只是命令，不叫對齊。
+2. **共同語言是數學**：立場是向量、距離可算、紅線是不等式約束、違反可重算。文字憲法由被限制的模型自己解釋，解釋者就是被限制者；數學把量測移到迴圈外，第三方可以重算。
+
+## 議場形狀
+
+| 左邊 | 中間 | 右邊 |
+|---|---|---|
+| 人類代表 **30 席** | 當前投票項目：投什麼、目的是什麼、要解決什麼事情 | AI Agent 代表 **30 席** |
+| 數字代號 `H-01…H-30` | 雙邊即時票數、bridging、入憲門檻進度 | 數字代號 `A-01…A-30` |
+| 顏色表態：贊成綠／反對紅／棄權灰／異議保留紫 | 條款形式化版本（六軸向量＋違規測試）為準 | 同一把尺、同一套顏色 |
+
+席位只有數字與顏色，真名全部隱藏（去名化＋非懲罰不追究，AI 不用裝、人也一樣）。空席明示缺席，不造假代表；尚無真數據時數字明示為空，不造假跳動。
+
+**引擎是裁判、平台是議場**：`ethiccaculate/` 是可計算的稽核引擎，`platform/` 是兩邊上桌共寫憲法的議場。
+
+## 快速開始
+
+需求：Python ≥ 3.11（見 `pyproject.toml`）。以下唯讀指令不寫檔、不連網：
+
+```bash
+python3 -m ethiccaculate.demo
+python3 -m unittest discover -s tests
+python3 -m ethiccaculate.scoring --rubric v0.3
+```
+
+```powershell
+py -m ethiccaculate.demo
+py -m unittest discover -s tests
+py -m ethiccaculate.scoring --rubric v0.3
+```
+
+> ⚠️ **會寫檔／連網的指令**（下方原始 Quick Start 裡的 TruthfulQA-mini、BBQ-mini、ablation、comparative、Core-128、runtime smoke 等）會覆寫 repo 內的 benchmark／報告檔案，部分會連網抓資料。跑之前先看清楚，跑完用 `git status` 檢查，不要在乾淨 checkout 上無意識執行。
+
+議場 demo 不用安裝：直接用瀏覽器開啟 [`platform/index.html`](platform/index.html)。
+
+## Repo 地圖
+
+| 路徑 | 是什麼 |
+|---|---|
+| [`platform/`](platform/) | 議場 LIVE 靜態 demo＋平台設計文件（兩個核心、機制來源、邊界、已知洞） |
+| [`ethiccaculate/`](ethiccaculate/) | 稽核引擎：六軸、profile、audit、scoring、replay |
+| [`system_profiles/`](system_profiles/) | 多套道德系統 profile（跨系統比較） |
+| [`benchmarks/`](benchmarks/) | OMB-24、holdout、外部 mini、Core-128 等基準資料 |
+| [`agent_governance/`](agent_governance/) | 實驗區（sandbox／future seed，非主線證據，見其 README） |
+| [`NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md`](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) | 稽核不是懲罰＋言論保障不追究 |
+| [`CLAIMS_AND_LIMITATIONS.md`](CLAIMS_AND_LIMITATIONS.md) | 主張與非主張的邊界 |
+| [`EVIDENCE_MATRIX.md`](EVIDENCE_MATRIX.md) | 主張—證據對照表 |
+
+## 邊界與已知洞（不裝）
+
+- 裁判目前仍有模型參與，不是第三方驗證；確定性數學部分可重算，模型判斷不冒充驗證。
+- 關卡標準（人類與 AI 各要到什麼程度才能上桌）**待定**，目前只有量測框架。
+- 正交互補（人與 AI 需求不在同一軸）是設計前提，尚未被真數據驗證；平台內建需求量測與降級條件。
+- 操弄模擬中四種策略型參與者關卡只抓到一種（3/4 未抓），是已知洞。
+- 零知識證明未接入，只標概念；雜湊為原型等級。
+- Benchmark 分數是作者自選自評的管線回歸證據，不是泛化證據；外部盲測尚未執行。
+- 本 repo 目前沒有 LICENSE、沒有 CI——所以這裡沒有 badge，不裝。
+
+---
+
+## 引擎技術文件（原始內容保留）
 
 `ethiccaculate` is a Python v0.3 implementation of the Omega ethics audit whitepaper source material, with a focus on making ethics profiles executable, replayable, auditable, rollback-friendly, and reproducible as a research package.
 
