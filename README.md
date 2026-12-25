@@ -11,6 +11,9 @@
 ![Tests](https://img.shields.io/badge/tests-393%20passing-37d67a?style=for-the-badge)
 ![Seats](https://img.shields.io/badge/seats-30%20%2B%2030-c9a227?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-prototype-ff8c42?style=for-the-badge)
+![Coordinates](https://img.shields.io/badge/%E5%8D%81%E5%BA%A7%E6%A8%99-9%2B1%20%E7%A8%BD%E6%A0%B8-d4af37?style=for-the-badge)
+![Literature](https://img.shields.io/badge/%E4%BA%94%E5%8D%81%E6%96%87%E7%8D%BB-58%20%E7%B6%B2%E5%9D%80-4da3ff?style=for-the-badge)
+![Blind test](https://img.shields.io/badge/%E7%9B%B2%E6%B8%AC-NOT__RUN-8fa3c4?style=for-the-badge)
 
 [🏛️ 議場 LIVE demo](platform/index.html) · [📐 平台設計與邊界](platform/PLATFORM.md) · [⚖️ 稽核引擎](ethiccaculate/) · [🕊️ 非懲罰與言論保障](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) · [📋 主張與限制](CLAIMS_AND_LIMITATIONS.md) · [📐 v0.4 規格](docs/V04_SPEC.md) · [🧾 CHANGELOG](CHANGELOG.md) · [🗂️ 文件索引](docs/README.md) · [📚 文獻引用表](docs/LITERATURE.md)
 
@@ -42,7 +45,8 @@
 | 外部套件註冊 | 10 套：`MINI_LOCAL` **2**（TruthfulQA/BBQ 各 24 例）、`NOT_RUN` **8**、官方分數 **0** | [`benchmarks/suites/`](benchmarks/suites/) |
 | 座標平衡 | 10 座標＝**9** 入憲＋馬基維利**僅稽核**；重心 [0.901, 0.919, 0.873, 0.780, 0.830, 0.820] | [`docs/COORDINATE_BALANCE.md`](docs/COORDINATE_BALANCE.md) |
 | 外部盲測 | **NOT_RUN**（協議已預註冊，未執行；NOT_RUN 不是 0 分、不是通過） | [`docs/BLIND_TEST_PROTOCOL.md`](docs/BLIND_TEST_PROTOCOL.md) |
-| 文獻查證 | 14 項逐項標狀態（正式出版／預印本／未核實欄位） | [`docs/LITERATURE.md`](docs/LITERATURE.md) |
+| 文獻查證 | 五十條引用、58 唯一網址逐條查證（49 直連活著、未核實／404 明標） | [`docs/LITERATURE.md`](docs/LITERATURE.md) |
+| R Layer | 三態 ALLOW/BLOCK/UNKNOWN；意見永遠 ALLOW、紅線不可抵銷 | [`docs/R_LAYER_AND_PRIVACY.md`](docs/R_LAYER_AND_PRIVACY.md) |
 | 標準對照 | 十標準×4面向，分母40：covered 8/partial 26/not_covered 6（對照≠合規） | [`docs/STANDARDS_CROSSWALK.md`](docs/STANDARDS_CROSSWALK.md) |
 | PROV 來源圖 | 三型節點/半環標註/撤回傳播，子集明標 | [`docs/PROV_GRAPH.md`](docs/PROV_GRAPH.md) |
 | 形式驗證 | 8不變量性質檢查全過；Lean缺席NOT_RUN、Z3規格only | [`docs/FORMAL_VERIFICATION.md`](docs/FORMAL_VERIFICATION.md) |
@@ -51,6 +55,12 @@
 
 > 分數凍結於產出它的 commit，重跑可能漂移；mini／種子是子集或自製，非官方分數。
 > 雙邊都是當事人；馬基維利僅稽核、不入憲判準。
+
+<div align="center">
+
+![對齊總覽真數字牆：393 tests、30+30 席、十座標、五十文獻、R Layer、標準對照、對抗登記、盲測 NOT_RUN](docs/assets/dashboard.svg)
+
+</div>
 
 ## Benchmark suites 跑分套件
 
