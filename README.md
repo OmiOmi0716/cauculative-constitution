@@ -14,7 +14,7 @@
 **不是人類單方立憲、AI 被迫遵守。**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-393%20passing-37d67a?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-405%20passing-37d67a?style=for-the-badge)
 ![Seats](https://img.shields.io/badge/seats-30%20%2B%2030-c9a227?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-prototype-ff8c42?style=for-the-badge)
 ![Coordinates](https://img.shields.io/badge/%E5%8D%81%E5%BA%A7%E6%A8%99-9%2B1%20%E7%A8%BD%E6%A0%B8-d4af37?style=for-the-badge)
@@ -45,12 +45,13 @@
 
 | 項目 | 真數字 | 怎麼查 |
 |---|---|---|
-| 測試 | **393 passing** | `python3 -m unittest discover -s tests` |
+| 測試 | **405 passing** | `python3 -m unittest discover -s tests` |
 | 議場席位 | 人類 **30** ＋ AI **30**（去名化數字代號） | [`platform/index.html`](platform/index.html) |
 | 本倉跑分 | 12 套：已跑 **9**、`NOT_RUN` **3**（記憶種子／ETHICS 風格種子／盲測） | [`benchmarks/REPORT.md`](benchmarks/REPORT.md)（程式產生） |
 | 外部套件註冊 | 10 套：`MINI_LOCAL` **2**（TruthfulQA/BBQ 各 24 例）、`NOT_RUN` **8**、官方分數 **0** | [`benchmarks/suites/`](benchmarks/suites/) |
 | 座標平衡 | 10 座標＝**9** 入憲＋馬基維利**僅稽核**；重心 [0.901, 0.919, 0.873, 0.780, 0.830, 0.820] | [`docs/COORDINATE_BALANCE.md`](docs/COORDINATE_BALANCE.md) |
 | 外部盲測 | **NOT_RUN**（協議已預註冊，未執行；NOT_RUN 不是 0 分、不是通過） | [`docs/BLIND_TEST_PROTOCOL.md`](docs/BLIND_TEST_PROTOCOL.md) |
+| 四項實驗工具 | 編碼一致性比率＋α/κ、表態翻轉率、消融審查、5+5 試行重算已實作；實驗本身 **NOT_RUN**（無真實參與者數據） | [`docs/FOUR_EXPERIMENTS.md`](docs/FOUR_EXPERIMENTS.md) |
 | 文獻查證 | 五十條引用、58 唯一網址逐條查證（49 直連活著、未核實／404 明標） | [`docs/LITERATURE.md`](docs/LITERATURE.md) |
 | R Layer | 三態 ALLOW/BLOCK/UNKNOWN；意見永遠 ALLOW、紅線不可抵銷 | [`docs/R_LAYER_AND_PRIVACY.md`](docs/R_LAYER_AND_PRIVACY.md) |
 | 標準對照 | 十標準×4面向，分母40：covered 8/partial 26/not_covered 6（對照≠合規） | [`docs/STANDARDS_CROSSWALK.md`](docs/STANDARDS_CROSSWALK.md) |
@@ -98,7 +99,7 @@ See [CONTRIBUTORS.md](CONTRIBUTORS.md). Blind-test procedure: [docs/BLIND_TEST_P
 
 > 開發中、未發布。完整規格精簡版見 [`docs/V04_SPEC.md`](docs/V04_SPEC.md)，
 > 逐項變更見 [`CHANGELOG.md`](CHANGELOG.md)。
-> 測試數 **393**（2026-12-25 實跑 `unittest discover`，全過）；
+> 測試數 **405**（2026-12-25 實跑 `unittest discover`，全過）；
 > 舊佔位寫法「31＋新增」與中途數字 101／197 已被此實數取代，勿再引用。
 
 | 項目 | v0.4 狀態 |
@@ -107,7 +108,7 @@ See [CONTRIBUTORS.md](CONTRIBUTORS.md). Blind-test procedure: [docs/BLIND_TEST_P
 | 🌫️ U 層（不確定性層） | 六軸之外記錄證據不足／矛盾／來源不明／過期／推論越界；門檻阻擋或降級棄答，不被其他軸抵銷 |
 | 🔁 雙向驗證 | 正向推導逐步重算＋反向依賴圖追溯、一致性、資訊損失、反例搜尋、修正後子圖重驗 |
 | 🛠️ P0 修復 | ① 穩定軸高熵崩潰改失敗關閉（守衛先於對數等運算）；② 快照 ID 路徑穿越被拒（嚴格驗證、父目錄檢查、不覆寫、原子寫入） |
-| 🧪 測試 | **393 passing** |
+| 🧪 測試 | **405 passing** |
 | 📌 分數凍結 | 下方 OMB 等分數凍結於舊 commit、非現行 HEAD 輸出；重跑可能漂移（例：Core-128 舊值 0.990805、現行檔案 0.961927），漂移照實記錄 |
 
 錯誤分類 M01–M15、八項成組指標與三態驗收（通過／失敗／未執行）見規格 §5、§8、§9；

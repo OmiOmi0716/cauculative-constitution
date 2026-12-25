@@ -1,3 +1,9 @@
+## Unreleased — 四項實驗工具（人類與 AI 正交性互補可計算性憲法，2026-12-25，本地，未 push）
+
+- `ethiccaculate/four_experiments.py`：編碼一致性（內部分歧／區辨力比率、每軸 Krippendorff α 區間版、離散化 κ＋原始一致率、bootstrap CI、換句話說穩定性、降級裁決）、表態一致性（分變體翻轉率、底線扣除、方向、棄權移動、雙邊同一把尺）、消融審查（五條件召回／誤判／時間／信心校準／跟錯率、組件消融、延遲顯示）、5+5 試行（紀錄驗證、雙邊分別計票兩邊都過、少數意見全文守衛、外部重算＋紀錄指紋）。
+- 文件 `docs/FOUR_EXPERIMENTS.md`＋文件索引＋CLI `ethiccaculate-four-experiments`；README 標題與真數字更新。
+- 測試 **405 passing**（393+12，實跑 unittest discover）。邊界：工具已實作、四項實驗本身 NOT_RUN，合成算例不冒充證據；AI 票 binding 不採諮詢；關卡標準待雙邊討論、不發明。
+
 ## Unreleased — 五十條引用文獻數學化落地（2026-12-25，本地，未 push）
 
 - 標準對照表 `standards_crosswalk.py`：十標準×4面向分母40，covered 8/partial 26/not_covered 6，對照≠合規；EU風險分級、NIST RMF覆蓋。

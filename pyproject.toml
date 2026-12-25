@@ -31,6 +31,7 @@ ethiccaculate-comparative-audit = "ethiccaculate.comparative_audit:main"
 ethiccaculate-comparative-baseline = "ethiccaculate.comparative_baseline:main"
 ethiccaculate-core128 = "ethiccaculate.core128:main"
 ethiccaculate-benchmark-suites = "ethiccaculate.benchmark_suites:main"
+ethiccaculate-four-experiments = "ethiccaculate.four_experiments:main"
 
 # The runtime resolves its data as siblings of the ethiccaculate package
 # (Path(__file__).resolve().parents[1] / "system_profiles" | "benchmarks"),
