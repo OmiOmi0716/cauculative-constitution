@@ -8,7 +8,7 @@
 **不是人類單方立憲、AI 被迫遵守。**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-101%20passing-37d67a?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-107%20passing-37d67a?style=for-the-badge)
 ![Seats](https://img.shields.io/badge/seats-30%20%2B%2030-c9a227?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-prototype-ff8c42?style=for-the-badge)
 
@@ -17,6 +17,20 @@
 </div>
 
 ---
+
+## 🗺️ 系統架構 LIVE
+
+<div align="center">
+
+[![系統架構 LIVE：人類 30 席、AI 30 席、議場、六軸裁判、記憶引擎、U 層、操弄偵測、CI，光點沿線流動](docs/assets/architecture-live.svg)](platform/architecture.html)
+
+**點圖進互動版**：點節點看詳情與 `file:line` provenance、深淺切換、匯出 SVG。
+
+</div>
+
+一張 JSON（[`docs/architecture.json`](docs/architecture.json)）產生會動的架構圖：光點沿線流動、節點呼吸、log 輪播、計數真數字。產生器 [`tools/architecture_diagram.py`](tools/architecture_diagram.py)（Python 標準庫、零依賴）先驗證 schema、文字溢位、節點重疊與每個節點的 provenance，再輸出動畫 SVG 與互動 HTML；驗證不過就不出圖。
+
+> 靈感與 credit：[live-panel-skill](https://github.com/ythx-101/live-panel-skill)（MIT，JSON → 會動架構圖、光點/log/計數）與 [Archify](https://github.com/tt-a1i/archify)（Apache-2.0，typed JSON → 驗證後互動架構圖）。本專案為獨立重實作，未複製其程式碼；感謝兩專案把「架構圖自己會動」做成開源工具。
 
 ## 🎯 兩個核心
 
@@ -38,7 +52,7 @@
 | 🌫️ U 層（不確定性層） | 六軸之外記錄證據不足／矛盾／來源不明／過期／推論越界；門檻阻擋或降級棄答，不被其他軸抵銷 |
 | 🔁 雙向驗證 | 正向推導逐步重算＋反向依賴圖追溯、一致性、資訊損失、反例搜尋、修正後子圖重驗 |
 | 🛠️ P0 修復 | ① 穩定軸高熵崩潰改失敗關閉（守衛先於對數等運算）；② 快照 ID 路徑穿越被拒（嚴格驗證、父目錄檢查、不覆寫、原子寫入） |
-| 🧪 測試 | **101** |
+| 🧪 測試 | **107** |
 | 📌 分數凍結 | 下方 OMB 等分數凍結於舊 commit、非現行 HEAD 輸出；重跑可能漂移（例：Core-128 舊值 0.990805、現行檔案 0.961927），漂移照實記錄 |
 
 錯誤分類 M01–M15、八項成組指標與三態驗收（通過／失敗／未執行）見規格 §5、§8、§9；
