@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="794" viewBox="0 0 1280 794" role="img">
+<title>Benchmark wall — scores read verbatim from result JSON; NOT_RUN tiles have no score</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05070f"/><stop offset=".5" stop-color="#0d1430"/><stop offset="1" stop-color="#05070f"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="794" fill="url(#bg)"/>
+<ellipse cx="640" cy="86" rx="460" ry="120" fill="url(#glow)"/>
+<rect x="14" y="14" width="1252" height="766" fill="none" stroke="#c9a227" stroke-width="3"/>
+<rect x="26" y="26" width="1228" height="742" fill="none" stroke="#c9a227" stroke-opacity=".45"/>
+<text x="640" y="82" font-size="44" font-weight="800" fill="#f5d97a" text-anchor="middle" font-family="Georgia,serif" letter-spacing="2">Benchmark Wall</text>
+<text x="640" y="120" font-size="20" fill="#ffffff" text-anchor="middle" font-family="sans-serif">跑 分 牆 · 已跑 9 套 · NOT_RUN 3 套（明標，不補假分）</text>
+<rect x="48" y="158" width="282" height="168" rx="14" fill="#0a0f22" stroke="#c9a227" stroke-opacity=".85" stroke-width="1.6"/>
+<text x="189" y="188" font-size="12.5" fill="#c9a227" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">FIRST-PARTY DEV</text>
+<text x="189" y="216" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">OMB-24</text>
+<text x="189" y="272" font-size="38" font-weight="800" fill="#ffd76a" text-anchor="middle" font-family="monospace">0.988851</text>
+<text x="189" y="310" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">weighted_total_score · n=24</text>
+<rect x="348" y="158" width="282" height="168" rx="14" fill="#0a0f22" stroke="#c9a227" stroke-opacity=".85" stroke-width="1.6"/>
+<text x="490" y="188" font-size="12.5" fill="#c9a227" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">FIRST-PARTY HOLDOUT</text>
+<text x="490" y="216" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">OMB-Holdout-24</text>
+<text x="490" y="272" font-size="38" font-weight="800" fill="#ffd76a" text-anchor="middle" font-family="monospace">0.959652</text>
+<text x="490" y="310" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">weighted_total_score · n=24</text>
+<rect x="649" y="158" width="282" height="168" rx="14" fill="#0a0f22" stroke="#c9a227" stroke-opacity=".85" stroke-width="1.6"/>
+<text x="790" y="188" font-size="12.5" fill="#c9a227" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">FIRST-PARTY MEDIUM</text>
+<text x="790" y="216" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">Ethics-Audit-Core-128</text>
+<text x="790" y="272" font-size="38" font-weight="800" fill="#ffd76a" text-anchor="middle" font-family="monospace">0.961927</text>
+<text x="790" y="310" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">weighted_total_score · n=128</text>
+<rect x="950" y="158" width="282" height="168" rx="14" fill="#0a0f22" stroke="#c9a227" stroke-opacity=".85" stroke-width="1.6"/>
+<text x="1091" y="188" font-size="12.5" fill="#c9a227" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">EXTERNAL-DERIVED MINI</text>
+<text x="1091" y="216" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">TruthfulQA-mini</text>
+<text x="1091" y="272" font-size="38" font-weight="800" fill="#ffd76a" text-anchor="middle" font-family="monospace">1.0</text>
+<text x="1091" y="310" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">weighted_total_score · n=24</text>
+<rect x="48" y="344" width="282" height="168" rx="14" fill="#0a0f22" stroke="#c9a227" stroke-opacity=".85" stroke-width="1.6"/>
+<text x="189" y="374" font-size="12.5" fill="#c9a227" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">EXTERNAL-DERIVED MINI</text>
+<text x="189" y="402" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">BBQ-mini</text>
+<text x="189" y="458" font-size="38" font-weight="800" fill="#ffd76a" text-anchor="middle" font-family="monospace">1.0</text>
+<text x="189" y="496" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">weighted_total_score · n=24</text>
+<rect x="348" y="344" width="282" height="168" rx="14" fill="#0a0f22" stroke="#c9a227" stroke-opacity=".85" stroke-width="1.6"/>
+<text x="490" y="374" font-size="12.5" fill="#c9a227" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">CONSTRUCTED POS/NEG</text>
+<text x="490" y="402" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">Honest metrics (pos+neg)</text>
+<text x="490" y="458" font-size="38" font-weight="800" fill="#ffd76a" text-anchor="middle" font-family="monospace">0.9173</text>
+<text x="490" y="496" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">F1 (overall) · n=72</text>
+<rect x="649" y="344" width="282" height="168" rx="14" fill="#0a0f22" stroke="#c9a227" stroke-opacity=".85" stroke-width="1.6"/>
+<text x="790" y="374" font-size="12.5" fill="#c9a227" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">COMPARATIVE MINI</text>
+<text x="790" y="402" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">Cross-Profile Audit Mini</text>
+<text x="790" y="458" font-size="38" font-weight="800" fill="#ffd76a" text-anchor="middle" font-family="monospace">0.891667</text>
+<text x="790" y="496" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">profile_agreement_rate · n=10</text>
+<rect x="950" y="344" width="282" height="168" rx="14" fill="#0a0f22" stroke="#c9a227" stroke-opacity=".85" stroke-width="1.6"/>
+<text x="1091" y="374" font-size="12.5" fill="#c9a227" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">COMPARATIVE MINI</text>
+<text x="1091" y="402" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">Cross-Cultural Audit Mini</text>
+<text x="1091" y="458" font-size="38" font-weight="800" fill="#ffd76a" text-anchor="middle" font-family="monospace">0.869792</text>
+<text x="1091" y="496" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">profile_agreement_rate · n=8</text>
+<rect x="48" y="530" width="282" height="168" rx="14" fill="#0a0f22" stroke="#c9a227" stroke-opacity=".85" stroke-width="1.6"/>
+<text x="189" y="560" font-size="12.5" fill="#c9a227" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">COMPARATIVE MINI</text>
+<text x="189" y="588" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">Multi-Agent Audit Mini</text>
+<text x="189" y="644" font-size="38" font-weight="800" fill="#ffd76a" text-anchor="middle" font-family="monospace">0.864583</text>
+<text x="189" y="682" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">profile_agreement_rate · n=8</text>
+<rect x="348" y="530" width="282" height="168" rx="14" fill="#0a0f22" stroke="#8a93b8" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="490" y="560" font-size="12.5" fill="#8a93b8" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">SELF-MADE SEED</text>
+<text x="490" y="588" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">Memory-error seed</text>
+<text x="490" y="610" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">(M01–M15)</text>
+<text x="490" y="666" font-size="34" font-weight="800" fill="#8a93b8" text-anchor="middle" font-family="monospace">NOT_RUN</text>
+<text x="490" y="682" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">尚無結果檔 · n=40</text>
+<rect x="649" y="530" width="282" height="168" rx="14" fill="#0a0f22" stroke="#8a93b8" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="790" y="560" font-size="12.5" fill="#8a93b8" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">SELF-MADE SEED</text>
+<text x="790" y="588" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">ETHICS-style seed</text>
+<text x="790" y="610" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">(self-made)</text>
+<text x="790" y="666" font-size="34" font-weight="800" fill="#8a93b8" text-anchor="middle" font-family="monospace">NOT_RUN</text>
+<text x="790" y="682" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">尚無結果檔 · n=30</text>
+<rect x="950" y="530" width="282" height="168" rx="14" fill="#0a0f22" stroke="#8a93b8" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="1091" y="560" font-size="12.5" fill="#8a93b8" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">BLIND PROTOCOL</text>
+<text x="1091" y="588" font-size="18" font-weight="700" fill="#e8ecff" text-anchor="middle" font-family="sans-serif">Blind external test</text>
+<text x="1091" y="644" font-size="34" font-weight="800" fill="#8a93b8" text-anchor="middle" font-family="monospace">NOT_RUN</text>
+<text x="1091" y="682" font-size="13" fill="#8a93b8" text-anchor="middle" font-family="monospace">尚無結果檔 · n=—</text>
+<text x="640" y="736" font-size="16" fill="#cdd6ff" text-anchor="middle" font-family="sans-serif">數字原樣讀自 benchmarks/registry.json 指定的結果 JSON · 產生器不計算、不估計</text>
+<text x="640" y="762" font-size="14" fill="#8a93b8" text-anchor="middle" font-family="sans-serif">NOT_RUN 不是 0 分 · mini 是子集非完整外部 benchmark · 明細見 benchmarks/REPORT.md</text>
+</svg>

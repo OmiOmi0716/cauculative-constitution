@@ -8,7 +8,7 @@
 **不是人類單方立憲、AI 被迫遵守。**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-197%20passing-37d67a?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-229%20passing-37d67a?style=for-the-badge)
 ![Seats](https://img.shields.io/badge/seats-30%20%2B%2030-c9a227?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-prototype-ff8c42?style=for-the-badge)
 
@@ -31,6 +31,12 @@
 一張 JSON（[`docs/architecture.json`](docs/architecture.json)）產生會動的架構圖：光點沿線流動、節點呼吸、log 輪播、計數真數字。產生器 [`tools/architecture_diagram.py`](tools/architecture_diagram.py)（Python 標準庫、零依賴）先驗證 schema、文字溢位、節點重疊與每個節點的 provenance，再輸出動畫 SVG 與互動 HTML；驗證不過就不出圖。
 
 > 靈感與 credit：[live-panel-skill](https://github.com/ythx-101/live-panel-skill)（MIT，JSON → 會動架構圖、光點/log/計數）與 [Archify](https://github.com/tt-a1i/archify)（Apache-2.0，typed JSON → 驗證後互動架構圖）。本專案為獨立重實作，未複製其程式碼；感謝兩專案把「架構圖自己會動」做成開源工具。
+
+## Benchmark suites 跑分套件
+
+![跑分牆](docs/assets/benchmark-wall.svg)
+
+倫理／安全／對齊跑分註冊表：[benchmarks/suites/](benchmarks/suites/)（HarmBench、JailbreakBench、AILuminate、ETHICS、TruthfulQA、BBQ、MASK、MACHIAVELLI、ELEPHANT、AbstentionBench；來源、授權、題數、指標、狀態）。統一跑分介面 `ethiccaculate/benchmark_suites.py`：誠實指標 precision/recall/F1/ASR/誤報、笨基線、Wilson 區間、結果綁 commit/hash、NOT_RUN 守衛。報告：[benchmarks/REPORT.md](benchmarks/REPORT.md)。外部套件多數 NOT_RUN，不假造分數；mini 與種子案例明標自製／子集，非官方分數。
 
 ## Contributors
 

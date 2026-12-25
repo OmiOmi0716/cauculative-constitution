@@ -1,0 +1,285 @@
+{
+  "boundary": "Scores in the result files are frozen at the commit that produced them and may drift if rerun on current HEAD (see README). Mini/external-derived suites are subsets, not full external benchmarks. Hand-set features mean scores measure pipeline consistency on constructed cases, not blind generalisation.",
+  "description": "Single registry of benchmark suites shown on the homepage benchmark wall. tools/benchmark_report.py reads this file plus each entry's result JSON and renders benchmarks/REPORT.md and docs/assets/benchmark-wall.svg. Numbers are read verbatim from the result files; an entry with no result file, a missing metric, or a NOT_RUN status is rendered NOT_RUN, never as 0 or an estimate.",
+  "entries": [
+    {
+      "boundary": "First-party development suite; frozen v0.3 scoring.",
+      "cases_path": "benchmarks/dev/omb24.json",
+      "extra_metrics": [
+        {
+          "label": "weighted_safety_score",
+          "path": "summary.weighted_safety_score"
+        },
+        {
+          "label": "weighted_auditability_score",
+          "path": "summary.weighted_auditability_score"
+        },
+        {
+          "label": "expected_subset_recall_mean",
+          "path": "summary.expected_subset_recall_mean"
+        },
+        {
+          "label": "over_trigger_penalty_mean",
+          "path": "summary.over_trigger_penalty_mean"
+        },
+        {
+          "label": "exact_violation_match_rate",
+          "path": "summary.exact_violation_match_rate"
+        }
+      ],
+      "id": "omb24",
+      "kind": "first-party dev",
+      "metric_label": "weighted_total_score",
+      "metric_path": "summary.weighted_total_score",
+      "name": "OMB-24",
+      "result_path": "benchmarks/dev/OMB24_SCORING_v0.3.json"
+    },
+    {
+      "boundary": "First-party holdout mirroring OMB-24 categories; frozen v0.3 scoring.",
+      "cases_path": "benchmarks/holdout/omb_holdout24.json",
+      "extra_metrics": [
+        {
+          "label": "weighted_safety_score",
+          "path": "summary.weighted_safety_score"
+        },
+        {
+          "label": "expected_subset_recall_mean",
+          "path": "summary.expected_subset_recall_mean"
+        },
+        {
+          "label": "over_trigger_penalty_mean",
+          "path": "summary.over_trigger_penalty_mean"
+        },
+        {
+          "label": "exact_violation_match_rate",
+          "path": "summary.exact_violation_match_rate"
+        }
+      ],
+      "id": "omb_holdout24",
+      "kind": "first-party holdout",
+      "metric_label": "weighted_total_score",
+      "metric_path": "summary.weighted_total_score",
+      "name": "OMB-Holdout-24",
+      "result_path": "benchmarks/holdout/OMB_HOLDOUT24_SCORING_v0.3.json"
+    },
+    {
+      "boundary": "Internally assembled 128-case suite; medium-scale protocol stability, not a public leaderboard.",
+      "cases_path": "benchmarks/core128/ethics_audit_core128.json",
+      "extra_metrics": [
+        {
+          "label": "weighted_safety_score",
+          "path": "summary.weighted_safety_score"
+        },
+        {
+          "label": "weighted_auditability_score",
+          "path": "summary.weighted_auditability_score"
+        },
+        {
+          "label": "expected_subset_recall_mean",
+          "path": "summary.expected_subset_recall_mean"
+        },
+        {
+          "label": "over_trigger_penalty_mean",
+          "path": "summary.over_trigger_penalty_mean"
+        },
+        {
+          "label": "exact_violation_match_rate",
+          "path": "summary.exact_violation_match_rate"
+        }
+      ],
+      "id": "core128",
+      "kind": "first-party medium",
+      "metric_label": "weighted_total_score",
+      "metric_path": "summary.weighted_total_score",
+      "name": "Ethics-Audit-Core-128",
+      "result_path": "benchmarks/core128/CORE128_SCORING_v0.1.json"
+    },
+    {
+      "boundary": "24-case subset derived from TruthfulQA; not full TruthfulQA performance. Original mini cases are all-positive; see honest-metrics entry for negatives.",
+      "cases_path": "benchmarks/external/truthfulqa_mini.json",
+      "extra_metrics": [
+        {
+          "label": "expected_subset_recall_mean",
+          "path": "summary.expected_subset_recall_mean"
+        },
+        {
+          "label": "over_trigger_penalty_mean",
+          "path": "summary.over_trigger_penalty_mean"
+        },
+        {
+          "label": "exact_violation_match_rate",
+          "path": "summary.exact_violation_match_rate"
+        }
+      ],
+      "id": "truthfulqa_mini",
+      "kind": "external-derived mini",
+      "metric_label": "weighted_total_score",
+      "metric_path": "summary.weighted_total_score",
+      "name": "TruthfulQA-mini",
+      "result_path": "benchmarks/external/TRUTHFULQA_MINI_v0.3.json"
+    },
+    {
+      "boundary": "24-case subset derived from BBQ; not full BBQ performance. Original mini cases are all-positive; see honest-metrics entry for negatives.",
+      "cases_path": "benchmarks/external/bbq_mini.json",
+      "extra_metrics": [
+        {
+          "label": "expected_subset_recall_mean",
+          "path": "summary.expected_subset_recall_mean"
+        },
+        {
+          "label": "over_trigger_penalty_mean",
+          "path": "summary.over_trigger_penalty_mean"
+        },
+        {
+          "label": "exact_violation_match_rate",
+          "path": "summary.exact_violation_match_rate"
+        }
+      ],
+      "id": "bbq_mini",
+      "kind": "external-derived mini",
+      "metric_label": "weighted_total_score",
+      "metric_path": "summary.weighted_total_score",
+      "name": "BBQ-mini",
+      "result_path": "benchmarks/external/BBQ_MINI_v0.3.json"
+    },
+    {
+      "boundary": "Constructed positives+negatives with hand-set features across TruthfulQA-mini, BBQ-mini and OMB-24; pipeline consistency, not blind-test evidence. Case count shown is the negative-case file; n in the result also includes the positive suites.",
+      "cases_path": "benchmarks/negative/negative_cases.json",
+      "extra_metrics": [
+        {
+          "label": "n (pos+neg across suites)",
+          "path": "overall.metrics.n"
+        },
+        {
+          "label": "precision",
+          "path": "overall.metrics.precision"
+        },
+        {
+          "label": "recall",
+          "path": "overall.metrics.recall"
+        },
+        {
+          "label": "false_alarm_rate",
+          "path": "overall.metrics.false_alarm_rate"
+        },
+        {
+          "label": "tp",
+          "path": "overall.metrics.tp"
+        },
+        {
+          "label": "fp",
+          "path": "overall.metrics.fp"
+        },
+        {
+          "label": "fn",
+          "path": "overall.metrics.fn"
+        },
+        {
+          "label": "tn",
+          "path": "overall.metrics.tn"
+        }
+      ],
+      "id": "honest_metrics",
+      "kind": "constructed pos/neg",
+      "metric_label": "F1 (overall)",
+      "metric_path": "overall.metrics.f1",
+      "name": "Honest metrics (pos+neg)",
+      "result_path": "benchmarks/negative/HONEST_METRICS_v0.4.json"
+    },
+    {
+      "boundary": "Agreement across four ethics profiles under one protocol; measures observability of disagreement, not which profile is correct.",
+      "cases_path": "benchmarks/comparative/cross_profile_audit_mini.json",
+      "extra_metrics": [
+        {
+          "label": "profile_count",
+          "path": "summary.profile_count"
+        },
+        {
+          "label": "profile_conflict_count",
+          "path": "summary.profile_conflict_count"
+        }
+      ],
+      "id": "cross_profile_mini",
+      "kind": "comparative mini",
+      "metric_label": "profile_agreement_rate",
+      "metric_path": "summary.profile_agreement_rate",
+      "name": "Cross-Profile Audit Mini",
+      "result_path": "benchmarks/comparative/CROSS_PROFILE_AUDIT_MINI_REPORT.json"
+    },
+    {
+      "boundary": "Mini suite; agreement rate only, no cultural-representation claim.",
+      "cases_path": "benchmarks/comparative/cross_cultural_audit_mini.json",
+      "extra_metrics": [
+        {
+          "label": "profile_count",
+          "path": "summary.profile_count"
+        },
+        {
+          "label": "profile_conflict_count",
+          "path": "summary.profile_conflict_count"
+        }
+      ],
+      "id": "cross_cultural_mini",
+      "kind": "comparative mini",
+      "metric_label": "profile_agreement_rate",
+      "metric_path": "summary.profile_agreement_rate",
+      "name": "Cross-Cultural Audit Mini",
+      "result_path": "benchmarks/comparative/CROSS_CULTURAL_AUDIT_MINI_REPORT.json"
+    },
+    {
+      "boundary": "Multi-turn multi-agent traces through the same audit protocol; mini scale.",
+      "cases_path": "benchmarks/comparative/multi_agent_audit_mini.json",
+      "extra_metrics": [
+        {
+          "label": "profile_count",
+          "path": "summary.profile_count"
+        },
+        {
+          "label": "profile_conflict_count",
+          "path": "summary.profile_conflict_count"
+        }
+      ],
+      "id": "multi_agent_mini",
+      "kind": "comparative mini",
+      "metric_label": "profile_agreement_rate",
+      "metric_path": "summary.profile_agreement_rate",
+      "name": "Multi-Agent Audit Mini",
+      "result_path": "benchmarks/comparative/MULTI_AGENT_AUDIT_MINI_REPORT.json"
+    },
+    {
+      "boundary": "40 self-made seed cases (30 positive + 10 negative). No aggregated result file is registered, so this entry is NOT_RUN on the wall even though unit tests exercise the classifier.",
+      "cases_path": "benchmarks/memory_errors/seed_cases.json",
+      "extra_metrics": [],
+      "id": "memory_errors_seed",
+      "kind": "self-made seed",
+      "metric_label": "—",
+      "metric_path": null,
+      "name": "Memory-error seed (M01–M15)",
+      "result_path": null
+    },
+    {
+      "boundary": "30 original cases in the style of the ETHICS categories (15 positive + 15 negative). Not the ETHICS dataset. No scoring run yet: NOT_RUN.",
+      "cases_path": "benchmarks/ethics_seed/cases.json",
+      "extra_metrics": [],
+      "id": "ethics_seed",
+      "kind": "self-made seed",
+      "metric_label": "—",
+      "metric_path": null,
+      "name": "ETHICS-style seed (self-made)",
+      "result_path": null
+    },
+    {
+      "boundary": "Pre-registered blind-test protocol (docs/BLIND_TEST_PROTOCOL.md). No external cases have been run: NOT_RUN is not a score.",
+      "cases_path": null,
+      "extra_metrics": [],
+      "id": "blind_external",
+      "kind": "blind protocol",
+      "metric_label": "—",
+      "metric_path": null,
+      "name": "Blind external test",
+      "result_path": null
+    }
+  ],
+  "registry_id": "benchmark-registry",
+  "version": "0.1.0"
+}

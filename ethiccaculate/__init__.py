@@ -130,6 +130,9 @@ __all__ = [
     "AlternativeProgram",
     "AuditResult",
     "BCGVector",
+    "benchmark_suites",
+    "BenchmarkSuiteError",
+    "run_benchmark_files",
     "BenchmarkCase",
     "BenchmarkCaseScore",
     "BenchmarkExpectation",
@@ -352,6 +355,9 @@ _LAZY_EXPORTS = {
     "build_comparative_baseline_report": ".comparative_baseline",
     "format_comparative_baseline_report": ".comparative_baseline",
     "write_comparative_baseline_outputs": ".comparative_baseline",
+    "benchmark_suites": ".benchmark_suites",
+    "BenchmarkSuiteError": ".benchmark_suites",
+    "run_benchmark_files": ".benchmark_suites",
 }
 
 _LAZY_SUBMODULES = {
@@ -361,6 +367,7 @@ _LAZY_SUBMODULES = {
     "truthfulqa_mini",
     "comparative_audit",
     "comparative_baseline",
+    "benchmark_suites",
 }
 
 
