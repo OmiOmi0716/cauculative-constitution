@@ -250,7 +250,10 @@ class PrivacyStore:
     def __init__(self, *, clock: Callable[[], float] = time.time,
                  retention_days: Optional[Mapping[DataClass, Optional[float]]] = None,
                  encrypt: Optional[Cipher] = None,
-                 decrypt: Optional[Cipher] = None) -> None:
+                 decrypt: Optional[Cipher] = None,
+                 production: bool = False) -> None:
+        if production and encrypt is None:
+            raise ValueError('production mode requires encryption; identity cipher forbidden')
         self._clock = clock
         self.retention_days = dict(retention_days or DEFAULT_RETENTION_DAYS)
         self.encryption_enabled = encrypt is not None
