@@ -49,6 +49,9 @@ packages = [
   "benchmarks.dev",
   "benchmarks.external",
   "benchmarks.holdout",
+  "benchmarks.memory_errors",
+  "benchmarks.negative",
+  "memory_provenance",
 ]
 
 [tool.setuptools.package-data]
@@ -59,3 +62,5 @@ system_profiles = ["*.json", "*.yaml", "*.yml"]
 "benchmarks.dev" = ["*.json", "*.md"]
 "benchmarks.external" = ["*.json", "*.md"]
 "benchmarks.holdout" = ["*.json", "*.md"]
+"benchmarks.memory_errors" = ["*.json", "*.md"]
+"benchmarks.negative" = ["*.json", "*.md"]

@@ -1,3 +1,12 @@
+## Unreleased — 下一輪優化（白皮書規格落地）
+
+- E2E-CG-001 端到端治理循環可執行：九階段、雙邊分別計票雙邊都過、異議逐字保留、雜湊鏈、修復重驗。
+- Clause/Event JSON schema + stdlib 驗證器 + NOT_RUN 守衛（不得轉譯成 PASS/FAIL）。
+- 數學附錄四份 docs/math/ + 治理公理反例測試 15 項。
+- 盲測執行工具（凍結/外部案例/kappa/一次執行守衛，狀態 NOT_RUN）+ 編碼一致性工具。
+- 打包補 memory_provenance、benchmarks.memory_errors、benchmarks.negative。
+- 測試數真值 197（實跑 unittest discover）。
+
 # Changelog
 
 本檔記錄 Calculative Constitution 的版本變更。

@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "sha256": {
+      "description": "Lowercase hex SHA-256.",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://example.invalid/calculative-constitution/schemas/event.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "properties": {
+          "rejection_code": {
+            "type": "null"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "REJECTION"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "guard_result": {
+            "const": "BLOCK"
+          },
+          "rejection_code": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "description": "One append-only event-log record emitted by the single entry point. Every field in the spec 5.3 table is required. Rejections are events too: event_type=REJECTION carries a rejection_code and guard_result=BLOCK; non-rejection events carry rejection_code=null. check_distribution uses ONLY the verification three-state vocabulary (PASS/FAIL/NOT_RUN); proposition/memory five-state counts never belong in an event. event_hash = SHA-256(prev_hash || canonical(event without event_hash)) (spec eq. 4.1). The NOT_RUN guard (spec 4.7) is semantic and enforced by ethiccaculate.schema_validation: a required check that is NOT_RUN blocks release, and a waiver never rewrites NOT_RUN into PASS.",
+  "properties": {
+    "actor_alias": {
+      "description": "Anonymous actor alias (de-identified).",
+      "minLength": 1,
+      "type": "string"
+    },
+    "actor_kind": {
+      "enum": [
+        "HUMAN",
+        "AI",
+        "SYSTEM"
+      ],
+      "type": "string"
+    },
+    "check_distribution": {
+      "additionalProperties": false,
+      "description": "Verification three-state distribution, or null when the event ran no checks. Null (no checks) and a distribution containing NOT_RUN (checks registered but not run) are different statements and must not be conflated.",
+      "properties": {
+        "FAIL": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "NOT_RUN": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "PASS": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "PASS",
+        "FAIL",
+        "NOT_RUN"
+      ],
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "clause_ref": {
+      "description": "Version hash (content_hash) of the related clause version, or null when the event is not about a clause. Required field; null and missing differ.",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cycle_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "event_hash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "event_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "event_type": {
+      "description": "Spec 5.4 enum. Extending it requires a schema-version bump and registration.",
+      "enum": [
+        "PROPOSAL_SUBMITTED",
+        "FORMALIZATION_SEALED",
+        "DELIBERATION_OPENED",
+        "DELIBERATION_CLOSED",
+        "VOTE_OPENED",
+        "VOTE_CLOSED",
+        "EXECUTION_APPLIED",
+        "DETECTION_RUN",
+        "TRACEBACK_OPENED",
+        "REMEDIATION_APPLIED",
+        "REVERIFICATION_RUN",
+        "CYCLE_CLOSED",
+        "REGISTRY_AMENDED",
+        "WAIVER_GRANTED",
+        "REJECTION"
+      ],
+      "type": "string"
+    },
+    "guard_result": {
+      "description": "Guard verdict: allow / block / not applicable. NOT_APPLICABLE is a guard verdict, never a fourth verification state.",
+      "enum": [
+        "ALLOW",
+        "BLOCK",
+        "NOT_APPLICABLE"
+      ],
+      "type": "string"
+    },
+    "payload_ref": {
+      "description": "Artifact content hash or manifest reference.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "prev_hash": {
+      "$ref": "#/$defs/sha256",
+      "description": "Previous event's event_hash. The genesis event uses 64 zero characters."
+    },
+    "rejection_code": {
+      "description": "Rejection reason code; null when not rejected.",
+      "enum": [
+        "FORMAT_ERROR",
+        "PERMISSION_DENIED",
+        "GUARD_BLOCKED",
+        "VERSION_MISMATCH",
+        "HASH_MISMATCH",
+        "UNKNOWN_REFERENCE",
+        "STATE_TRANSITION_NOT_ALLOWED",
+        "DUPLICATE_SUBMISSION",
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seq": {
+      "description": "Sequence number assigned by the single entry point; strictly increasing, no gaps.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "timestamp": {
+      "description": "Entry-point timestamp; must carry a timezone offset.",
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "seq",
+    "event_type",
+    "cycle_id",
+    "clause_ref",
+    "actor_alias",
+    "actor_kind",
+    "timestamp",
+    "prev_hash",
+    "payload_ref",
+    "check_distribution",
+    "guard_result",
+    "rejection_code",
+    "event_hash"
+  ],
+  "title": "Event (Calculative Constitution spec ch.5.3)",
+  "type": "object"
+}

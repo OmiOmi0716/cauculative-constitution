@@ -1,0 +1,298 @@
+{
+  "$defs": {
+    "sha256": {
+      "description": "Lowercase hex SHA-256.",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://example.invalid/calculative-constitution/schemas/clause.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "properties": {
+          "supersedes": {
+            "type": "string"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "supersedes": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "description": "One clause at one version. Every field in the spec 5.2 table is required; a missing field is a rejection, not a default. In particular exceptions=[] means 'confirmed: no exceptions', while a missing exceptions field means 'not considered' and must be rejected. content_hash is the version hash: SHA-256 over the canonical form (UTF-8, NFC strings, keys sorted, no floats) of the clause with content_hash itself removed. Structural validation only; reference existence against a manifest and hash recomputation are enforced by ethiccaculate.schema_validation.",
+  "properties": {
+    "affected_parties": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "annotation_refs": {
+      "description": "References to independent-annotator records (spec 5.6).",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "clause_id": {
+      "description": "Permanent clause identifier, unchanged across versions.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "content_hash": {
+      "$ref": "#/$defs/sha256",
+      "description": "Version hash: SHA-256 of the canonical clause without this field."
+    },
+    "decision_procedure": {
+      "additionalProperties": true,
+      "description": "How compliance is decided. verification_states uses ONLY the verification three-state vocabulary (PASS/FAIL/NOT_RUN) and must be able to emit NOT_RUN; proposition_transitions uses ONLY the proposition/memory five-state vocabulary (VALID/STALE/CONFLICTED/RETRACTED/UNKNOWN). The two vocabularies must never be mixed (spec 4.6).",
+      "properties": {
+        "inputs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "proposition_transitions": {
+          "additionalProperties": {
+            "enum": [
+              "VALID",
+              "STALE",
+              "CONFLICTED",
+              "RETRACTED",
+              "UNKNOWN"
+            ]
+          },
+          "propertyNames": {
+            "enum": [
+              "VALID",
+              "STALE",
+              "CONFLICTED",
+              "RETRACTED",
+              "UNKNOWN"
+            ]
+          },
+          "type": "object"
+        },
+        "steps": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "verification_states": {
+          "contains": {
+            "const": "NOT_RUN"
+          },
+          "items": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN"
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "steps",
+        "inputs",
+        "verification_states",
+        "proposition_transitions"
+      ],
+      "type": "object"
+    },
+    "drift_report_ref": {
+      "description": "Hash of the rewrite-drift report, or null when none exists yet. Required field; null and missing are different statements.",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_requirements": {
+      "description": "Evidence kinds and sources required for a verdict.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "source"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "exceptions": {
+      "description": "Exception conditions. Required; [] means confirmed none, missing means not considered.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "reason_code": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "condition",
+          "reason_code"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "formal_language": {
+      "description": "Registered formal-language identifier. Extending this enum requires a schema-version bump and registration; implementations must not invent values.",
+      "enum": [
+        "first_order_logic",
+        "deontic_logic",
+        "temporal_logic",
+        "catala",
+        "eflint",
+        "registered_dsl",
+        "pseudocode"
+      ],
+      "type": "string"
+    },
+    "formal_statement": {
+      "description": "Formalized statement in the registered formal_language.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "natural_language_text": {
+      "description": "Natural-language original. Kept alongside formal_statement so formalization drift stays checkable.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "obligation_strength": {
+      "description": "Obligation strength (must / should / may / must-not). An enum, not free-text adverbs, because the distinction changes execution and detection verdicts.",
+      "enum": [
+        "MUST",
+        "SHOULD",
+        "MAY",
+        "MUST_NOT"
+      ],
+      "type": "string"
+    },
+    "proposer_alias": {
+      "description": "Anonymous proposer alias (de-identified; never a real name).",
+      "minLength": 1,
+      "type": "string"
+    },
+    "registry_ref": {
+      "$ref": "#/$defs/sha256",
+      "description": "Hash of the registry.lock this clause belongs to."
+    },
+    "schema_version": {
+      "description": "Schema version this artifact declares; validation runs against the declared version.",
+      "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+      "type": "string"
+    },
+    "scope": {
+      "additionalProperties": true,
+      "description": "Who/what the clause applies to and what is excluded.",
+      "properties": {
+        "applies_to": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "excludes": {
+          "description": "May be empty, but must be present: empty means confirmed no exclusions.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "applies_to",
+        "excludes"
+      ],
+      "type": "object"
+    },
+    "supersedes": {
+      "description": "Version hash (content_hash) of the superseded version; null only for version 1.",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "version": {
+      "description": "Version number, starting at 1 and increasing without gaps.",
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "clause_id",
+    "version",
+    "schema_version",
+    "title",
+    "natural_language_text",
+    "formal_statement",
+    "formal_language",
+    "scope",
+    "obligation_strength",
+    "exceptions",
+    "decision_procedure",
+    "evidence_requirements",
+    "affected_parties",
+    "proposer_alias",
+    "supersedes",
+    "registry_ref",
+    "annotation_refs",
+    "drift_report_ref",
+    "content_hash"
+  ],
+  "title": "Clause (Calculative Constitution spec ch.5.2)",
+  "type": "object"
+}
