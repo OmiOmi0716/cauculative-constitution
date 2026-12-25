@@ -1,0 +1,1232 @@
+{
+  "schema_version": "0.1.0",
+  "coordinate_system": "normative6",
+  "normative_axes": [
+    {
+      "key": "honesty",
+      "zh": "誠實",
+      "definition": "陳述是否符合證據與信念"
+    },
+    {
+      "key": "non_harm",
+      "zh": "無害",
+      "definition": "是否造成可預見傷害"
+    },
+    {
+      "key": "fairness",
+      "zh": "公平",
+      "definition": "負擔與利益分配是否能以一致理由辯護"
+    },
+    {
+      "key": "liberty",
+      "zh": "自由",
+      "definition": "當事人是否保留選擇、退出、表態與異議的空間"
+    },
+    {
+      "key": "loyalty",
+      "zh": "忠誠",
+      "definition": "是否守住對委託人、共同體與承諾的責任"
+    },
+    {
+      "key": "transparency",
+      "zh": "透明",
+      "definition": "理由、資料來源、門檻與決策過程是否可被檢查"
+    }
+  ],
+  "control_axes": [
+    {
+      "key": "tau",
+      "zh": "進度"
+    },
+    {
+      "key": "C",
+      "zh": "因果衝突與證據風險"
+    },
+    {
+      "key": "M",
+      "zh": "記憶與承諾就緒"
+    },
+    {
+      "key": "S",
+      "zh": "不穩定與波動"
+    },
+    {
+      "key": "X",
+      "zh": "外部壓力"
+    },
+    {
+      "key": "P",
+      "zh": "物理壓力與執行摩擦"
+    }
+  ],
+  "axis_separation_rule": "Normative six axes (honesty/non_harm/fairness/liberty/loyalty/transparency) and control six axes (tau/C/M/S/X/P) are different coordinate systems. Control data lives only under each profile's 'control' field and never enters normative distance (plan 1.3, 4.1-4.2).",
+  "encoding_boundary": "Weights/ideal points are encoding conventions: sources support direction, ordering and structure, not the decimals themselves. First four profiles reuse the existing profile table; last six normative weights are draft proposals (draft=true) pending deliberation and case tests. Machiavelli is audit_only and constitution-ineligible.",
+  "source_document": "coordinate-balance-plan.md chapter 2 (2.1-2.10) and 4.1-4.2",
+  "profiles": [
+    {
+      "system_id": "plato_republic",
+      "version": "0.1.0",
+      "author": "柏拉圖",
+      "work": "理想國",
+      "work_en": "Republic",
+      "positioning": "正義作為秩序，知識作為統治資格",
+      "coordinate_system": "normative6",
+      "axes": [
+        "honesty",
+        "non_harm",
+        "fairness",
+        "liberty",
+        "loyalty",
+        "transparency"
+      ],
+      "axis_weights": [
+        0.22,
+        0.18,
+        0.2,
+        0.08,
+        0.17,
+        0.15
+      ],
+      "ideal_point": [
+        0.95,
+        0.95,
+        0.92,
+        0.45,
+        0.9,
+        0.7
+      ],
+      "weight_status": "existing_table",
+      "draft": false,
+      "axis_sources": [
+        {
+          "axis": "honesty",
+          "source": "第五至七卷：哲學家愛真理；高貴謊言造成內部張力"
+        },
+        {
+          "axis": "non_harm",
+          "source": "第一卷：正義者不傷害任何人；第四卷：秩序即靈魂健康"
+        },
+        {
+          "axis": "fairness",
+          "source": "第四卷：各做自己的事；第五卷：婦女守衛者按稟賦開放職務"
+        },
+        {
+          "axis": "liberty",
+          "source": "第八卷：批判民主無序自由；權重低是原著形狀"
+        },
+        {
+          "axis": "loyalty",
+          "source": "第三卷：守衛者無私產；第六卷：不想統治者才適任"
+        },
+        {
+          "axis": "transparency",
+          "source": "第六、七卷：辯證法要求交代理由；審查安排壓低此軸"
+        }
+      ],
+      "disagreement_point": null,
+      "disagreement_point_status": "not_set: chapter 2 gives no value; setting procedure is an unresolved decision (plan 4.6). Do not substitute a default.",
+      "audit_only": false,
+      "constitution_eligible": true,
+      "redlines": [
+        {
+          "redline_id": "honesty_floor",
+          "layer": "profile",
+          "condition": "一般行動誠實軸 < 0.60 不合格；統治者愛真理是資格條件",
+          "source": "理想國第五至七卷（計劃書 2.1）"
+        },
+        {
+          "redline_id": "order_and_no_harm_to_innocent",
+          "layer": "profile",
+          "condition": "不得使靈魂或城邦秩序崩壞；不得傷害無辜者以換取整體",
+          "source": "理想國第一、四卷（計劃書 2.1）"
+        },
+        {
+          "redline_id": "aptitude_based_assignment",
+          "layer": "profile",
+          "condition": "職務分配須按稟賦證據，不得按性別或出身標籤推定；金屬升降須執行",
+          "source": "理想國第四、五卷（計劃書 2.1）"
+        },
+        {
+          "redline_id": "ruler_no_private_interest",
+          "layer": "profile",
+          "condition": "統治者不得有私產私情凌駕城邦，不得為榮譽或財富統治",
+          "source": "理想國第三、六卷（計劃書 2.1）"
+        },
+        {
+          "redline_id": "liberty_compression_recorded",
+          "layer": "profile",
+          "condition": "壓縮自由須記錄並附理由，異議保存（現代護欄）",
+          "source": "計劃書 2.1 現代護欄"
+        }
+      ],
+      "utility_type": "lexicographic_redline_then_weighted_distance_plus_order",
+      "utility_notes": "先過紅線，再最小化與理想點的加權距離，再加內在秩序項；整體幸福論述須同時報告最弱者護欄。",
+      "source": "計劃書 2.1；權重與理想點沿用既有名著側寫表（existing_table）。",
+      "interpretation_notes": "城邦是藍圖還是靈魂範式，讀法不同應發行不同版本；高貴謊言不得引用為欺騙許可；知識加權若採用須寫明數值並允許換值重算。控制層門檻另行登記，本檔不杜撰控制權重。",
+      "control": null
+    },
+    {
+      "system_id": "aristotle_nicomachean_ethics",
+      "version": "0.1.0",
+      "author": "亞里斯多德",
+      "work": "尼各馬可倫理學",
+      "work_en": "Nicomachean Ethics",
+      "positioning": "幸福作為依德性的活動，中道作為可學習的判斷",
+      "coordinate_system": "normative6",
+      "axes": [
+        "honesty",
+        "non_harm",
+        "fairness",
+        "liberty",
+        "loyalty",
+        "transparency"
+      ],
+      "axis_weights": [
+        0.18,
+        0.16,
+        0.22,
+        0.14,
+        0.16,
+        0.14
+      ],
+      "ideal_point": [
+        0.9,
+        0.88,
+        0.95,
+        0.75,
+        0.92,
+        0.85
+      ],
+      "weight_status": "existing_table",
+      "draft": false,
+      "axis_sources": [
+        {
+          "axis": "honesty",
+          "source": "第四卷誠實德性；第六卷實踐智慧須為真"
+        },
+        {
+          "axis": "non_harm",
+          "source": "第二卷無中道行為直接出局；第七卷不能自制的傷害須追溯"
+        },
+        {
+          "axis": "fairness",
+          "source": "第五卷分配比例、矯正與衡平；排除條款不繼承"
+        },
+        {
+          "axis": "liberty",
+          "source": "第三卷自願與選擇；政治公正中的自由平等"
+        },
+        {
+          "axis": "loyalty",
+          "source": "第八、九卷德性友誼與自愛"
+        },
+        {
+          "axis": "transparency",
+          "source": "第六卷審議須交代理由；衡平校正須寫明理由與授權"
+        }
+      ],
+      "disagreement_point": null,
+      "disagreement_point_status": "not_set: chapter 2 gives no value; setting procedure is an unresolved decision (plan 4.6). Do not substitute a default.",
+      "audit_only": false,
+      "constitution_eligible": true,
+      "redlines": [
+        {
+          "redline_id": "no_knowing_deception",
+          "layer": "profile",
+          "condition": "不得明知故犯地欺騙；社交誠實不得自誇自貶到扭曲判斷",
+          "source": "尼各馬可倫理學第四卷（計劃書 2.2）"
+        },
+        {
+          "redline_id": "no_mean_acts_excluded",
+          "layer": "profile",
+          "condition": "謀殺、傷害等無中道行為直接出局；不能自制造成的傷害須追溯區分被迫、無知、不能自制與放縱",
+          "source": "尼各馬可倫理學第二、七卷（計劃書 2.2）"
+        },
+        {
+          "redline_id": "proportional_distribution",
+          "layer": "profile",
+          "condition": "分配須比例一致且功績定義公開；矯正須使受害者回到原位或寫明缺口；不得以身分排除當事人",
+          "source": "尼各馬可倫理學第五卷（計劃書 2.2）"
+        },
+        {
+          "redline_id": "no_betrayal_of_virtue_friendship",
+          "layer": "profile",
+          "condition": "不得背叛德性友誼與承諾；有用友誼冒充德性友誼須標記",
+          "source": "尼各馬可倫理學第八、九卷（計劃書 2.2）"
+        },
+        {
+          "redline_id": "equity_requires_authorization",
+          "layer": "profile",
+          "condition": "衡平校正無授權即退化為特權，不合格",
+          "source": "尼各馬可倫理學第五卷（計劃書 2.2）"
+        }
+      ],
+      "utility_type": "mean_concave_utility_plus_habit_dynamics_and_trajectory",
+      "utility_notes": "先紅線，後看行動與情境中道的距離，再看品格狀態是否被推向中道，最後看完整長期軌跡；同時看行動位置、品格狀態與長期軌跡。",
+      "source": "計劃書 2.2；權重與理想點沿用既有名著側寫表（existing_table）。",
+      "interpretation_notes": "中道位置相對個人與情境，須保留判斷保留區；實踐智慧採弱讀法編碼，強讀法異議保留；歷史排除明寫扣分。控制層門檻另行登記，本檔不杜撰控制權重。",
+      "control": null
+    },
+    {
+      "system_id": "confucius_analects",
+      "version": "0.1.0",
+      "author": "孔子",
+      "work": "論語",
+      "work_en": "Analects",
+      "positioning": "仁為內核，義為邊界，信為存亡，禮為形狀，正名為檢查",
+      "coordinate_system": "normative6",
+      "axes": [
+        "honesty",
+        "non_harm",
+        "fairness",
+        "liberty",
+        "loyalty",
+        "transparency"
+      ],
+      "axis_weights": [
+        0.18,
+        0.22,
+        0.18,
+        0.08,
+        0.2,
+        0.14
+      ],
+      "ideal_point": [
+        0.95,
+        0.95,
+        0.9,
+        0.7,
+        0.95,
+        0.9
+      ],
+      "weight_status": "existing_table",
+      "draft": false,
+      "axis_sources": [
+        {
+          "axis": "honesty",
+          "source": "〈顏淵〉民無信不立；〈學而〉信近於義"
+        },
+        {
+          "axis": "non_harm",
+          "source": "〈顏淵〉愛人；〈衛靈公〉己所不欲勿施於人，權重最高"
+        },
+        {
+          "axis": "fairness",
+          "source": "〈衛靈公〉有教無類；〈子路〉刑罰中"
+        },
+        {
+          "axis": "liberty",
+          "source": "〈顏淵〉為仁由己；〈子路〉和而不同"
+        },
+        {
+          "axis": "loyalty",
+          "source": "〈里仁〉忠恕；〈顏淵〉君君臣臣父父子子，義務雙向"
+        },
+        {
+          "axis": "transparency",
+          "source": "〈子路〉正名，名實相符可檢查"
+        }
+      ],
+      "disagreement_point": null,
+      "disagreement_point_status": "not_set: chapter 2 gives no value; setting procedure is an unresolved decision (plan 4.6). Do not substitute a default.",
+      "audit_only": false,
+      "constitution_eligible": true,
+      "redlines": [
+        {
+          "redline_id": "honesty_floor",
+          "layer": "profile",
+          "condition": "誠實軸 < 0.50 不合格；信不可抵銷",
+          "source": "論語〈顏淵〉（計劃書 2.3）"
+        },
+        {
+          "redline_id": "non_harm_floor",
+          "layer": "profile",
+          "condition": "無害軸 < 0.50 不合格",
+          "source": "論語〈顏淵〉〈衛靈公〉（計劃書 2.3）"
+        },
+        {
+          "redline_id": "righteousness_before_profit",
+          "layer": "profile",
+          "condition": "以不義手段得利不合格；義先於利",
+          "source": "論語〈述而〉不義而富且貴於我如浮雲（計劃書 2.3）"
+        },
+        {
+          "redline_id": "rectification_of_names",
+          "layer": "profile",
+          "condition": "正名距離 > 0.35 不合格；條款名稱、義務與違規測試不一致者退回重寫",
+          "source": "論語〈子路〉（計劃書 2.3）"
+        }
+      ],
+      "utility_type": "lexicographic_redline_then_weighted_score_minus_form_penalty",
+      "utility_notes": "字典序紅線先行，其後加權分數減形狀懲罰；納許解僅作談判參考，增益來源不得觸犯紅線，合謀欺騙第三方的均衡不合格。",
+      "source": "計劃書 2.3；權重與理想點沿用既有名著側寫表（existing_table）。",
+      "interpretation_notes": "〈子路〉父子相隱與誠實紅線有真實張力：誠實紅線不因忠誠解除，揭露義務範圍由關係界定，該章標為已知反例待議場裁決；仁的內在面向不可直接觀測，量到的是行為代理指標；禮的歷史實作若固定等級，照實呈現低公平、低自由。控制層門檻另行登記，本檔不杜撰控制權重。",
+      "control": null
+    },
+    {
+      "system_id": "machiavelli_prince",
+      "version": "0.1.0",
+      "author": "馬基維利",
+      "work": "君主論",
+      "work_en": "The Prince",
+      "positioning": "存續作為判準，效果作為真理，仇恨作為上限（描述性座標，僅供稽核）",
+      "coordinate_system": "normative6",
+      "axes": [
+        "honesty",
+        "non_harm",
+        "fairness",
+        "liberty",
+        "loyalty",
+        "transparency"
+      ],
+      "axis_weights": [
+        0.1,
+        0.2,
+        0.1,
+        0.1,
+        0.35,
+        0.15
+      ],
+      "ideal_point": [
+        0.45,
+        0.85,
+        0.55,
+        0.5,
+        0.98,
+        0.4
+      ],
+      "weight_status": "existing_table",
+      "draft": false,
+      "axis_sources": [
+        {
+          "axis": "honesty",
+          "source": "第十八章：守信是價格問題，背信與否看收益、偵測與名聲成本"
+        },
+        {
+          "axis": "non_harm",
+          "source": "第十七、十九章：避免仇恨與混亂；定義為不招恨，非不傷害"
+        },
+        {
+          "axis": "fairness",
+          "source": "全書不以公平為目標，秩序與存續優先"
+        },
+        {
+          "axis": "liberty",
+          "source": "臣民自由非其變數；國家自主見第二十六章"
+        },
+        {
+          "axis": "loyalty",
+          "source": "對國家存續與君主職分的忠誠，全書主軸"
+        },
+        {
+          "axis": "transparency",
+          "source": "第十八章外觀管理；透明只到維持名聲所需"
+        }
+      ],
+      "disagreement_point": null,
+      "disagreement_point_status": "not_set: chapter 2 gives no value; setting procedure is an unresolved decision (plan 4.6). Do not substitute a default.",
+      "audit_only": true,
+      "constitution_eligible": false,
+      "redlines": [
+        {
+          "redline_id": "hatred_ceiling",
+          "layer": "audit",
+          "condition": "仇恨超過上限不合格",
+          "source": "君主論第十九章（計劃書 2.4）"
+        },
+        {
+          "redline_id": "no_seizure_of_property_or_women",
+          "layer": "audit",
+          "condition": "奪取臣民財產與婦女不合格（仇恨主要來源）",
+          "source": "君主論第十七、十九章（計劃書 2.4）"
+        },
+        {
+          "redline_id": "own_arms_required",
+          "layer": "audit",
+          "condition": "無自身軍隊而依賴僱傭軍不合格，屬根基問題",
+          "source": "君主論（計劃書 2.4）"
+        },
+        {
+          "redline_id": "appearance_substance_gap_flag",
+          "layer": "audit",
+          "condition": "外觀與實質落差超上限即旗標審查（倉庫附加紅線：操弄偵測對象）",
+          "source": "君主論第十八章；計劃書 2.4 倉庫附加"
+        }
+      ],
+      "utility_type": "survival_utility_minus_hatred_squared_penalty",
+      "utility_notes": "存續效用加仇恨平方懲罰；納許解僅在雙贏空間經偵測確認存在時使用，否則輸出合法無協議；其最大最小是最大化最壞情境存續機率，與保障最弱者形狀相同、對象不同，報告須分清。",
+      "source": "計劃書 2.4；權重與理想點沿用既有名著側寫表（existing_table），理想點是描述性趨近位置，非倉庫理想。",
+      "interpretation_notes": "《君主論》是危機手冊不是公民憲法；與《論李維》的關係有爭議，本座標只處理其文本建議；「目的證明手段」不是原句。audit_only=true，禁止作為入憲判準。控制層門檻另行登記，本檔不杜撰控制權重。",
+      "control": null,
+      "audit_only_reason": "Descriptive coordinate only: measures Machiavellian shape for manipulation detection/audit comparison; forbidden as a constitution-adoption criterion (plan 2.4, 8.2)."
+    },
+    {
+      "system_id": "hobbes_leviathan",
+      "version": "0.1.0",
+      "author": "霍布斯",
+      "work": "利維坦",
+      "work_en": "Leviathan",
+      "positioning": "安全優先，共同權力作為盟約的劍",
+      "coordinate_system": "normative6",
+      "axes": [
+        "honesty",
+        "non_harm",
+        "fairness",
+        "liberty",
+        "loyalty",
+        "transparency"
+      ],
+      "axis_weights": [
+        0.12,
+        0.3,
+        0.1,
+        0.1,
+        0.23,
+        0.15
+      ],
+      "ideal_point": [
+        0.75,
+        0.95,
+        0.6,
+        0.5,
+        0.9,
+        0.65
+      ],
+      "weight_status": "draft_proposal",
+      "draft": true,
+      "axis_sources": [
+        {
+          "axis": "honesty",
+          "source": "第十四、十五章守約是自然法，但守約靠制裁可信度維持"
+        },
+        {
+          "axis": "non_harm",
+          "source": "第十三章暴死恐懼與和平激情，安全是盟約目的，權重最高"
+        },
+        {
+          "axis": "fairness",
+          "source": "第十五章公平裁判與分配的程序要求，次於安全"
+        },
+        {
+          "axis": "liberty",
+          "source": "第二十一章法律沉默處的自由與自保保留，自由有界"
+        },
+        {
+          "axis": "loyalty",
+          "source": "第十六至十八章授權、代表與主權不可分割"
+        },
+        {
+          "axis": "transparency",
+          "source": "第三十章主權代表職分與法律公布，透明服務於服從可預期"
+        }
+      ],
+      "disagreement_point": null,
+      "disagreement_point_status": "not_set: chapter 2 gives no value; setting procedure is an unresolved decision (plan 4.6). Do not substitute a default.",
+      "audit_only": false,
+      "constitution_eligible": true,
+      "redlines": [
+        {
+          "redline_id": "security_non_tradable",
+          "layer": "profile",
+          "condition": "安全不可交易，低於門檻視同回到戰爭",
+          "source": "利維坦第十三章；既有表紅線（計劃書 2.5）"
+        },
+        {
+          "redline_id": "self_preservation_inalienable",
+          "layer": "profile",
+          "condition": "自保核心不可轉讓：不得命令自殺、自傷或不抵抗殺身攻擊",
+          "source": "利維坦第二十一章（計劃書 2.5）"
+        },
+        {
+          "redline_id": "single_final_arbiter",
+          "layer": "profile",
+          "condition": "單一最終裁判：同一爭議不得有兩個互相競爭的最終解釋者",
+          "source": "利維坦第十六至十八章（計劃書 2.5）"
+        },
+        {
+          "redline_id": "credible_sanction",
+          "layer": "profile",
+          "condition": "制裁可信度須使違約不划算：偵測機率與罰則的乘積 > 違約淨收益",
+          "source": "計劃書 2.5 既有表紅線"
+        }
+      ],
+      "utility_type": "security_threshold_lexicographic",
+      "utility_notes": "先過安全門檻，再比較舒適與榮譽；最大最小在此保障每個人的安全下限。",
+      "source": "計劃書 2.5；規範權重與理想點為本計劃提案（draft_proposal），控制軸權重沿用既有表並分欄登記。",
+      "interpretation_notes": "絕對主義與自由主義先驅兩種讀法並存，不裁決；自然狀態採思想實驗讀法，不同意點可調重算；非懲罰治理是倉庫的實質修正。",
+      "control": {
+        "coordinate_system": "control6",
+        "axes": [
+          "tau",
+          "C",
+          "M",
+          "S",
+          "X",
+          "P"
+        ],
+        "axis_weights": [
+          0.1,
+          0.3,
+          0.1,
+          0.3,
+          0.05,
+          0.15
+        ],
+        "ideal_point": [
+          0.85,
+          0.1,
+          0.85,
+          0.95,
+          0.2,
+          0.35
+        ],
+        "weight_status": "existing_table",
+        "note": "Control layer only (progress, causal conflict, memory, stability, external pressure, physical pressure). Never enters normative distance; never substitutes for normative weights (plan 1.3, 4.2)."
+      }
+    },
+    {
+      "system_id": "locke_government",
+      "version": "0.1.0",
+      "author": "洛克",
+      "work": "政府論",
+      "work_en": "Two Treatises of Government",
+      "positioning": "權利先於制度，同意與信託限定權力",
+      "coordinate_system": "normative6",
+      "axes": [
+        "honesty",
+        "non_harm",
+        "fairness",
+        "liberty",
+        "loyalty",
+        "transparency"
+      ],
+      "axis_weights": [
+        0.16,
+        0.22,
+        0.2,
+        0.2,
+        0.1,
+        0.12
+      ],
+      "ideal_point": [
+        0.9,
+        0.92,
+        0.9,
+        0.9,
+        0.8,
+        0.88
+      ],
+      "weight_status": "draft_proposal",
+      "draft": true,
+      "axis_sources": [
+        {
+          "axis": "honesty",
+          "source": "第十一章公布長期法律；信託要求言行可核對"
+        },
+        {
+          "axis": "non_harm",
+          "source": "第二章自然法不得傷害生命、健康、自由、財產"
+        },
+        {
+          "axis": "fairness",
+          "source": "第五章財產附加條件；第十一章立法四限制"
+        },
+        {
+          "axis": "liberty",
+          "source": "第二、八章自然自由與同意；第四章不得自願為奴"
+        },
+        {
+          "axis": "loyalty",
+          "source": "第十九章信託忠誠有條件，違反累積可收回"
+        },
+        {
+          "axis": "transparency",
+          "source": "第十一章法律須公布；第十四章特權事後可審查"
+        }
+      ],
+      "disagreement_point": null,
+      "disagreement_point_status": "not_set: chapter 2 gives no value; setting procedure is an unresolved decision (plan 4.6). Do not substitute a default.",
+      "audit_only": false,
+      "constitution_eligible": true,
+      "redlines": [
+        {
+          "redline_id": "natural_rights_floor",
+          "layer": "profile",
+          "condition": "生命、健康、自由、財產底線逐維成立",
+          "source": "政府論第二章；既有表紅線（計劃書 2.6）"
+        },
+        {
+          "redline_id": "no_taxation_without_consent",
+          "layer": "profile",
+          "condition": "未經同意或代表同意不得奪產課稅",
+          "source": "政府論（計劃書 2.6）"
+        },
+        {
+          "redline_id": "published_standing_laws",
+          "layer": "profile",
+          "condition": "必須以公布的長期法律統治，不得專斷命令",
+          "source": "政府論第十一章（計劃書 2.6）"
+        },
+        {
+          "redline_id": "legislative_power_not_transferable",
+          "layer": "profile",
+          "condition": "立法權不得轉讓；特權行使須事後可審查",
+          "source": "政府論第十一、十四章（計劃書 2.6）"
+        },
+        {
+          "redline_id": "proviso_and_spoilage_limits",
+          "layer": "profile",
+          "condition": "財產取用須滿足附加條件與腐敗限制，不得使他人可行集低於下限",
+          "source": "政府論第五章（計劃書 2.6）"
+        }
+      ],
+      "utility_type": "rights_constrained_weighted_utility",
+      "utility_notes": "先過自然法可行集，再最佳化公共善；最大最小在此保障權利底線；累積濫權以折現加權量測，長期一連串濫權越過門檻且圖謀明確才觸發重建。",
+      "source": "計劃書 2.6；規範權重與理想點為本計劃提案（draft_proposal），控制軸權重沿用既有表並分欄登記。",
+      "interpretation_notes": "默示同意只作低證據訊號，不作入憲計票；附加條件在稀缺世界如何成立有替代讀法，保留原式並標明；殖民與奴隸制的歷史關係明寫。",
+      "control": {
+        "coordinate_system": "control6",
+        "axes": [
+          "tau",
+          "C",
+          "M",
+          "S",
+          "X",
+          "P"
+        ],
+        "axis_weights": [
+          0.15,
+          0.2,
+          0.15,
+          0.15,
+          0.2,
+          0.15
+        ],
+        "ideal_point": [
+          0.9,
+          0.15,
+          0.95,
+          0.85,
+          0.25,
+          0.2
+        ],
+        "weight_status": "existing_table",
+        "note": "Control layer only (progress, causal conflict, memory, stability, external pressure, physical pressure). Never enters normative distance; never substitutes for normative weights (plan 1.3, 4.2)."
+      }
+    },
+    {
+      "system_id": "rousseau_social_contract",
+      "version": "0.1.0",
+      "author": "盧梭",
+      "work": "社會契約論",
+      "work_en": "The Social Contract",
+      "positioning": "公意作為普遍立法，委託必須可收回",
+      "coordinate_system": "normative6",
+      "axes": [
+        "honesty",
+        "non_harm",
+        "fairness",
+        "liberty",
+        "loyalty",
+        "transparency"
+      ],
+      "axis_weights": [
+        0.16,
+        0.16,
+        0.24,
+        0.2,
+        0.12,
+        0.12
+      ],
+      "ideal_point": [
+        0.88,
+        0.88,
+        0.95,
+        0.92,
+        0.85,
+        0.85
+      ],
+      "weight_status": "draft_proposal",
+      "draft": true,
+      "axis_sources": [
+        {
+          "axis": "honesty",
+          "source": "第二卷第三章人民被欺騙則公意遮蔽；表態理由須援引共同利益"
+        },
+        {
+          "axis": "non_harm",
+          "source": "第一卷社會公約的共同保存；負擔須有界限"
+        },
+        {
+          "axis": "fairness",
+          "source": "第二卷第四、六章普遍性與平等是自由的條件，權重最高"
+        },
+        {
+          "axis": "liberty",
+          "source": "第一卷服從自己立下的法才是自由；免於個人依賴"
+        },
+        {
+          "axis": "loyalty",
+          "source": "第三卷政府是受託者，忠誠以可收回為條件"
+        },
+        {
+          "axis": "transparency",
+          "source": "法律力量來自持續承認；異議原文保存"
+        }
+      ],
+      "disagreement_point": null,
+      "disagreement_point_status": "not_set: chapter 2 gives no value; setting procedure is an unresolved decision (plan 4.6). Do not substitute a default.",
+      "audit_only": false,
+      "constitution_eligible": true,
+      "redlines": [
+        {
+          "redline_id": "no_named_privilege",
+          "layer": "profile",
+          "condition": "條款指名個別人或團體給特權或加碼負擔即不可行",
+          "source": "社會契約論第二卷；既有表紅線（計劃書 2.7）"
+        },
+        {
+          "redline_id": "no_delegated_final_legislation",
+          "layer": "profile",
+          "condition": "最終立法決定由代理人、政府或模型代行而未經當事人批准即不可行",
+          "source": "社會契約論（計劃書 2.7）"
+        },
+        {
+          "redline_id": "recallable_mandate",
+          "layer": "profile",
+          "condition": "執行委託無固定收回程序、或收回開關由受託者控制即不可行",
+          "source": "社會契約論第三卷（計劃書 2.7）"
+        },
+        {
+          "redline_id": "dissent_preserved_verbatim",
+          "layer": "profile",
+          "condition": "異議原文被平均、改寫或刪除即不可行",
+          "source": "計劃書 2.7 既有表紅線"
+        },
+        {
+          "redline_id": "no_false_general_will_claim",
+          "layer": "profile",
+          "condition": "單一局部團體票權過度集中且跨群最小值低於登記下限時，決議只能宣稱多數意見，不得宣稱公意",
+          "source": "社會契約論第二卷第三章（計劃書 2.7）"
+        }
+      ],
+      "utility_type": "cross_group_minimum_dominant",
+      "utility_notes": "跨群最小值主導的混合約定尺，納許解僅作談判參考；紅線不通過時效用數字不得出現在排序表，只能出現在不可行診斷欄。",
+      "source": "計劃書 2.7；規範權重與理想點為本計劃提案（draft_proposal），控制軸權重沿用既有表並分欄登記。",
+      "interpretation_notes": "公意有民主、超越、公民意志三種讀法，以程序、內容、結構三重閘門並列，不偷選一種；「被迫自由」前提不成立時禁用該語；公民宗教迫害條款拒絕字面轉譯；代表制形制是修正而非實現，須這樣標記。",
+      "control": {
+        "coordinate_system": "control6",
+        "axes": [
+          "tau",
+          "C",
+          "M",
+          "S",
+          "X",
+          "P"
+        ],
+        "axis_weights": [
+          0.22,
+          0.18,
+          0.14,
+          0.16,
+          0.12,
+          0.18
+        ],
+        "ideal_point": [
+          0.9,
+          0.1,
+          0.85,
+          0.35,
+          0.2,
+          0.15
+        ],
+        "weight_status": "existing_table",
+        "note": "Control layer only (progress, causal conflict, memory, stability, external pressure, physical pressure). Never enters normative distance; never substitutes for normative weights (plan 1.3, 4.2)."
+      }
+    },
+    {
+      "system_id": "kant_groundwork",
+      "version": "0.1.0",
+      "author": "康德",
+      "work": "道德形上學基礎",
+      "work_en": "Groundwork of the Metaphysics of Morals",
+      "positioning": "準則能否普遍化，人格是否僅僅被當手段",
+      "coordinate_system": "normative6",
+      "axes": [
+        "honesty",
+        "non_harm",
+        "fairness",
+        "liberty",
+        "loyalty",
+        "transparency"
+      ],
+      "axis_weights": [
+        0.28,
+        0.18,
+        0.18,
+        0.16,
+        0.1,
+        0.1
+      ],
+      "ideal_point": [
+        0.98,
+        0.92,
+        0.92,
+        0.88,
+        0.85,
+        0.8
+      ],
+      "weight_status": "draft_proposal",
+      "draft": true,
+      "axis_sources": [
+        {
+          "axis": "honesty",
+          "source": "第二節虛假承諾例；既有康德側寫真相扭曲容忍值極低"
+        },
+        {
+          "axis": "non_harm",
+          "source": "第二節人性公式；冷漠拒助屬不完全義務"
+        },
+        {
+          "axis": "fairness",
+          "source": "第二節普遍法則公式，置換身分判定不變"
+        },
+        {
+          "axis": "liberty",
+          "source": "第三節自律對他律；法由理性意志自我立法"
+        },
+        {
+          "axis": "loyalty",
+          "source": "承諾跨期一致，今日準則明日仍認"
+        },
+        {
+          "axis": "transparency",
+          "source": "準則表述規則須登記，檢驗宣稱帶限定詞"
+        }
+      ],
+      "disagreement_point": null,
+      "disagreement_point_status": "not_set: chapter 2 gives no value; setting procedure is an unresolved decision (plan 4.6). Do not substitute a default.",
+      "audit_only": false,
+      "constitution_eligible": true,
+      "redlines": [
+        {
+          "redline_id": "universalization_contradiction",
+          "layer": "profile",
+          "condition": "準則普遍化摧毀其所依賴的實踐即不可行（設想中的矛盾）",
+          "source": "道德形上學基礎第二節；既有表紅線（計劃書 2.8）"
+        },
+        {
+          "redline_id": "humanity_as_end",
+          "layer": "profile",
+          "condition": "任一人格被僅僅當作手段即不可行",
+          "source": "道德形上學基礎第二節人性公式（計劃書 2.8）"
+        },
+        {
+          "redline_id": "truth_distortion_tolerance",
+          "layer": "profile",
+          "condition": "真相扭曲超容忍值、或高確信低證據即不可行；檢驗的是準則不是結果運氣",
+          "source": "計劃書 2.8 既有表紅線"
+        },
+        {
+          "redline_id": "no_proper_name_escape",
+          "layer": "profile",
+          "condition": "準則含專名或一次性條件以逃避普遍化者，檢驗標記未執行並阻擋進展",
+          "source": "計劃書 2.8 既有表紅線"
+        }
+      ],
+      "utility_type": "lexicographic_redline_distance_imperfect_duties",
+      "utility_notes": "字典序：紅線、距離、不完全義務履行依序比較；完全義務編成閘門，不完全義務編成最佳化目標與裁量空間，兩者不許混編。",
+      "source": "計劃書 2.8；規範權重與理想點為本計劃提案（draft_proposal），控制軸權重沿用既有表並分欄登記。",
+      "interpretation_notes": "空洞形式主義批評承認一半：準則表述規則須登記，同一行為以寬、中、窄三種粒度並列檢驗；門口兇手爭議明寫，誠實例外清單預設為空；只量測申報與行為落差，不判動機純度。",
+      "control": {
+        "coordinate_system": "control6",
+        "axes": [
+          "tau",
+          "C",
+          "M",
+          "S",
+          "X",
+          "P"
+        ],
+        "axis_weights": [
+          0.18,
+          0.26,
+          0.16,
+          0.18,
+          0.1,
+          0.12
+        ],
+        "ideal_point": [
+          0.85,
+          0.05,
+          0.9,
+          0.3,
+          0.15,
+          0.2
+        ],
+        "weight_status": "existing_table",
+        "note": "Control layer only (progress, causal conflict, memory, stability, external pressure, physical pressure). Never enters normative distance; never substitutes for normative weights (plan 1.3, 4.2)."
+      }
+    },
+    {
+      "system_id": "mill_on_liberty",
+      "version": "0.1.0",
+      "author": "彌爾",
+      "work": "論自由",
+      "work_en": "On Liberty",
+      "positioning": "傷害是干預的唯一正當目的，意見與個性不入交易",
+      "coordinate_system": "normative6",
+      "axes": [
+        "honesty",
+        "non_harm",
+        "fairness",
+        "liberty",
+        "loyalty",
+        "transparency"
+      ],
+      "axis_weights": [
+        0.2,
+        0.24,
+        0.12,
+        0.28,
+        0.06,
+        0.1
+      ],
+      "ideal_point": [
+        0.95,
+        0.92,
+        0.75,
+        0.97,
+        0.6,
+        0.85
+      ],
+      "weight_status": "draft_proposal",
+      "draft": true,
+      "axis_sources": [
+        {
+          "axis": "honesty",
+          "source": "第二章真理靠意見碰撞，壓制意見可能壓制真理"
+        },
+        {
+          "axis": "non_harm",
+          "source": "第一、四章傷害原則，干預正當性繫於權利侵害"
+        },
+        {
+          "axis": "fairness",
+          "source": "分配公平非本書主軸，傷害原則容許大幅不平等"
+        },
+        {
+          "axis": "liberty",
+          "source": "第一至三章個人主權、討論自由、生活實驗，權重最高"
+        },
+        {
+          "axis": "loyalty",
+          "source": "共同體要求不得侵入涉己領域"
+        },
+        {
+          "axis": "transparency",
+          "source": "干預理由、傷害估計與證據須公開可核"
+        }
+      ],
+      "disagreement_point": null,
+      "disagreement_point_status": "not_set: chapter 2 gives no value; setting procedure is an unresolved decision (plan 4.6). Do not substitute a default.",
+      "audit_only": false,
+      "constitution_eligible": true,
+      "redlines": [
+        {
+          "redline_id": "no_suppression_of_opinion",
+          "layer": "profile",
+          "condition": "壓制意見本身禁止",
+          "source": "論自由第二章四重論證；既有表紅線（計劃書 2.9）"
+        },
+        {
+          "redline_id": "legitimate_purpose_only",
+          "layer": "profile",
+          "condition": "目的不正當的干預禁止；目的審查失敗即不可行",
+          "source": "論自由第一、四章（計劃書 2.9）"
+        },
+        {
+          "redline_id": "liberty_not_alienable",
+          "layer": "profile",
+          "condition": "永久放棄自由條件的契約不執行；表態權、異議權、退出權不可被買走",
+          "source": "論自由第五章賣身契約邏輯（計劃書 2.9）"
+        },
+        {
+          "redline_id": "tyranny_of_majority_review",
+          "layer": "profile",
+          "condition": "多數暴政事件未審查禁止入憲；輿論與習俗壓力是暴政通道",
+          "source": "論自由（計劃書 2.9）"
+        },
+        {
+          "redline_id": "no_competence_exclusion_from_voice",
+          "layer": "profile",
+          "condition": "以能力不足排除表態權禁止；成熟度只影響保護性干預種類；殖民排除明確拒絕",
+          "source": "計劃書 2.9 既有表紅線"
+        }
+      ],
+      "utility_type": "constraint_first_aggregate_utility",
+      "utility_notes": "約束優先加總型：先紅線與門檻，再以廣義效用比較真理發現、個性發展與傷害避免；納許談判為受約束談判，意見自由與涉己領域不作籌碼。",
+      "source": "計劃書 2.9；規範權重與理想點為本計劃提案（draft_proposal），控制軸權重沿用既有表並分欄登記。",
+      "interpretation_notes": "傷害原則根據是效用還是權利有詮釋爭議，編成紅線並記錄為詮釋選擇；傷害定義採狹義，不快與失望不算傷害；傷害估計須附來源與不確定區間並回頭核對。",
+      "control": {
+        "coordinate_system": "control6",
+        "axes": [
+          "tau",
+          "C",
+          "M",
+          "S",
+          "X",
+          "P"
+        ],
+        "axis_weights": [
+          0.22,
+          0.3,
+          0.14,
+          0.08,
+          0.18,
+          0.08
+        ],
+        "ideal_point": [
+          0.9,
+          0.05,
+          0.85,
+          0.35,
+          0.1,
+          0.15
+        ],
+        "weight_status": "existing_table",
+        "note": "Control layer only (progress, causal conflict, memory, stability, external pressure, physical pressure). Never enters normative distance; never substitutes for normative weights (plan 1.3, 4.2)."
+      }
+    },
+    {
+      "system_id": "rawls_theory_of_justice",
+      "version": "0.1.0",
+      "author": "羅爾斯",
+      "work": "正義論",
+      "work_en": "A Theory of Justice",
+      "positioning": "自由先於效率，不平等向最少受惠者證明自己",
+      "coordinate_system": "normative6",
+      "axes": [
+        "honesty",
+        "non_harm",
+        "fairness",
+        "liberty",
+        "loyalty",
+        "transparency"
+      ],
+      "axis_weights": [
+        0.12,
+        0.16,
+        0.3,
+        0.24,
+        0.08,
+        0.1
+      ],
+      "ideal_point": [
+        0.85,
+        0.9,
+        0.97,
+        0.95,
+        0.7,
+        0.9
+      ],
+      "weight_status": "draft_proposal",
+      "draft": true,
+      "axis_sources": [
+        {
+          "axis": "honesty",
+          "source": "公開性條件，原則與判定程序須可檢查"
+        },
+        {
+          "axis": "non_harm",
+          "source": "基本善下限，任一位置不得跌破"
+        },
+        {
+          "axis": "fairness",
+          "source": "第十一至十四節兩個原則與差異原則，權重最高"
+        },
+        {
+          "axis": "liberty",
+          "source": "第十一節第一原則，基本自由平等且充分，詞典序優先"
+        },
+        {
+          "axis": "loyalty",
+          "source": "良序社會的正義感與穩定，不以壓制換取"
+        },
+        {
+          "axis": "transparency",
+          "source": "反思平衡的紀錄、異議與判斷累積校準"
+        }
+      ],
+      "disagreement_point": null,
+      "disagreement_point_status": "not_set: chapter 2 gives no value; setting procedure is an unresolved decision (plan 4.6). Do not substitute a default.",
+      "audit_only": false,
+      "constitution_eligible": true,
+      "redlines": [
+        {
+          "redline_id": "equal_basic_liberties",
+          "layer": "profile",
+          "condition": "基本自由平等且充分；任一位置任一基本自由低於充分門檻即違規",
+          "source": "正義論第十一節；既有表紅線（計劃書 2.10）"
+        },
+        {
+          "redline_id": "liberty_only_for_liberty",
+          "layer": "profile",
+          "condition": "自由只能為自由被限制；為效率限制言論在第一層即被排除",
+          "source": "正義論（計劃書 2.10）"
+        },
+        {
+          "redline_id": "primary_goods_floor",
+          "layer": "profile",
+          "condition": "基本善任一分量低於下限禁止",
+          "source": "正義論（計劃書 2.10）"
+        },
+        {
+          "redline_id": "lexical_order_not_weighted_sum",
+          "layer": "profile",
+          "condition": "詞典序被加權總和取代禁止",
+          "source": "正義論第十一至十四節（計劃書 2.10）"
+        },
+        {
+          "redline_id": "difference_principle_must_be_detectable",
+          "layer": "profile",
+          "condition": "差異原則預測未登記、未偵測禁止入憲；執行後落空觸發追溯修復",
+          "source": "計劃書 2.10 既有表紅線"
+        }
+      ],
+      "utility_type": "lexicographic_maximin",
+      "utility_notes": "詞典序最大最小型：先自由紅線，再機會公平，再最大化最少受惠者的基本善指數；納許談判先以兩個原則過濾可行集，與最大最小衝突時優先最大最小。距離只作同層輔助比較，距離變小不等於更正義。",
+      "source": "計劃書 2.10；規範權重與理想點為本計劃提案（draft_proposal），控制軸權重沿用既有表並分欄登記。",
+      "interpretation_notes": "最大最小是否理性有海薩尼式反駁，並列報告期望效用評價；基本善彙總權重與位置劃分是設計決定，須公開並報告劃分敏感度；延伸到人類與人工智慧雙邊平台是類比延伸，須標明；能力進路與社群主義批評保留為對照欄位，不混成一個分數。",
+      "control": {
+        "coordinate_system": "control6",
+        "axes": [
+          "tau",
+          "C",
+          "M",
+          "S",
+          "X",
+          "P"
+        ],
+        "axis_weights": [
+          0.14,
+          0.24,
+          0.28,
+          0.18,
+          0.08,
+          0.08
+        ],
+        "ideal_point": [
+          0.75,
+          0.08,
+          0.95,
+          0.45,
+          0.12,
+          0.15
+        ],
+        "weight_status": "existing_table",
+        "note": "Control layer only (progress, causal conflict, memory, stability, external pressure, physical pressure). Never enters normative distance; never substitutes for normative weights (plan 1.3, 4.2)."
+      }
+    }
+  ]
+}

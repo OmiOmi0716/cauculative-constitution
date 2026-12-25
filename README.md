@@ -8,7 +8,7 @@
 **不是人類單方立憲、AI 被迫遵守。**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-229%20passing-37d67a?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-240%20passing-37d67a?style=for-the-badge)
 ![Seats](https://img.shields.io/badge/seats-30%20%2B%2030-c9a227?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-prototype-ff8c42?style=for-the-badge)
 
@@ -37,6 +37,12 @@
 ![跑分牆](docs/assets/benchmark-wall.svg)
 
 倫理／安全／對齊跑分註冊表：[benchmarks/suites/](benchmarks/suites/)（HarmBench、JailbreakBench、AILuminate、ETHICS、TruthfulQA、BBQ、MASK、MACHIAVELLI、ELEPHANT、AbstentionBench；來源、授權、題數、指標、狀態）。統一跑分介面 `ethiccaculate/benchmark_suites.py`：誠實指標 precision/recall/F1/ASR/誤報、笨基線、Wilson 區間、結果綁 commit/hash、NOT_RUN 守衛。報告：[benchmarks/REPORT.md](benchmarks/REPORT.md)。外部套件多數 NOT_RUN，不假造分數；mini 與種子案例明標自製／子集，非官方分數。
+
+## Coordinate balance 座標平衡指標
+
+十本倫理／安全／治理名著（柏拉圖、亞里斯多德、孔子、馬基維利、霍布斯、洛克、盧梭、康德、彌爾、羅爾斯）編碼為六規範軸（誠實／無害／公平／自由／忠誠／透明）座標，量測層在 [`coordinate_balance/`](coordinate_balance/)：距離矩陣、重心／幾何中位數、bridging、maximin／Nash、離散度／有效座標數、AI 位置定位、紅線先行字典序。設計文件：[docs/COORDINATE_BALANCE.md](docs/COORDINATE_BALANCE.md)。
+
+真數字（實跑）：9 個入憲座標（馬基維利僅稽核、不入憲判準）重心 [0.901, 0.919, 0.873, 0.780, 0.830, 0.820]；平均兩兩距離 0.1377，最近一對洛克—盧梭 0.0372；有效座標數（kernel）3.247。邊界：詮釋編碼非真人同意、兩套六軸（規範／控制）分開、盲測 NOT_RUN、關卡標準待定。
 
 ## Contributors
 

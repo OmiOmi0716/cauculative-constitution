@@ -53,9 +53,11 @@ packages = [
   "benchmarks.memory_errors",
   "benchmarks.negative",
   "memory_provenance",
+  "coordinate_balance",
 ]
 
 [tool.setuptools.package-data]
+coordinate_balance = ["*.json"]
 system_profiles = ["*.json", "*.yaml", "*.yml"]
 "benchmarks.ablation" = ["*.json", "*.md"]
 "benchmarks.comparative" = ["*.json", "*.md"]

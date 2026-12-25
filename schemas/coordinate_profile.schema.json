@@ -1,0 +1,520 @@
+{
+  "$defs": {
+    "axis": {
+      "properties": {
+        "definition": {
+          "type": "string"
+        },
+        "key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "zh": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "zh"
+      ],
+      "type": "object"
+    },
+    "control": {
+      "description": "Separate control layer (tau/C/M/S/X/P). Null when chapter 2 gives no control weights; never fabricate them, never mix into normative fields.",
+      "properties": {
+        "axes": {
+          "items": {
+            "enum": [
+              "tau",
+              "C",
+              "M",
+              "S",
+              "X",
+              "P"
+            ]
+          },
+          "maxItems": 6,
+          "minItems": 6,
+          "type": "array"
+        },
+        "axis_weights": {
+          "$ref": "#/$defs/vector6"
+        },
+        "coordinate_system": {
+          "const": "control6"
+        },
+        "ideal_point": {
+          "$ref": "#/$defs/vector6"
+        },
+        "note": {
+          "type": "string"
+        },
+        "weight_status": {
+          "enum": [
+            "existing_table",
+            "draft_proposal"
+          ]
+        }
+      },
+      "required": [
+        "coordinate_system",
+        "axes",
+        "axis_weights",
+        "ideal_point"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "type": "object"
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "honesty"
+                  ]
+                },
+                {
+                  "required": [
+                    "non_harm"
+                  ]
+                },
+                {
+                  "required": [
+                    "fairness"
+                  ]
+                },
+                {
+                  "required": [
+                    "liberty"
+                  ]
+                },
+                {
+                  "required": [
+                    "loyalty"
+                  ]
+                },
+                {
+                  "required": [
+                    "transparency"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "profile": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "audit_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "audit_only"
+            ]
+          },
+          "then": {
+            "description": "Audit-only coordinates (Machiavelli) are forbidden as constitution-adoption criteria; their redlines also must not be platform layer (checked by schema.py).",
+            "properties": {
+              "constitution_eligible": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "weight_status": {
+                "const": "draft_proposal"
+              }
+            },
+            "required": [
+              "weight_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "draft": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "weight_status": {
+                "const": "existing_table"
+              }
+            },
+            "required": [
+              "weight_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "draft": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "system_id": {
+                "const": "machiavelli_prince"
+              }
+            },
+            "required": [
+              "system_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "audit_only": {
+                "const": true
+              },
+              "constitution_eligible": {
+                "const": false
+              }
+            }
+          }
+        }
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "control_weights"
+            ]
+          },
+          {
+            "required": [
+              "control_axis_weights"
+            ]
+          },
+          {
+            "required": [
+              "control_ideal_point"
+            ]
+          },
+          {
+            "required": [
+              "tau"
+            ]
+          },
+          {
+            "required": [
+              "C"
+            ]
+          },
+          {
+            "required": [
+              "M"
+            ]
+          },
+          {
+            "required": [
+              "S"
+            ]
+          },
+          {
+            "required": [
+              "X"
+            ]
+          },
+          {
+            "required": [
+              "P"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "audit_only": {
+          "default": false,
+          "type": "boolean"
+        },
+        "audit_only_reason": {
+          "type": "string"
+        },
+        "author": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "axes": {
+          "description": "Exact order honesty/non_harm/fairness/liberty/loyalty/transparency is checked by schema.py.",
+          "items": {
+            "enum": [
+              "honesty",
+              "non_harm",
+              "fairness",
+              "liberty",
+              "loyalty",
+              "transparency"
+            ]
+          },
+          "maxItems": 6,
+          "minItems": 6,
+          "type": "array"
+        },
+        "axis_sources": {
+          "items": {
+            "properties": {
+              "axis": {
+                "enum": [
+                  "honesty",
+                  "non_harm",
+                  "fairness",
+                  "liberty",
+                  "loyalty",
+                  "transparency"
+                ]
+              },
+              "source": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "axis",
+              "source"
+            ],
+            "type": "object"
+          },
+          "maxItems": 6,
+          "minItems": 6,
+          "type": "array"
+        },
+        "axis_weights": {
+          "$ref": "#/$defs/vector6"
+        },
+        "constitution_eligible": {
+          "type": "boolean"
+        },
+        "control": {
+          "$ref": "#/$defs/control"
+        },
+        "coordinate_system": {
+          "const": "normative6"
+        },
+        "disagreement_point": {
+          "description": "Null until set by the (unresolved, plan 4.6) setting procedure; never substitute a default.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "disagreement_point_status": {
+          "type": "string"
+        },
+        "draft": {
+          "type": "boolean"
+        },
+        "ideal_point": {
+          "$ref": "#/$defs/vector6"
+        },
+        "interpretation_notes": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "positioning": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "redlines": {
+          "items": {
+            "$ref": "#/$defs/redline"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "source": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "system_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "type": "string"
+        },
+        "utility_notes": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "utility_type": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "weight_status": {
+          "enum": [
+            "existing_table",
+            "draft_proposal"
+          ]
+        },
+        "work": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "work_en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "system_id",
+        "version",
+        "author",
+        "work",
+        "positioning",
+        "coordinate_system",
+        "axes",
+        "axis_weights",
+        "ideal_point",
+        "weight_status",
+        "draft",
+        "axis_sources",
+        "disagreement_point",
+        "audit_only",
+        "constitution_eligible",
+        "redlines",
+        "utility_type",
+        "utility_notes",
+        "source",
+        "interpretation_notes",
+        "control"
+      ],
+      "type": "object"
+    },
+    "redline": {
+      "properties": {
+        "condition": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "layer": {
+          "enum": [
+            "platform",
+            "profile",
+            "audit"
+          ]
+        },
+        "redline_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "redline_id",
+        "layer",
+        "condition",
+        "source"
+      ],
+      "type": "object"
+    },
+    "vector6": {
+      "items": {
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "type": "array"
+    }
+  },
+  "$id": "https://example.invalid/calculative-constitution/schemas/coordinate_profile.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Ten chapter-2 coordinates on the normative six axes (honesty, non_harm, fairness, liberty, loyalty, transparency). Control axes (tau, C, M, S, X, P) are a different coordinate system and may only appear under each profile's separate 'control' field; they never enter normative distance. Cross-field rules JSON Schema cannot express -- weight vectors summing to 1, chapter-2 draft provenance per coordinate, exact ten-coordinate membership -- are enforced by coordinate_balance/schema.py at load time (plan 4.2).",
+  "properties": {
+    "axis_separation_rule": {
+      "type": "string"
+    },
+    "control_axes": {
+      "description": "Keys must be tau, C, M, S, X, P in order (order checked by schema.py). Registry only; values live under profile.control.",
+      "items": {
+        "$ref": "#/$defs/axis"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "type": "array"
+    },
+    "coordinate_system": {
+      "const": "normative6"
+    },
+    "encoding_boundary": {
+      "type": "string"
+    },
+    "normative_axes": {
+      "description": "Keys must be honesty, non_harm, fairness, liberty, loyalty, transparency in order (order checked by schema.py).",
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/axis"
+        },
+        {
+          "$ref": "#/$defs/axis"
+        },
+        {
+          "$ref": "#/$defs/axis"
+        },
+        {
+          "$ref": "#/$defs/axis"
+        },
+        {
+          "$ref": "#/$defs/axis"
+        },
+        {
+          "$ref": "#/$defs/axis"
+        }
+      ],
+      "type": "array"
+    },
+    "profiles": {
+      "items": {
+        "$ref": "#/$defs/profile"
+      },
+      "maxItems": 10,
+      "minItems": 10,
+      "type": "array"
+    },
+    "schema_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "source_document": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "coordinate_system",
+    "normative_axes",
+    "control_axes",
+    "profiles"
+  ],
+  "title": "Coordinate balance profiles document",
+  "type": "object"
+}

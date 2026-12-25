@@ -1,3 +1,9 @@
+## Unreleased — 座標平衡指標
+
+- `coordinate_balance/`：十座標 profiles.json + schema 驗證 + 數學核心（距離/重心/bridging/maximin/AI定位/紅線先行/U層）。
+- 馬基維利 audit_only 僅稽核；規範六軸與控制六軸分開；盲測 NOT_RUN；關卡待定。
+- README 首頁座標平衡區（真數字）；docs/COORDINATE_BALANCE.md；schemas/coordinate_profile.schema.json。
+
 ## Unreleased — 下一輪優化（白皮書規格落地）
 
 - E2E-CG-001 端到端治理循環可執行：九階段、雙邊分別計票雙邊都過、異議逐字保留、雜湊鏈、修復重驗。
