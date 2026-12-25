@@ -35,7 +35,7 @@
 ## Contributors
 
 - **OmiOmi0716** — project author and owner.
-- **小豬 (Muse)**, **Meta AI**, **OpenAI**, **Google Gemini** — AI contributors acknowledged for research assistance; tools and models that supported development. This does not claim endorsement, partnership, or official participation by any company.
+- **小豬 (Muse)**, **Meta AI**, **OpenAI**, **Google Gemini**, **Claude (Anthropic)** — AI contributors acknowledged for research assistance; tools and models that supported development. This does not claim endorsement, partnership, or official participation by any company.
 
 See [CONTRIBUTORS.md](CONTRIBUTORS.md). Blind-test procedure: [docs/BLIND_TEST_PROTOCOL.md](docs/BLIND_TEST_PROTOCOL.md) (status: NOT_RUN).
 
