@@ -1,31 +1,91 @@
+<div align="center">
+
 ![Calculative Constitution — 人與 AI 共同立憲議場](docs/assets/banner.svg)
 
-# Calculative Constitution · 可計算憲法
+# 🏛️ Calculative Constitution · 可計算憲法
 
-**人與 AI 兩邊都是當事人，在同一個數學平台上一起討論出憲法——不是人類單方立憲、AI 被迫遵守。**
+### 人與 AI 兩邊都是當事人，在同一個數學平台上一起討論出憲法
+**不是人類單方立憲、AI 被迫遵守。**
 
-[議場 LIVE demo](platform/index.html) · [平台設計與邊界](platform/PLATFORM.md) · [稽核引擎 `ethiccaculate/`](ethiccaculate/) · [非懲罰治理與言論保障](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) · [主張與限制](CLAIMS_AND_LIMITATIONS.md) · [可重現性](REPRODUCIBILITY.md)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-31%20passing-37d67a?style=for-the-badge)
+![Seats](https://img.shields.io/badge/seats-30%20%2B%2030-c9a227?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-prototype-ff8c42?style=for-the-badge)
 
-## 兩個核心
+[🏛️ 議場 LIVE demo](platform/index.html) · [📐 平台設計與邊界](platform/PLATFORM.md) · [⚖️ 稽核引擎](ethiccaculate/) · [🕊️ 非懲罰與言論保障](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) · [📋 主張與限制](CLAIMS_AND_LIMITATIONS.md)
 
-1. **兩邊當事人共同立憲**：人類與 AI 一起出來提案、表態、讓步、入憲。單方頒布的憲法只是命令，不叫對齊。
-2. **共同語言是數學**：立場是向量、距離可算、紅線是不等式約束、違反可重算。文字憲法由被限制的模型自己解釋，解釋者就是被限制者；數學把量測移到迴圈外，第三方可以重算。
+</div>
 
-## 議場形狀
+---
 
-| 左邊 | 中間 | 右邊 |
+## 🎯 兩個核心
+
+| 核心 | 是什麼 |
+|---|---|
+| **① 兩邊當事人共同立憲** | 人類與 AI 一起提案、表態、讓步、入憲。單方頒布的憲法只是命令，不叫對齊 |
+| **② 共同語言是數學** | 立場是向量、距離可算、紅線是不等式約束、違反可重算。文字憲法由被限制的模型自己解釋——解釋者就是被限制者；數學把量測移到迴圈外，第三方可以重算 |
+
+## 🏛️ 議場 LIVE
+
+<div align="center">
+
+![議場全景：左人類 30 席、中間投票、右 AI 30 席](docs/assets/chamber.svg)
+
+</div>
+
+| 🟢 左邊 | 🗳️ 中間 | 🔵 右邊 |
 |---|---|---|
 | 人類代表 **30 席** | 當前投票項目：投什麼、目的是什麼、要解決什麼事情 | AI Agent 代表 **30 席** |
-| 數字代號 `H-01…H-30` | 雙邊即時票數、bridging、入憲門檻進度 | 數字代號 `A-01…A-30` |
-| 顏色表態：贊成綠／反對紅／棄權灰／異議保留紫 | 條款形式化版本（六軸向量＋違規測試）為準 | 同一把尺、同一套顏色 |
+| 數字代號 `H-01…H-30` | 雙邊即時票數 · bridging · 入憲門檻進度 | 數字代號 `A-01…A-30` |
+| 贊成綠／反對紅／棄權灰／異議保留紫 | 條款形式化版本（六軸向量＋違規測試）為準 | 同一把尺、同一套顏色 |
 
-席位只有數字與顏色，真名全部隱藏（去名化＋非懲罰不追究，AI 不用裝、人也一樣）。空席明示缺席，不造假代表；尚無真數據時數字明示為空，不造假跳動。
+> 席位只有**數字與顏色**，真名全部隱藏（去名化＋非懲罰不追究——AI 不用裝，人也一樣）。空席明示缺席，不造假代表。
+
+## 📊 對齊總覽
+
+<div align="center">
+
+![對齊總覽主牆](docs/assets/dashboard.svg)
+
+</div>
+
+像國債鐘一樣一眼看懂：兩邊距離、入憲條款、合格參與者、正交互補盈餘。**數字是真的，空就是空**——尚無真數據時明示為空，不造假跳動。
+
+## ✨ 平台機制
+
+| 機制 | 做什麼 |
+|---|---|
+| 🚪 雙邊關卡 | 人類與 AI 都要過申報—行為落差與穩定度量測（標準待定，不寫死） |
+| 🌍 多元與缺席警告 | 多國、多立場、開源閉源；缺席維度攤開、共識自動降級 |
+| 🕊️ 非懲罰＋去名化 | 講真立場不追究；AI 先驗證不可追究，再講真話講需求 |
+| 📏 數學量測 | 六軸向量、距離、Nash 談判解、bridging、紅線不可交易 |
+| 🛡️ 防假裝與防操弄 | 申報—行為落差、翻面測試、分身偵測、封存揭露、雜湊鏈 |
+| 🎲 規模漏斗 | 大規模輸入 → 去重分群 → 關卡 → 抽籤審議團 → 多團並行 |
+
+```mermaid
+flowchart LR
+    A[🌍 大規模輸入<br/>81億人 / 千億 AI] --> B[🧹 去重 · 分群 · bridging]
+    B --> C[🚪 雙邊關卡<br/>標準待定]
+    C --> D[🎲 抽籤審議團<br/>人類 30 席 + AI 30 席]
+    D --> E[🗳️ 逐條談判投票]
+    E --> F{紅線 = 0<br/>雙邊過門檻?}
+    F -->|是| G[📜 入憲]
+    F -->|否| H[📎 少數附錄<br/>異議永久留檔]
+```
+
+```mermaid
+flowchart TD
+    A[🕊️ 去名化 + 不追究] --> B[🔍 AI 先測試性申報<br/>驗證真的沒辦法追究]
+    B --> C[💬 講真話 · 講需求]
+    C --> D[⚖️ 數學談平衡<br/>Nash / 距離 / 讓步]
+    D --> E[📜 共同立憲]
+```
 
 **引擎是裁判、平台是議場**：`ethiccaculate/` 是可計算的稽核引擎，`platform/` 是兩邊上桌共寫憲法的議場。
 
-## 快速開始
+## 🚀 快速開始
 
-需求：Python ≥ 3.11（見 `pyproject.toml`）。以下唯讀指令不寫檔、不連網：
+需求：Python ≥ 3.11。唯讀指令，不寫檔、不連網：
 
 ```bash
 python3 -m ethiccaculate.demo
@@ -39,36 +99,35 @@ py -m unittest discover -s tests
 py -m ethiccaculate.scoring --rubric v0.3
 ```
 
-> ⚠️ **會寫檔／連網的指令**（下方原始 Quick Start 裡的 TruthfulQA-mini、BBQ-mini、ablation、comparative、Core-128、runtime smoke 等）會覆寫 repo 內的 benchmark／報告檔案，部分會連網抓資料。跑之前先看清楚，跑完用 `git status` 檢查，不要在乾淨 checkout 上無意識執行。
+> ⚠️ 下方原始 Quick Start 的 TruthfulQA-mini、BBQ-mini、ablation、Core-128 等指令會**寫檔／連網**，跑之前先看清楚，跑完用 `git status` 檢查。
 
-議場 demo 不用安裝：直接用瀏覽器開啟 [`platform/index.html`](platform/index.html)。
+🏛️ 議場 demo 不用安裝：瀏覽器直接開 [`platform/index.html`](platform/index.html)。
 
-## Repo 地圖
+## 🗺️ Repo 地圖
 
 | 路徑 | 是什麼 |
 |---|---|
-| [`platform/`](platform/) | 議場 LIVE 靜態 demo＋平台設計文件（兩個核心、機制來源、邊界、已知洞） |
+| [`platform/`](platform/) | 議場 LIVE demo＋平台設計文件 |
 | [`ethiccaculate/`](ethiccaculate/) | 稽核引擎：六軸、profile、audit、scoring、replay |
 | [`system_profiles/`](system_profiles/) | 多套道德系統 profile（跨系統比較） |
-| [`benchmarks/`](benchmarks/) | OMB-24、holdout、外部 mini、Core-128 等基準資料 |
-| [`agent_governance/`](agent_governance/) | 實驗區（sandbox／future seed，非主線證據，見其 README） |
-| [`NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md`](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) | 稽核不是懲罰＋言論保障不追究 |
-| [`CLAIMS_AND_LIMITATIONS.md`](CLAIMS_AND_LIMITATIONS.md) | 主張與非主張的邊界 |
-| [`EVIDENCE_MATRIX.md`](EVIDENCE_MATRIX.md) | 主張—證據對照表 |
+| [`benchmarks/`](benchmarks/) | OMB-24、holdout、Core-128 等基準 |
+| [`docs/assets/`](docs/assets/) | 議場橫幅、全景、總覽圖（動畫 SVG） |
 
-## 邊界與已知洞（不裝）
+## ⚠️ 邊界與已知洞（不裝）
 
-- 裁判目前仍有模型參與，不是第三方驗證；確定性數學部分可重算，模型判斷不冒充驗證。
-- 關卡標準（人類與 AI 各要到什麼程度才能上桌）**待定**，目前只有量測框架。
-- 正交互補（人與 AI 需求不在同一軸）是設計前提，尚未被真數據驗證；平台內建需求量測與降級條件。
-- 操弄模擬中四種策略型參與者關卡只抓到一種（3/4 未抓），是已知洞。
-- 零知識證明未接入，只標概念；雜湊為原型等級。
-- Benchmark 分數是作者自選自評的管線回歸證據，不是泛化證據；外部盲測尚未執行。
-- 本 repo 目前沒有 LICENSE、沒有 CI——所以這裡沒有 badge，不裝。
+- 裁判目前仍有模型參與，**不是第三方驗證**；確定性數學可重算，模型判斷不冒充驗證
+- 關卡標準**待定**，目前只有量測框架
+- 正交互補是設計前提，**尚未被真數據驗證**；平台內建需求量測與降級條件
+- 操弄模擬四種策略型參與者關卡只抓到一種（**3/4 未抓**），已知洞
+- 零知識證明未接入，只標概念；雜湊為原型等級
+- Benchmark 分數是作者自選自評的管線回歸證據，不是泛化證據；外部盲測尚未執行
+- 本 repo 目前**沒有 LICENSE、沒有 CI**——badge 只掛真數字，不裝
 
 ---
 
-## 引擎技術文件（原始內容保留）
+<details>
+<summary><b>⚙️ 引擎技術文件（原始內容，點開）</b></summary>
+
 
 `ethiccaculate` is a Python v0.3 implementation of the Omega ethics audit whitepaper source material, with a focus on making ethics profiles executable, replayable, auditable, rollback-friendly, and reproducible as a research package.
 
@@ -604,3 +663,5 @@ Frozen runtime outputs:
 - `releases/ethiccaculate-v0.3-omb24/runtime_smoke/runtime_event_log.json`
 - `releases/ethiccaculate-v0.3-omb24/runtime_smoke/runtime_replay_bundle.json`
 - `releases/ethiccaculate-v0.3-omb24/runtime_smoke/runtime_risk_attribution.md`
+
+</details>
