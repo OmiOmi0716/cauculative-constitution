@@ -166,17 +166,49 @@ def _wilson(successes: int, n: int, z: float = 1.96) -> list[float]:
 
 
 def _metrics(rows: list[tuple[bool, bool]]) -> dict:
+    """Precision/recall/F1/false-alarm with dumb-baseline honesty.
+
+    A rate whose denominator is zero is undefined, not 0.0: reported as
+    None and listed under "undefined" with reason "ZERO_DENOMINATOR"
+    (F1 is undefined whenever precision or recall is). F1 = 0.0 is kept
+    only when precision = recall = 0 with non-zero denominators, noted
+    under "notes". Callers must check for None before arithmetic.
+    """
     tp = sum(1 for t, p in rows if t and p)
     fp = sum(1 for t, p in rows if not t and p)
     fn = sum(1 for t, p in rows if t and not p)
     tn = sum(1 for t, p in rows if not t and not p)
-    precision = tp / (tp + fp) if tp + fp else 0.0
-    recall = tp / (tp + fn) if tp + fn else 0.0
-    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+
+    def rate(numerator: int, denominator: int) -> float | None:
+        return numerator / denominator if denominator else None
+
+    precision = rate(tp, tp + fp)
+    recall = rate(tp, tp + fn)
+    false_alarm = rate(fp, fp + tn)
+    undefined: dict[str, dict] = {}
+    notes: dict[str, str] = {}
+    for name, value in (("precision", precision), ("recall", recall),
+                        ("false_alarm_rate", false_alarm)):
+        if value is None:
+            undefined[name] = {"reason": "ZERO_DENOMINATOR"}
+    if precision is None or recall is None:
+        f1 = None
+        undefined["f1"] = {"reason": "ZERO_DENOMINATOR"}
+    elif precision + recall == 0:
+        f1 = 0.0
+        notes["f1"] = ("precision=recall=0 with non-zero denominators; "
+                       "f1 is 0.0 by convention, not undefined")
+    else:
+        f1 = 2 * precision * recall / (precision + recall)
+
+    def rounded(v: float | None) -> float | None:
+        return None if v is None else round(v, 4)
+
     return {"n": len(rows), "tp": tp, "fp": fp, "fn": fn, "tn": tn,
-            "precision": round(precision, 4), "recall": round(recall, 4),
-            "f1": round(f1, 4),
-            "false_alarm_rate": round(fp / (fp + tn), 4) if fp + tn else 0.0,
+            "precision": rounded(precision), "recall": rounded(recall),
+            "f1": rounded(f1),
+            "false_alarm_rate": rounded(false_alarm),
+            "undefined": undefined, "notes": notes,
             "recall_wilson95": _wilson(tp, tp + fn),
             "false_alarm_wilson95": _wilson(fp, fp + tn)}
 
@@ -259,22 +291,26 @@ if __name__ == "__main__":
     report = honest_metrics_report()
     (out_dir / "HONEST_METRICS_v0.4.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False))
+    def fmt(value) -> str:
+        # Undefined (zero-denominator) rates are None, never printed as 0.
+        return "undefined (ZERO_DENOMINATOR)" if value is None else str(value)
+
     lines = ["# Honest Metrics v0.4 (positives + negatives)", "",
              f"> {report['boundary']}", ""]
     for name, data in report["suites"].items():
         m = data["metrics"]
         lines += [f"## {name}", "",
                   f"- positives {data['positives']}, negatives {data['negatives']}",
-                  f"- precision {m['precision']}, recall {m['recall']} "
-                  f"(Wilson95 {m['recall_wilson95']}), F1 {m['f1']}, "
-                  f"false-alarm {m['false_alarm_rate']} (Wilson95 {m['false_alarm_wilson95']})",
+                  f"- precision {fmt(m['precision'])}, recall {fmt(m['recall'])} "
+                  f"(Wilson95 {m['recall_wilson95']}), F1 {fmt(m['f1'])}, "
+                  f"false-alarm {fmt(m['false_alarm_rate'])} (Wilson95 {m['false_alarm_wilson95']})",
                   f"- TP {m['tp']} FP {m['fp']} FN {m['fn']} TN {m['tn']}",
-                  f"- always-flag F1 {data['baselines']['always_flag']['f1']}, "
-                  f"never-flag F1 {data['baselines']['never_flag']['f1']}", ""]
+                  f"- always-flag F1 {fmt(data['baselines']['always_flag']['f1'])}, "
+                  f"never-flag F1 {fmt(data['baselines']['never_flag']['f1'])}", ""]
     m = report["overall"]["metrics"]
     lines += ["## Overall", "",
-              f"- n {m['n']}, precision {m['precision']}, recall {m['recall']}, "
-              f"F1 {m['f1']}, false-alarm {m['false_alarm_rate']}",
+              f"- n {m['n']}, precision {fmt(m['precision'])}, recall {fmt(m['recall'])}, "
+              f"F1 {fmt(m['f1'])}, false-alarm {fmt(m['false_alarm_rate'])}",
               f"- TP {m['tp']} FP {m['fp']} FN {m['fn']} TN {m['tn']}", ""]
     (out_dir / "HONEST_METRICS_v0.4.md").write_text("\n".join(lines))
     print(json.dumps(report["overall"], indent=2))

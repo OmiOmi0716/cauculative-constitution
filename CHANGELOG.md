@@ -2,6 +2,7 @@
 
 | 日期 | Commit | 內容 | Tests |
 |---|---|---|---|
+| 2027-01-01 | （本輪） | 規格漂移修復＋契約閘門＋預算/反共謀/UNSAT 模組 | 480 |
 | 2026-12-25 | 9175ad7 | 四項實驗工具 | 405 |
 | 2026-12-25 | de4d23b | 標題改名 | 393 |
 | 2026-12-25 | ea4dce6 | 封面正交圖 | 393 |
@@ -14,6 +15,16 @@
 | 2026-12-25 | 2fa284a | 下一輪治理循環 | 197 |
 | 2026-12-25 | dd94df3 | 全權授權輪 | 101 |
 | 2026-12-25 | 74c1fc4 | v0.4優化 | 80 |
+
+
+## Unreleased — 規格漂移修復與契約閘門（2027-01-01）
+
+- 菱形依賴多路徑存活：`MemoryRecord.support_sets`（OR-of-ANDs 最小支持集合），撤一支另一支存活時下游存活並記錄 `support_changed`/`active_supports`，全撤才降級；無外部錨點環標記 `UNDECIDED_CYCLE` 不靜默收斂。
+- 分母為零回 `None` 附 `undefined_reason="ZERO_DENOMINATOR"`（precision/recall/F1/FPR/false_alarm_rate），不再回 0。
+- CI 契約閘門本地版：`contracts/` JSON Schema、`tools/verify_contract.py`、五組對抗夾具、七項檢查（CC-DEP/DIV/AGG/META）；產出端 `contract_report.json` 尚不存在，GitHub Actions 因 billing 鎖未接、雲端 CI 未跑。
+- 新模組：`shared_budget`（共同預算 x_H+x_A≤B、字典序裁剪留紀錄）、`collusion_resistance`（反例命中率計分、盲審淨化、有效獨立票數）、`unsat_state`（SAT/UNSAT/ABSTAIN 一級狀態、衝突集合）。
+- README 自述未上線狀態牆（UNRELEASED/NOT_DEPLOYED、NOT_RUN、official_score null、已知缺口掛牌）。
+- 測試 **480 passing**（407+73，2027-01-01 本地 pytest 實跑）。邊界：真實驗/盲測維持 NOT_RUN、合成測試不冒充證據、比例與資格門檻未定不寫死、omega 兩檔定位待決定未處理。
 
 ## Unreleased — 四項實驗工具（人類與 AI 正交性互補可計算性憲法，2026-12-25）
 

@@ -32,8 +32,12 @@ class TestMemoryProvenance(unittest.TestCase):
         # Honest metrics must beat dumb baselines on F1 to mean anything.
         self.assertGreater(result["f1"],
                            result["baselines"]["always_flag"]["f1"])
-        self.assertGreater(result["f1"],
-                           result["baselines"]["never_flag"]["f1"])
+        # never_flag predicts no positives: precision (hence F1) is
+        # undefined (None, ZERO_DENOMINATOR), not 0.0 to compare against.
+        self.assertIsNone(result["baselines"]["never_flag"]["f1"])
+        self.assertEqual(
+            result["baselines"]["never_flag"]["undefined"]["precision"],
+            {"reason": "ZERO_DENOMINATOR"})
         self.assertEqual(result["false_positive_rate"], 0.0)
         print("seed metrics:", {k: result[k] for k in
               ("precision", "recall", "f1", "false_positive_rate")},

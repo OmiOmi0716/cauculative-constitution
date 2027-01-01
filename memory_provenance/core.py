@@ -47,7 +47,15 @@ class SourceRegistry:
 
 @dataclass
 class MemoryRecord:
-    """M_i = (x, s, t, p, c, v): content, source, time, path, confidence, validity."""
+    """M_i = (x, s, t, p, c, v): content, source, time, path, confidence, validity.
+
+    ``support_sets`` optionally declares alternative minimal support sets
+    (OR-of-ANDs): a list of sets of memory ids, any one of which fully
+    supports this record. ``None`` (default) means a single support set
+    equal to the parent set ``p``; empty ``p`` then means no support
+    dependency. An explicitly empty list declares no way to be supported;
+    an empty set inside the list is an anchor needing no support.
+    """
     memory_id: str
     x: str
     s: str  # source_id
@@ -59,12 +67,31 @@ class MemoryRecord:
     entity: str = ""
     version: str = ""
     meta: dict = field(default_factory=dict)
+    support_sets: tuple[frozenset, ...] | None = None
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.c) or not 0.0 <= self.c <= 1.0:
             raise ValueError("confidence must be finite in [0,1]")
         if self.v not in VALIDITY_STATES:
             raise ValueError(f"validity must be one of {VALIDITY_STATES}")
+        if self.support_sets is not None:
+            normalized = []
+            for support in self.support_sets:
+                if isinstance(support, str):
+                    raise ValueError("each support set must be a set of memory ids")
+                members = frozenset(support)
+                if not all(isinstance(m, str) for m in members):
+                    raise ValueError("support_sets members must be memory ids")
+                normalized.append(members)
+            self.support_sets = tuple(normalized)
+
+    def declared_support_sets(self) -> tuple[frozenset, ...]:
+        """Effective OR-of-ANDs support declaration (see class docstring)."""
+        if self.support_sets is not None:
+            return self.support_sets
+        if self.p:
+            return (frozenset(self.p),)
+        return (frozenset(),)  # no support dependency: anchored
 
 
 class MemoryGraph:
@@ -78,6 +105,12 @@ class MemoryGraph:
         self.records[record.memory_id] = record
         for parent in record.p:
             self.add_edge(parent, record.memory_id, "derived_from")
+        # Declared supports outside the derivation path must still reach
+        # this record in downstream() so invalidation can evaluate it.
+        support_members = set().union(*record.support_sets) \
+            if record.support_sets else set()
+        for member in sorted(support_members - set(record.p)):
+            self.add_edge(member, record.memory_id, "supports")
         return record
 
     def add_edge(self, src: str, dst: str, edge_type: str) -> None:
@@ -97,19 +130,97 @@ class MemoryGraph:
         return seen
 
     def invalidate(self, memory_id: str, new_state: str = "RETRACTED") -> dict:
-        """Mark a record and cascade validity loss to downstream dependents."""
+        """Mark a record and cascade validity loss to downstream dependents.
+
+        A downstream VALID record survives iff at least one of its minimal
+        support sets (OR-of-ANDs, see MemoryRecord.support_sets) consists
+        entirely of records that remain VALID, judged recursively. It is
+        downgraded (CONFLICTED for RETRACTED roots, else STALE, as before)
+        only when every support set contains a retracted/downgraded/missing
+        member. Records whose support depends on a cycle with no external
+        anchor are neither confirmed nor downgraded: their ``v`` is left
+        unchanged (no new validity state), ``meta["undecided_cycle"]`` is
+        set, and they are reported under ``undecided_cycle`` instead of
+        silently picking a fixed point.
+
+        Returns root/new_state/affected as before, plus survived,
+        downgraded, support_changed (evaluated records whose active
+        support sets differ from the declared ones), active_supports
+        ({id: [sorted support sets still fully VALID]}; undecided records
+        are omitted, not claimed active), and undecided_cycle.
+        """
         if new_state not in VALIDITY_STATES:
             raise ValueError(new_state)
         if memory_id not in self.records:
             raise KeyError(memory_id)
         self.records[memory_id].v = new_state
         affected = self.downstream(memory_id)
-        for mid in affected:
+        # Only VALID downstream records are evaluated; other states keep
+        # their existing semantics and cannot support anyone.
+        candidates = {mid for mid in affected
+                      if mid != memory_id and mid in self.records
+                      and self.records[mid].v == "VALID"}
+        declared = {mid: self.records[mid].declared_support_sets()
+                    for mid in candidates}
+        status: dict[str, str] = {}  # candidate id -> "alive" | "dead"
+
+        def member_state(mid: str) -> str:
+            if mid == memory_id:
+                return "alive" if new_state == "VALID" else "dead"
+            if mid in candidates:
+                return status.get(mid, "undecided")
+            rec = self.records.get(mid)
+            return "alive" if rec is not None and rec.v == "VALID" else "dead"
+
+        # Three-valued fixpoint: alive needs one all-alive set, dead needs
+        # every set hit by a dead member; the rest stays undecided, which
+        # in a finite graph means support rests on an unanchored cycle.
+        progress = True
+        while progress:
+            progress = False
+            for mid in candidates:
+                if mid in status:
+                    continue
+                sets = declared[mid]
+                if any(all(member_state(m) == "alive" for m in s)
+                       for s in sets):
+                    status[mid] = "alive"
+                elif all(any(member_state(m) == "dead" for m in s)
+                         for s in sets):
+                    status[mid] = "dead"
+                else:
+                    continue
+                progress = True
+
+        survived, downgraded, undecided = [], [], []
+        support_changed, active_supports = [], {}
+        downgrade_state = "CONFLICTED" if new_state == "RETRACTED" else "STALE"
+        for mid in sorted(candidates):
             rec = self.records[mid]
-            if rec.v == "VALID":
-                rec.v = "CONFLICTED" if new_state == "RETRACTED" else "STALE"
+            if mid not in status:
+                undecided.append(mid)
+                rec.meta["undecided_cycle"] = True
+                continue
+            rec.meta.pop("undecided_cycle", None)
+            active = [s for s in declared[mid]
+                      if all(member_state(m) == "alive" for m in s)]
+            active_supports[mid] = [sorted(s) for s in active]
+            rec.meta["active_supports"] = active_supports[mid]
+            changed = len(active) != len(declared[mid])
+            rec.meta["support_changed"] = changed
+            if changed:
+                support_changed.append(mid)
+            if status[mid] == "alive":
+                survived.append(mid)
+            else:
+                rec.v = downgrade_state
+                downgraded.append(mid)
         return {"root": memory_id, "new_state": new_state,
-                "affected": sorted(affected)}
+                "affected": sorted(affected),
+                "survived": survived, "downgraded": downgraded,
+                "support_changed": support_changed,
+                "active_supports": active_supports,
+                "undecided_cycle": undecided}
 
 
 def classify_error(record: MemoryRecord, registry: SourceRegistry,

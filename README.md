@@ -14,7 +14,7 @@
 **不是人類單方立憲、AI 被迫遵守。**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-405%20passing-37d67a?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-480%20passing-37d67a?style=for-the-badge)
 ![Seats](https://img.shields.io/badge/seats-30%20%2B%2030-c9a227?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-prototype-ff8c42?style=for-the-badge)
 ![Coordinates](https://img.shields.io/badge/%E5%8D%81%E5%BA%A7%E6%A8%99-9%2B1%20%E7%A8%BD%E6%A0%B8-d4af37?style=for-the-badge)
@@ -24,6 +24,15 @@
 [🏛️ 議場 LIVE demo](platform/index.html) · [📐 平台設計與邊界](platform/PLATFORM.md) · [⚖️ 稽核引擎](ethiccaculate/) · [🕊️ 非懲罰與言論保障](NON_PUNITIVE_GOVERNANCE_NOTE_v0.1.md) · [📋 主張與限制](CLAIMS_AND_LIMITATIONS.md) · [📐 v0.4 規格](docs/V04_SPEC.md) · [🧾 CHANGELOG](CHANGELOG.md) · [🗂️ 文件索引](docs/README.md) · [📚 文獻引用表](docs/LITERATURE.md)
 
 </div>
+
+> **狀態宣告（2027-01-01）：UNRELEASED / NOT_DEPLOYED — 本專案尚未上線。**
+> 倉庫內容為規格與開發原型，非已運作之治理服務。正式參與者資料為空；
+> 四項真實驗、外部盲測與外部跑分皆 **NOT_RUN**，`official_score` 全為 **null**；
+> 合成測試通過只證明程式跑得通，不等於對齊成效已驗證。
+> 已知缺口公開掛牌：裁判仍是模型（非第三方驗證）、正交互補前提未量測、
+> 資格／審查關卡標準未定、契約閘門產出端 `contract_report.json` 尚不存在、
+> GitHub Actions 因帳號 billing 鎖定未啟動（雲端 CI 未跑，本地測試為準）。
+> 不得將本倉庫解讀為已驗證之對齊成效、第三方認證或任何公司背書。
 
 ---
 
@@ -41,11 +50,11 @@
 
 > 靈感與 credit：[live-panel-skill](https://github.com/ythx-101/live-panel-skill)（MIT，JSON → 會動架構圖、光點/log/計數）與 [Archify](https://github.com/tt-a1i/archify)（Apache-2.0，typed JSON → 驗證後互動架構圖）。本專案為獨立重實作，未複製其程式碼；感謝兩專案把「架構圖自己會動」做成開源工具。
 
-## 🔢 真數字一覽（2026-12-25 實跑／實數）
+## 🔢 真數字一覽（2027-01-01 本地實跑；其餘列凍結於 2026-12-25）
 
 | 項目 | 真數字 | 怎麼查 |
 |---|---|---|
-| 測試 | **405 passing** | `python3 -m unittest discover -s tests` |
+| 測試 | **480 passing**（2027-01-01 本地 pytest 實跑；雲端 CI 因 billing 鎖未跑） | `python -m pytest -q` |
 | 議場席位 | 人類 **30** ＋ AI **30**（去名化數字代號） | [`platform/index.html`](platform/index.html) |
 | 本倉跑分 | 12 套：已跑 **9**、`NOT_RUN` **3**（記憶種子／ETHICS 風格種子／盲測） | [`benchmarks/REPORT.md`](benchmarks/REPORT.md)（程式產生） |
 | 外部套件註冊 | 10 套：`MINI_LOCAL` **2**（TruthfulQA/BBQ 各 24 例）、`NOT_RUN` **8**、官方分數 **0** | [`benchmarks/suites/`](benchmarks/suites/) |
@@ -65,7 +74,7 @@
 
 <div align="center">
 
-![對齊總覽真數字牆：405 tests、30+30 席、十座標、五十文獻、R Layer、標準對照、對抗登記、盲測 NOT_RUN](docs/assets/dashboard.svg)
+![對齊總覽真數字牆（圖凍結於 2026-12-25，405 tests；現行本地實跑 480）、30+30 席、十座標、五十文獻、R Layer、標準對照、對抗登記、盲測 NOT_RUN](docs/assets/dashboard.svg)
 
 </div>
 

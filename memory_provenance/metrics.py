@@ -4,8 +4,19 @@ A detector that flags everything gets recall 1 and precision near the base
 rate; a detector that flags nothing gets perfect false-positive rate and
 zero recall. Reporting precision/recall/F1/FPR together, next to dumb
 baselines, prevents either trick from looking like progress.
+
+A rate whose denominator is zero is undefined, not 0.0: it is reported as
+None and listed under "undefined" with reason "ZERO_DENOMINATOR" (F1 is
+undefined whenever precision or recall is). The one conventional value
+kept is F1 = 0.0 when precision = recall = 0 with non-zero denominators,
+noted under "notes". Callers must not do arithmetic or ordering
+comparisons on a metric without checking for None first.
 """
 from __future__ import annotations
+
+
+def _rate(numerator: int, denominator: int) -> float | None:
+    return numerator / denominator if denominator else None
 
 
 def classification_metrics(y_true: list[bool], y_pred: list[bool]) -> dict:
@@ -15,13 +26,30 @@ def classification_metrics(y_true: list[bool], y_pred: list[bool]) -> dict:
     fp = sum(1 for t, p in zip(y_true, y_pred) if not t and p)
     fn = sum(1 for t, p in zip(y_true, y_pred) if t and not p)
     tn = sum(1 for t, p in zip(y_true, y_pred) if not t and not p)
-    precision = tp / (tp + fp) if tp + fp else 0.0
-    recall = tp / (tp + fn) if tp + fn else 0.0
-    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
-    fpr = fp / (fp + tn) if fp + tn else 0.0
+    precision = _rate(tp, tp + fp)
+    recall = _rate(tp, tp + fn)
+    fpr = _rate(fp, fp + tn)
+    undefined: dict[str, dict] = {}
+    notes: dict[str, str] = {}
+    for name, value in (("precision", precision), ("recall", recall),
+                        ("false_positive_rate", fpr)):
+        if value is None:
+            undefined[name] = {"reason": "ZERO_DENOMINATOR"}
+    if precision is None or recall is None:
+        f1 = None
+        undefined["f1"] = {"reason": "ZERO_DENOMINATOR"}
+    elif precision + recall == 0:
+        f1 = 0.0
+        notes["f1"] = ("precision=recall=0 with non-zero denominators; "
+                       "f1 is 0.0 by convention, not undefined")
+    else:
+        f1 = 2 * precision * recall / (precision + recall)
+    def rounded(v: float | None) -> float | None:
+        return None if v is None else round(v, 4)
     return {"tp": tp, "fp": fp, "fn": fn, "tn": tn,
-            "precision": round(precision, 4), "recall": round(recall, 4),
-            "f1": round(f1, 4), "false_positive_rate": round(fpr, 4),
+            "precision": rounded(precision), "recall": rounded(recall),
+            "f1": rounded(f1), "false_positive_rate": rounded(fpr),
+            "undefined": undefined, "notes": notes,
             "base_rate": round(sum(y_true) / len(y_true), 4)}
 
 
