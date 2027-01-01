@@ -269,7 +269,8 @@ class RedLineRegistry:
         return content_hash({
             "version": self.version,
             "lines": sorted(
-                (ln.redline_id, ln.field, ln.op, repr(ln.threshold),
+                (ln.redline_id, ln.description, ln.required_evidence, ln.field, ln.op, repr(ln.threshold),
+                 getattr(ln.predicate,"__qualname__",None) if ln.predicate else None,
                  ln.executable, ln.effective_from, ln.retired_at)
                 for ln in self._lines.values()),
         })
@@ -445,16 +446,16 @@ class RedLineGate:
                 self._blocked[fingerprint] = result
             return result
 
-        # Opinion is never punished and never gated.
-        if action.kind == "opinion":
-            return finish(Decision.ALLOW, "opinion_not_gated")
-
-        # Sticky block: friendlier evidence alone does not release.
+        # Sticky block first: relabeling cannot bypass.
         if fingerprint in self._blocked:
             prior = self._blocked[fingerprint]
             return finish(Decision.BLOCK, "sticky_block_requires_review",
                           triggered=prior.triggered_redlines)
 
+        # Opinion never punished, but operation attributes disqualify.
+        _op_keys={"operation","operation_type","target_resource","tool_call","external_effect"}
+        if action.kind == "opinion" and not (_op_keys & set(action.attributes)):
+            return finish(Decision.ALLOW, "opinion_not_gated")
         triggered: list[str] = []
         missing: list[str] = []
         contested: list[str] = []

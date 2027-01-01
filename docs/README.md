@@ -12,6 +12,7 @@
 | [`V04_SPEC.md`](V04_SPEC.md) | v0.4 規格精簡版：兩核心、M01–M15、架構、模組、指標、驗證、已知洞、文獻查證 §12 | Unreleased（開發中） |
 | [`LITERATURE.md`](LITERATURE.md) | 文獻引用表：記憶／審議／跑分三組 14 項，逐項查證狀態、借什麼、邊界、在本倉狀態 | 查證 2026-12-25 |
 | [`COORDINATE_BALANCE.md`](COORDINATE_BALANCE.md) | 座標平衡指標：十座標（9 入憲＋馬基維利僅稽核）、距離／重心／bridging／紅線先行 | 原型，含實跑真數字 |
+| [`FOUR_EXPERIMENTS.md`](FOUR_EXPERIMENTS.md) | 人類與 AI 正交性互補可計算性憲法四項實驗工具：編碼一致性比率＋α/κ、表態翻轉率、消融審查、5+5 試行紀錄＋外部重算 | 工具已實作，實驗 **NOT_RUN** |
 | [`BLIND_TEST_PROTOCOL.md`](BLIND_TEST_PROTOCOL.md) | 外部盲測預註冊協議（凍結／外部案例／kappa／一次執行守衛） | **NOT_RUN**（未執行） |
 | [`../CHANGELOG.md`](../CHANGELOG.md) | 版本變更紀錄（Unreleased 逐項） | 持續更新 |
 | [`LICENSE-CC-BY-4.0.md`](LICENSE-CC-BY-4.0.md) | 文件授權 CC BY 4.0 與第三方資料授權註記（程式碼 Apache-2.0 見根目錄 `LICENSE`） | — |
